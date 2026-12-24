@@ -4,7 +4,8 @@
 #   PHARO="path/to/pharo path/to/Pharo.image" scripts/check.sh WORK [EVERY]
 #
 # The image holds the group 'checks' of the baseline. WORK is a folder to fill,
-# which is replaced. EVERY takes a sample: with 10, every tenth workbook of POI.
+# which is replaced. EVERY takes a sample: with 10, every tenth workbook of POI. A
+# sample leaves out the sheet of 500,000 rows.
 #
 # It needs Java 17, Maven, and a Python with checks/requirements.txt, which
 # PYTHON can name. Run fetch-poi-files.sh and fetch-schemas.sh before.
@@ -18,7 +19,7 @@ all=${XLSX_TEST_DATA:-$here/test-data/poi/test-data/spreadsheet}
 schemas=$here/test-data/schemas
 checks=$here/checks
 
-rm -rf "$work/originals" "$work/dumps" "$work/edited" "$work/random" "$work/jars"
+rm -rf "$work/originals" "$work/dumps" "$work/edited" "$work/random" "$work/jars" "$work/examples"
 mkdir -p "$work/originals" "$work/dumps"
 work=$(cd "$work" && pwd)
 originals=$work/originals
@@ -28,9 +29,14 @@ find "$all" -maxdepth 1 -name '*.xls[xm]' | LC_ALL=C sort |
   while IFS= read -r file; do ln -s "$file" "$originals/"; done
 echo "$(find "$originals" -type l | wc -l | tr -d ' ') workbooks"
 
-# PHARO is a command and its first argument.
-# shellcheck disable=SC2086
-$PHARO eval "XLSXCheckRun on: '$originals' asFileReference in: '$work' asFileReference"
+# PHARO is a command and its arguments.
+pharo() {
+  # shellcheck disable=SC2086
+  $PHARO eval "$1"
+}
+pharo "XLSXExamples run: ({ '$here/README.md' asFileReference } , ('$here/docs' asFileReference filesMatching: '*.md')) in: '$work/examples' asFileReference"
+pharo "XLSXCheckRun on: '$originals' asFileReference in: '$work' asFileReference"
+[ "$every" -gt 1 ] || pharo "XLSXCheckRun largeIn: '$work' asFileReference"
 
 "$python" -I "$checks/dump_openpyxl.py" "$originals" "$work/dumps/openpyxl" &
 openpyxl=$!
@@ -51,6 +57,7 @@ check compare_rows.py "$originals" "$work/edited"
 check compare_sheets.py "$originals" "$work/edited"
 check compare_random.py "$work/random"
 check validate.py "$schemas" "$work/random"
+[ "$every" -gt 1 ] || check compare_large.py "$work/large.xlsx" 500000
 check plant_faults.py "$originals" "$work"
 
 if [ -n "$failed" ]; then

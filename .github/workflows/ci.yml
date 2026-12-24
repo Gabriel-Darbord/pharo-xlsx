@@ -1,0 +1,49 @@
+name: CI
+
+# Every push and pull request runs this workflow, so its gate always reports.
+# changes.yml tells whether the tests read what the change touches. The jobs
+# no merge waits for run in optional.yml.
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    uses: ./.github/workflows/changes.yml
+
+  # The whole check runs on the stable version, and a sample on the other.
+  build:
+    needs: changes
+    if: needs.changes.outputs.pharo == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - smalltalk: Pharo64-13
+            every: 10
+          - smalltalk: Pharo64-14
+            every: 1
+    name: ${{ matrix.smalltalk }}
+    uses: ./.github/workflows/pharo.yml
+    with:
+      smalltalk: ${{ matrix.smalltalk }}
+      every: ${{ matrix.every }}
+
+  # The one check to require: it passes when every job above passed, or was
+  # skipped because the change touches nothing it checks. A skipped matrix job
+  # reports under its unexpanded name, so requiring the matrix's own names
+  # would wait forever.
+  gate:
+    name: All jobs passed
+    needs: [ changes, build ]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check every job
+        run: test "${{ needs.changes.result == 'success' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}" = true
