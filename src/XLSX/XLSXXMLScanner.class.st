@@ -422,10 +422,10 @@ XLSXXMLScanner >> nextRichText [
 	| depth result |
 	depth := self depth.
 	result := nil.
-	[ self next = #end and: [ self depth < depth ] ] whileFalse: [
-			kind = #start ifTrue: [
-					self name = #rPh ifTrue: [ self skipElement ].
-					self name = #t ifTrue: [
+	[ self next == #end and: [ self depth < depth ] ] whileFalse: [
+			kind == #start ifTrue: [
+					self name == #rPh ifTrue: [ self skipElement ].
+					self name == #t ifTrue: [
 							| text |
 							text := self nextText.
 							result := result ifNil: [ text ] ifNotNil: [ result , text ] ] ] ].
@@ -439,8 +439,8 @@ XLSXXMLScanner >> nextText [
 	| depth result |
 	depth := self depth.
 	result := nil.
-	[ self next = #end and: [ self depth < depth ] ] whileFalse: [
-		kind = #text ifTrue: [ result := result ifNil: [ self text ] ifNotNil: [ result , self text ] ] ].
+	[ self next == #end and: [ self depth < depth ] ] whileFalse: [
+		kind == #text ifTrue: [ result := result ifNil: [ self text ] ifNotNil: [ result , self text ] ] ].
 	^ result ifNil: [ '' ]
 ]
 
@@ -692,7 +692,7 @@ XLSXXMLScanner >> skipElement [
 
 	| depth |
 	depth := self depth.
-	[ self next = #end and: [ self depth < depth ] ] whileFalse
+	[ self next == #end and: [ self depth < depth ] ] whileFalse
 ]
 
 { #category : 'scanning' }

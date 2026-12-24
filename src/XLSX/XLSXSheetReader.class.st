@@ -86,7 +86,7 @@ XLSXSheetReader >> goToEnd [
 XLSXSheetReader >> goToRows [
 	"Go to the element with the rows. Answer whether the sheet has one."
 
-	[ scanner next isNil ] whileFalse: [ (scanner kind = #start and: [ scanner name = #sheetData ]) ifTrue: [ ^ true ] ].
+	[ scanner next isNil ] whileFalse: [ (scanner kind == #start and: [ scanner name == #sheetData ]) ifTrue: [ ^ true ] ].
 	^ false
 ]
 
@@ -105,18 +105,18 @@ XLSXSheetReader >> readCellOf: aRow column: aColumn [
 	cell setRow: aRow column: aColumn.
 	scanner attributeCount > 0 ifTrue: [ cell type: self readType style: ((scanner integerAttributeAt: #s) ifNil: [ 0 ]) ].
 	cell start: scanner start.
-	[ scanner next = #end and: [ scanner name = #c ] ] whileFalse: [
-			scanner kind = #start ifTrue: [
+	[ scanner next == #end and: [ scanner name == #c ] ] whileFalse: [
+			scanner kind == #start ifTrue: [
 					name := scanner name.
-					name = #v
+					name == #v
 						ifTrue: [ cell text: scanner nextText ]
 						ifFalse: [
-								name = #f
+								name == #f
 									ifTrue: [
 											aRow hasFormulas: true.
 											cell formulaObject: (self readFormulaAt: (XLSXReference row: aRow number column: aColumn)) ]
 									ifFalse: [
-											name = #is
+											name == #is
 												ifTrue: [ cell text: scanner nextRichText ]
 												ifFalse: [ scanner skipElement ] ] ] ] ].
 	cell stop: scanner stop.
@@ -131,9 +131,9 @@ XLSXSheetReader >> readCellsOf: aRow [
 	rowNumber := aRow number.
 	column := 0.
 	cells reset.
-	[ scanner next = #end and: [ scanner name = #row ] ] whileFalse: [
-			scanner kind = #start ifTrue: [
-					scanner name = #c
+	[ scanner next == #end and: [ scanner name == #row ] ] whileFalse: [
+			scanner kind == #start ifTrue: [
+					scanner name == #c
 						ifTrue: [
 								column := self columnAfter: column in: aRow.
 								cells addLast: (self readCellOf: aRow column: column) ]
@@ -204,9 +204,9 @@ XLSXSheetReader >> rowsDo: aBlock reading: anotherBlock [
 
 	self goToRows ifFalse: [ ^ self ].
 	contentStart := scanner stop.
-	[ scanner next = #end and: [ scanner name = #sheetData ] ] whileFalse: [
-			scanner kind = #start ifTrue: [
-					scanner name = #row
+	[ scanner next == #end and: [ scanner name == #sheetData ] ] whileFalse: [
+			scanner kind == #start ifTrue: [
+					scanner name == #row
 						ifTrue: [
 								| row |
 								row := self readRow.
@@ -251,10 +251,10 @@ XLSXSheetReader >> skipCellsOf: aRow [
 
 	| column |
 	column := 0.
-	[ scanner next = #end and: [ scanner name = #row ] ] whileFalse: [
-			scanner kind = #start ifTrue: [
-					scanner name = #c ifTrue: [ column := self columnAfter: column in: aRow ].
-					scanner name = #f ifTrue: [
+	[ scanner next == #end and: [ scanner name == #row ] ] whileFalse: [
+			scanner kind == #start ifTrue: [
+					scanner name == #c ifTrue: [ column := self columnAfter: column in: aRow ].
+					scanner name == #f ifTrue: [
 							aRow hasFormulas: true.
 							(scanner attributeCount > 0 and: [ (scanner attributeAt: #t) = 'shared' ]) ifTrue: [
 								self readFormulaAt: (XLSXReference row: aRow number column: column) ] ] ] ]
