@@ -96,6 +96,12 @@ XLSXReference >> asString [
 ]
 
 { #category : 'converting' }
+XLSXReference >> asXLSXArea [
+
+	^ XLSXArea firstRow: row column: column lastRow: row column: column
+]
+
+{ #category : 'converting' }
 XLSXReference >> asXLSXReference [
 
 	^ self

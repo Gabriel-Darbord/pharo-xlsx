@@ -1,8 +1,7 @@
 "
-I read the rows of a sheet one after the other, and keep none.
+I read the rows of a sheet one after the other, and keep none. This is what XLSXSheet>>#rowsDo: uses.
 
-	reader := XLSXSheetReader on: sheet.
-	[ (row := reader next) isNil ] whileFalse: [ row values ]
+	(XLSXSheetReader on: sheet) rowsDo: [ :row | Transcript show: row values printString; cr ]
 "
 Class {
 	#name : 'XLSXSheetReader',
@@ -52,13 +51,12 @@ XLSXSheetReader class >> types [
 ]
 
 { #category : 'private' }
-XLSXSheetReader >> columnAfter: aColumn in: aRow [
+XLSXSheetReader >> columnAfter: aColumn [
 	"The column of the cell that just started. A cell without an address follows the one before it."
 
 	| column |
 	column := scanner columnAttributeAt: #r.
 	column ifNil: [
-			aRow hasNumberedCells: false.
 			aColumn = XLSXReference maximumColumn ifTrue: [ self signalBadCell: 'after the last column' ].
 			^ aColumn + 1 ].
 	(column > aColumn and: [ scanner rowOfAddress = rowNumber ]) ifFalse: [ self signalBadCell: (scanner attributeAt: #r) ].
@@ -125,17 +123,17 @@ XLSXSheetReader >> readCellOf: aRow column: aColumn [
 
 { #category : 'reading' }
 XLSXSheetReader >> readCellsOf: aRow [
-	"Read up to the end of the row that just started."
+	"Read up to the end of the row that just started. The addresses in the file have the number that the row had there."
 
 	| column |
-	rowNumber := aRow number.
+	rowNumber := aRow sourceNumber.
 	column := 0.
 	cells reset.
 	[ scanner next == #end and: [ scanner name == #row ] ] whileFalse: [
 			scanner kind == #start ifTrue: [
 					scanner name == #c
 						ifTrue: [
-								column := self columnAfter: column in: aRow.
+								column := self columnAfter: column.
 								cells addLast: (self readCellOf: aRow column: column) ]
 						ifFalse: [ scanner skipElement ] ] ].
 	^ cells asArray
@@ -145,12 +143,7 @@ XLSXSheetReader >> readCellsOf: aRow [
 XLSXSheetReader >> readFormulaAt: aReference [
 
 	| kind area index formula |
-	scanner attributeCount = 0 ifTrue: [
-			^ XLSXFormula new
-				  setKind: #normal
-				  text: scanner nextText
-				  area: nil
-				  sharedIndex: nil ].
+	scanner attributeCount = 0 ifTrue: [ ^ XLSXFormula text: scanner nextText ].
 	kind := ((scanner attributeAt: #t) ifNil: [ 'normal' ]) asSymbol.
 	area := (scanner attributeAt: #ref) ifNotNil: [ :string | XLSXArea from: string ifInvalid: [ nil ] ].
 	index := scanner integerAttributeAt: #si.
@@ -159,13 +152,9 @@ XLSXSheetReader >> readFormulaAt: aReference [
 		           text: scanner nextText
 		           area: area
 		           sharedIndex: index.
-	formula isShared ifTrue: [
-			formula text isNotEmpty
-				ifTrue: [
-						formula setCell: aReference.
-						sharedFormulas at: index put: formula ]
-				ifFalse: [ formula setMaster: (sharedFormulas at: index ifAbsent: [ nil ]) ] ].
-	^ formula
+	^ formula isShared
+		  ifTrue: [ self shareFormula: formula at: aReference ]
+		  ifFalse: [ formula ]
 ]
 
 { #category : 'private' }
@@ -227,6 +216,20 @@ XLSXSheetReader >> setSheet: aSheet scanner: aScanner [
 	rowNumber := 0
 ]
 
+{ #category : 'private' }
+XLSXSheetReader >> shareFormula: aFormula at: aReference [
+	"The first cell gives the formula to the others. It is the same object each time the cell is read, since it knows the cells that share it."
+
+	| master |
+	master := sharedFormulas at: aFormula sharedIndex ifAbsent: [ nil ].
+	aFormula isMaster ifFalse: [
+			master ifNotNil: [ master addFollowerAt: aReference ].
+			^ aFormula setMaster: master ].
+	(master isNotNil and: [ master masterCell = aReference ]) ifTrue: [ ^ master ].
+	aFormula setCell: aReference.
+	^ sharedFormulas at: aFormula sharedIndex put: aFormula
+]
+
 { #category : 'signalling' }
 XLSXSheetReader >> signalBadCell: aString [
 
@@ -247,15 +250,17 @@ XLSXSheetReader >> signalBadRow: anObject [
 
 { #category : 'private' }
 XLSXSheetReader >> skipCellsOf: aRow [
-	"Go to the end of the row, and keep the formulas that other cells share."
+	"Go to the end of the row, and keep the formulas that other cells share and the areas of the array formulas."
 
 	| column |
 	column := 0.
 	[ scanner next == #end and: [ scanner name == #row ] ] whileFalse: [
 			scanner kind == #start ifTrue: [
-					scanner name == #c ifTrue: [ column := self columnAfter: column in: aRow ].
+					scanner name == #c ifTrue: [ column := self columnAfter: column ].
 					scanner name == #f ifTrue: [
 							aRow hasFormulas: true.
-							(scanner attributeCount > 0 and: [ (scanner attributeAt: #t) = 'shared' ]) ifTrue: [
-								self readFormulaAt: (XLSXReference row: aRow number column: column) ] ] ] ]
+							(scanner attributeCount > 0 and: [ (scanner attributeAt: #t) isNotNil ]) ifTrue: [
+									| formula |
+									formula := self readFormulaAt: (XLSXReference row: aRow number column: column).
+									formula coversOtherCells ifTrue: [ sheet addArrayArea: formula area ] ] ] ] ]
 ]

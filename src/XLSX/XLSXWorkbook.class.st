@@ -16,7 +16,11 @@ Class {
 		'sheets',
 		'sharedStrings',
 		'styles',
-		'calendar'
+		'calendar',
+		'changedAreas',
+		'dependencies',
+		'needsCalculation',
+		'formulasMoved'
 	],
 	#category : 'XLSX-Model',
 	#package : 'XLSX',
@@ -33,7 +37,7 @@ XLSXWorkbook class >> fromBytes: aByteArray [
 XLSXWorkbook class >> fromBytes: aByteArray limits: aLimits [
 	"The limits protect the image from a file made to fill its memory."
 
-	^ self basicNew setPackage: (XLSXPackage fromBytes: aByteArray limits: aLimits)
+	^ self new setPackage: (XLSXPackage fromBytes: aByteArray limits: aLimits)
 ]
 
 { #category : 'instance creation' }
@@ -48,11 +52,64 @@ XLSXWorkbook class >> fromFile: aFileReference limits: aLimits [
 	^ self fromBytes: (aFileReference asFileReference binaryReadStreamDo: [ :stream | stream upToEnd ]) limits: aLimits
 ]
 
+{ #category : 'editing' }
+XLSXWorkbook >> addSheetNamed: aString [
+	"Add an empty sheet after the others, and answer it."
+
+	| target partName id |
+	self checkSheetName: aString.
+	partName := package unusedNameLike: part folder , 'worksheets/sheet{1}.xml'.
+	package
+		addPartNamed: partName
+		contentType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml'
+		contents: ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="{1}"><sheetData/></worksheet>' format:
+				 { self document root namespace }) utf8Encoded.
+	target := partName allButFirst: part folder size.
+	id := part relationships addType: 'worksheet' target: target.
+	self document add: (self sheetElementNamed: aString relationship: id) to: (self document root elementNamed: #sheets).
+	self placesMoved.
+	^ sheets add: (XLSXSheet new setWorkbook: self element: (self document root elementsAt: #sheets named: #sheet) last)
+]
+
+{ #category : 'enumerating' }
+XLSXWorkbook >> allFormulaTokensDo: aBlock [
+	"Evaluate the block with each word of each formula of the cells, the names and the tables."
+
+	self sheets do: [ :sheet |
+			sheet formulaCellsDo: [ :cell | (cell formulaObject tokensAt: cell reference) do: aBlock ].
+			sheet tables do: [ :table | table formulaElements do: [ :each | (XLSXFormulaScanner tokensOf: each text) do: aBlock ] ] ].
+	self names do: [ :each | (XLSXFormulaScanner tokensOf: each formula) do: aBlock ]
+]
+
 { #category : 'accessing' }
 XLSXWorkbook >> allSheets [
 	"The sheets in the order of their tabs, with those that hold a chart or a dialog and no cells."
 
 	^ sheets
+]
+
+{ #category : 'private' }
+XLSXWorkbook >> askForCalculation [
+	"Excel computes a workbook when it opens it only if the workbook asks for it."
+
+	| document element |
+	document := self document.
+	element := document root elementNamed: #calcPr.
+	element
+		ifNotNil: [ (element booleanAt: #fullCalcOnLoad) ifFalse: [ document setAttribute: #fullCalcOnLoad of: element to: 1 ] ]
+		ifNil: [
+				document
+					add: ('<{1} fullCalcOnLoad="1"/>' format: { (document prefixed: 'calcPr') })
+					to: document root
+					before: #( oleSize customWorkbookViews pivotCaches smartTagPr smartTagTypes webPublishing fileRecoveryPr webPublishObjects
+						   extLst AlternateContent ) ]
+]
+
+{ #category : 'writing' }
+XLSXWorkbook >> bytes [
+	"The whole file."
+
+	^ ByteArray streamContents: [ :stream | self writeOn: stream ]
 ]
 
 { #category : 'accessing' }
@@ -62,6 +119,55 @@ XLSXWorkbook >> calendar [
 			  calendar := XLSXCalendar new.
 			  (self document root elementNamed: #workbookPr) ifNotNil: [ :element | calendar startsIn1904: (element booleanAt: #date1904) ].
 			  calendar ]
+]
+
+{ #category : 'editing' }
+XLSXWorkbook >> changed: anArea in: aSheet [
+
+	changedAreas ifNil: [ changedAreas := OrderedCollection new ].
+	changedAreas add: aSheet -> anArea
+]
+
+{ #category : 'checking' }
+XLSXWorkbook >> checkExtensionOf: aFileReference [
+	"Excel does not open a file whose name says something else about macros than its content."
+
+	| extension type |
+	extension := aFileReference extension asLowercase.
+	type := part contentType ifNil: [ ^ self ].
+	(#( 'xlsx' 'xltx' ) includes: extension) & (type includesSubstring: 'macroEnabled') ifTrue: [
+		XLSXEditError signal: 'The workbook is one with macros. Give the file the extension .xlsm, or Excel does not open it.' ].
+	(#( 'xlsm' 'xltm' ) includes: extension) & (type includesSubstring: 'macroEnabled') not ifTrue: [
+		XLSXEditError signal: 'The workbook is one without macros. Give the file the extension .xlsx, or Excel does not open it.' ]
+]
+
+{ #category : 'private' }
+XLSXWorkbook >> checkSheetName: aString [
+	"The rules of Excel, which repairs a workbook that breaks them."
+
+	| reason |
+	reason := aString trimBoth isEmpty
+		          ifTrue: [ 'it is empty' ]
+		          ifFalse: [
+				          (aString inject: 0 into: [ :sum :each |
+						           sum + (each charCode > 65535
+							            ifTrue: [ 2 ]
+							            ifFalse: [ 1 ]) ]) > 31
+					          ifTrue: [ 'it has more than 31 characters' ]
+					          ifFalse: [
+							          (aString anySatisfy: [ :each | (':\/?*[]' includes: each) or: [ each charCode < 32 ] ])
+								          ifTrue: [ 'it has one of the characters : \ / ? * [ ]' ]
+								          ifFalse: [
+										          (aString first = $' or: [ aString last = $' ])
+											          ifTrue: [ 'it begins or ends with an apostrophe' ]
+											          ifFalse: [
+													          (aString sameAs: 'History')
+														          ifTrue: [ 'Excel keeps it for itself' ]
+														          ifFalse: [ (sheets anySatisfy: [ :each | each name sameAs: aString ]) ifTrue: [ 'another sheet has it' ] ] ] ] ] ].
+	reason ifNotNil: [
+			XLSXValueError signal: ('A sheet cannot have the name {1}: {2}.' format: {
+						 aString printString.
+						 reason }) ]
 ]
 
 { #category : 'checking' }
@@ -81,6 +187,12 @@ XLSXWorkbook >> checkType [
 				('The workbook is in a variant of the format that this library does not read: {1}.' format: { root namespace printString }) ]
 ]
 
+{ #category : 'private' }
+XLSXWorkbook >> dependencies [
+
+	^ dependencies ifNil: [ dependencies := XLSXDependencies on: self ]
+]
+
 { #category : 'accessing' }
 XLSXWorkbook >> document [
 	"The XML of the workbook, which names the sheets."
@@ -88,10 +200,48 @@ XLSXWorkbook >> document [
 	^ part document
 ]
 
+{ #category : 'results' }
+XLSXWorkbook >> forgetDependencies [
+	"The places of the formulas are no longer those that I noted."
+
+	dependencies := nil
+]
+
+{ #category : 'private' }
+XLSXWorkbook >> forgetSheet: aSheet [
+
+	| elements |
+	elements := self document root elementsAt: #sheets named: #sheet.
+	self document removeElement: (elements at: (sheets indexOf: aSheet)).
+	part relationships remove: aSheet relationship.
+	sheets remove: aSheet
+]
+
+{ #category : 'editing' }
+XLSXWorkbook >> formulaAdded: aCell [
+
+	dependencies ifNotNil: [ dependencies addCell: aCell ].
+	self needsCalculation: true.
+	self removeCalculationChain
+]
+
+{ #category : 'editing' }
+XLSXWorkbook >> formulaRemoved [
+
+	self removeCalculationChain
+]
+
 { #category : 'testing' }
 XLSXWorkbook >> hasMacros [
 
 	^ (part relationships partOfType: 'vbaProject') isNotNil
+]
+
+{ #category : 'initialization' }
+XLSXWorkbook >> initialize [
+
+	super initialize.
+	needsCalculation := formulasMoved := false
 ]
 
 { #category : 'accessing' }
@@ -110,6 +260,21 @@ XLSXWorkbook >> names [
 ]
 
 { #category : 'accessing' }
+XLSXWorkbook >> needsCalculation [
+	"Whether a formula lost its result in an edit, or is new and has none."
+
+	self updateResults.
+	^ needsCalculation
+]
+
+{ #category : 'accessing' }
+XLSXWorkbook >> needsCalculation: aBoolean [
+	"Whether Excel has to compute all formulas when it opens the file."
+
+	needsCalculation := aBoolean
+]
+
+{ #category : 'accessing' }
 XLSXWorkbook >> package [
 	^ package
 ]
@@ -117,6 +282,13 @@ XLSXWorkbook >> package [
 { #category : 'accessing' }
 XLSXWorkbook >> part [
 	^ part
+]
+
+{ #category : 'results' }
+XLSXWorkbook >> placesMoved [
+	"The functions that say where a cell is, such as ROW, may have another result."
+
+	formulasMoved := true
 ]
 
 { #category : 'printing' }
@@ -136,6 +308,24 @@ XLSXWorkbook >> readSheets [
 		          XLSXSheet new setWorkbook: self element: each ]
 ]
 
+{ #category : 'private' }
+XLSXWorkbook >> removeCalculationChain [
+	"The order in which Excel computed the formulas last time. Excel makes a new one, but repairs a file whose old one names a cell without a formula."
+
+	(part relationships ofType: 'calcChain') do: [ :each |
+			each part ifNotNil: [ :chain | package removePart: chain ].
+			part relationships remove: each ]
+]
+
+{ #category : 'editing' }
+XLSXWorkbook >> removeSheet: aSheet [
+	"Remove the sheet with its comments, its drawings and its own names. An error is signaled, and nothing changes, when a formula, a name or a chart of another sheet needs it."
+
+	(sheets includes: aSheet) ifFalse: [
+		XLSXValueError signal: ('The sheet {1} is not in the workbook.' format: { aSheet name printString }) ].
+	(XLSXSheetRemovalPlan for: (XLSXSheetRemoval of: aSheet)) run
+]
+
 { #category : 'initialization' }
 XLSXWorkbook >> setPackage: aPackage [
 
@@ -150,6 +340,23 @@ XLSXWorkbook >> setPackage: aPackage [
 XLSXWorkbook >> sharedStrings [
 
 	^ sharedStrings ifNil: [ sharedStrings := XLSXSharedStrings on: (part relationships partOfType: 'sharedStrings') ]
+]
+
+{ #category : 'private' }
+XLSXWorkbook >> sheetElementNamed: aString relationship: anIdentifier [
+	"The number of a sheet is never used twice. The prefix of the relationships is declared again, since the file may use another one."
+
+	| number relations |
+	number := sheets inject: 0 into: [ :sum :each | sum max: (each identifier ifNil: [ 0 ]) ].
+	relations := (self document root namespace includesSubstring: 'purl.oclc.org')
+		             ifTrue: [ 'http://purl.oclc.org/ooxml/officeDocument/relationships' ]
+		             ifFalse: [ 'http://schemas.openxmlformats.org/officeDocument/2006/relationships' ].
+	^ '<{1} name="{2}" sheetId="{3}" r:id="{4}" xmlns:r="{5}"/>' format: {
+			  (self document prefixed: 'sheet').
+			  (XLSXXMLWriter escapedAttribute: aString).
+			  (number + 1).
+			  anIdentifier.
+			  relations }
 ]
 
 { #category : 'accessing' }
@@ -177,5 +384,49 @@ XLSXWorkbook >> sheets [
 { #category : 'accessing' }
 XLSXWorkbook >> styles [
 
-	^ styles ifNil: [ styles := XLSXStyles on: (part relationships partOfType: 'styles') ]
+	^ styles ifNil: [ styles := XLSXStyles of: part ]
+]
+
+{ #category : 'editing' }
+XLSXWorkbook >> updateResults [
+	"Remove the results of the formulas that depend on the cells that changed since the last time. This library does not compute formulas, and an old result is worse than none."
+
+	| areas |
+	(changedAreas isNil and: [ formulasMoved not ]) ifTrue: [ ^ self ].
+	areas := changedAreas ifNil: [ #(  ) ].
+	changedAreas := nil.
+	(self dependencies dependentsOf: areas placesMoved: formulasMoved) do: [ :each |
+		each sheet dropResultsIn: each resultArea ].
+	formulasMoved := false
+]
+
+{ #category : 'editing' }
+XLSXWorkbook >> valueChangedAt: aCell [
+	"The formulas that depend on the cell are looked for when somebody asks for their result, or when the workbook is written."
+
+	self changed: aCell reference asXLSXArea in: aCell sheet
+]
+
+{ #category : 'writing' }
+XLSXWorkbook >> writeOn: aBinaryStream [
+	"Write the workbook. What the edits did not touch has the same bytes as in the file."
+
+	self needsCalculation ifTrue: [ self askForCalculation ].
+	package writeOn: aBinaryStream
+]
+
+{ #category : 'writing' }
+XLSXWorkbook >> writeTo: aFileReference [
+	"Write the workbook to a file, which may be the one that it comes from. The file is replaced only when all is written."
+
+	| file temporary |
+	file := aFileReference asFileReference.
+	self checkExtensionOf: file.
+	temporary := file parent / ('~{1}.{2}.tmp' format: {
+			              file basename.
+			              UUID new asString36 }).
+	[
+		temporary binaryWriteStreamDo: [ :stream | self writeOn: stream ].
+		file ensureDelete.
+		temporary renameTo: file basename ] ifCurtailed: [ temporary ensureDelete ]
 ]

@@ -27,6 +27,12 @@ XLSXErrorValue >> = anObject [
 	^ self species = anObject species and: [ code = anObject code ]
 ]
 
+{ #category : 'converting' }
+XLSXErrorValue >> asXLSXContentIn: aCalendar [
+
+	^ XLSXContent type: #e text: code
+]
+
 { #category : 'accessing' }
 XLSXErrorValue >> code [
 	^ code

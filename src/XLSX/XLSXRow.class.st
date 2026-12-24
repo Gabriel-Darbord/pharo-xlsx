@@ -18,8 +18,9 @@ Class {
 		'contentStart',
 		'stop',
 		'hasFormulas',
-		'isNumbered',
-		'hasNumberedCells'
+		'isChanged',
+		'changedAttributes',
+		'sourceNumber'
 	],
 	#category : 'XLSX-Model',
 	#package : 'XLSX',
@@ -33,6 +34,14 @@ XLSXRow >> at: aColumn [
 	^ (self cellAt: aColumn) ifNotNil: [ :cell | cell value ]
 ]
 
+{ #category : 'editing' }
+XLSXRow >> at: aColumn put: anObject [
+	"Put the value in the column, counted from 1. See XLSXSheet>>at:put:."
+
+	sheet at: (XLSXReference row: number column: aColumn) put: anObject.
+	^ anObject
+]
+
 { #category : 'accessing' }
 XLSXRow >> attributeAt: aSymbol [
 	"What the file says of the row with this word, or nil. For example ht is the height."
@@ -40,9 +49,31 @@ XLSXRow >> attributeAt: aSymbol [
 	^ attributes detect: [ :each | each key == aSymbol ] ifFound: [ :each | each value ] ifNone: [ nil ]
 ]
 
+{ #category : 'editing' }
+XLSXRow >> attributeAt: aSymbol put: anObject [
+	"Give the row an attribute of the format, such as ht, or remove it with nil."
+
+	self beChanged.
+	attributes := attributes reject: [ :each | each key == aSymbol ].
+	anObject ifNotNil: [ attributes := attributes , { (aSymbol -> anObject asString) } ].
+	changedAttributes := (changedAttributes ifNil: [ Set new ])
+		                     add: aSymbol;
+		                     yourself
+]
+
 { #category : 'accessing' }
 XLSXRow >> attributes [
 	^ attributes
+]
+
+{ #category : 'editing' }
+XLSXRow >> beChanged [
+
+	self isInSheet ifFalse: [
+			XLSXEditError signal:
+				'The row {1} was read without being kept. Edit the cells of the sheet, with #at:put:, or ask the sheet for its #rows.' ].
+	isChanged := true.
+	sheet beChanged
 ]
 
 { #category : 'accessing' }
@@ -63,6 +94,25 @@ XLSXRow >> cellAt: aColumn [
 	^ nil
 ]
 
+{ #category : 'editing' }
+XLSXRow >> cellToEditAt: aColumn [
+	"The cell in this column. It is added when the file has none, with the style of the row or of the column."
+
+	| cell index |
+	(self cellAt: aColumn) ifNotNil: [ :found | ^ found ].
+	self beChanged.
+	cell := XLSXCell new.
+	cell setRow: self column: aColumn.
+	cell type: #n style: self styleIndexForNewCells.
+	cell styleIndex = 0 ifTrue: [ cell type: #n style: (sheet styleIndexOfColumn: aColumn) ].
+	index := cells findFirst: [ :each | each column > aColumn ].
+	cells := index = 0
+		         ifTrue: [ cells , { cell } ]
+		         ifFalse: [ (cells first: index - 1) , { cell } , (cells allButFirst: index - 1) ].
+	sheet cellAdded: cell reference.
+	^ cell
+]
+
 { #category : 'accessing' }
 XLSXRow >> cells [
 	"The cells that the file has, from left to right. A row of a sheet in memory reads its cells when they are asked for."
@@ -77,8 +127,29 @@ XLSXRow >> cells: aCollection [
 ]
 
 { #category : 'accessing' }
+XLSXRow >> cellsToWrite [
+	"My cells, without keeping them when nobody changed one."
+
+	^ cells ifNil: [ sheet readCellsOf: self ]
+]
+
+{ #category : 'accessing' }
+XLSXRow >> changedAttributes [
+
+	^ changedAttributes ifNil: [ #(  ) ]
+]
+
+{ #category : 'accessing' }
 XLSXRow >> contentStart [
 	^ contentStart
+]
+
+{ #category : 'enumerating' }
+XLSXRow >> formulaCellsDo: aBlock [
+	"The cells are not kept when the row did not keep them before."
+
+	hasFormulas ifFalse: [ ^ self ].
+	(cells ifNil: [ sheet readCellsOf: self ]) select: [ :each | each hasFormula ] thenDo: aBlock
 ]
 
 { #category : 'testing' }
@@ -93,12 +164,6 @@ XLSXRow >> hasFormulas: aBoolean [
 	hasFormulas := aBoolean
 ]
 
-{ #category : 'initialization' }
-XLSXRow >> hasNumberedCells: aBoolean [
-
-	hasNumberedCells := aBoolean
-]
-
 { #category : 'accessing' }
 XLSXRow >> height [
 	"The height in points, or nil when it is the usual one."
@@ -107,14 +172,47 @@ XLSXRow >> height [
 ]
 
 { #category : 'testing' }
+XLSXRow >> isChanged [
+
+	^ isChanged or: [ self isMoved ]
+]
+
+{ #category : 'testing' }
 XLSXRow >> isHidden [
 
 	^ #( '1' 'true' ) includes: (self attributeAt: #hidden)
 ]
 
+{ #category : 'testing' }
+XLSXRow >> isInSheet [
+	"A row that #rowsDo: gave is not kept, so changing it would be lost."
+
+	^ sheet isLoaded and: [ (sheet rowAt: number) == self ]
+]
+
+{ #category : 'testing' }
+XLSXRow >> isMoved [
+
+	^ number ~= sourceNumber
+]
+
+{ #category : 'testing' }
+XLSXRow >> isNew [
+	"Whether the file does not have me yet."
+
+	^ start isNil
+]
+
 { #category : 'accessing' }
 XLSXRow >> number [
 	^ number
+]
+
+{ #category : 'private' }
+XLSXRow >> number: anInteger [
+	"The sheet moves me, with my cells."
+
+	number := anInteger
 ]
 
 { #category : 'printing' }
@@ -133,28 +231,32 @@ XLSXRow >> readFrom: aScanner [
 
 	start := aScanner start.
 	contentStart := aScanner stop.
-	isNumbered := false.
 	1 to: aScanner attributeCount do: [ :index |
 			| name |
 			name := (aScanner attributeNameAt: index) localName.
-			name == #r
-				ifTrue: [ isNumbered := true ]
-				ifFalse: [ name == #spans ifFalse: [ attributes := attributes , { (name -> (aScanner attributeValueAt: index)) } ] ] ]
+			(name == #r or: [ name == #spans ]) ifFalse: [
+				attributes := attributes , { (name -> (aScanner attributeValueAt: index)) } ] ]
 ]
 
 { #category : 'initialization' }
 XLSXRow >> setSheet: aSheet number: anInteger [
 
 	sheet := aSheet.
-	number := anInteger.
+	number := sourceNumber := anInteger.
 	attributes := #(  ).
-	hasFormulas := false.
-	isNumbered := hasNumberedCells := true
+	hasFormulas := isChanged := false
 ]
 
 { #category : 'accessing' }
 XLSXRow >> sheet [
 	^ sheet
+]
+
+{ #category : 'accessing' }
+XLSXRow >> sourceNumber [
+	"The number that I had in the file, which my cells still have there."
+
+	^ sourceNumber
 ]
 
 { #category : 'accessing' }
@@ -171,6 +273,13 @@ XLSXRow >> stop [
 XLSXRow >> stop: anOffset [
 
 	stop := anOffset
+]
+
+{ #category : 'private' }
+XLSXRow >> styleIndexForNewCells [
+
+	(#( '1' 'true' ) includes: (self attributeAt: #customFormat)) ifFalse: [ ^ 0 ].
+	^ (XLSXNumberParser numberFrom: ((self attributeAt: #s) ifNil: [ '0' ])) ifNil: [ 0 ]
 ]
 
 { #category : 'accessing' }

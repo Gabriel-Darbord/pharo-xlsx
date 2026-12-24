@@ -118,6 +118,17 @@ XLSXArea >> includesRow: aRow column: aColumn [
 	^ (aRow between: firstRow and: lastRow) and: [ aColumn between: firstColumn and: lastColumn ]
 ]
 
+{ #category : 'converting' }
+XLSXArea >> including: aReference [
+	"The smallest area with me and the cell."
+
+	^ self class
+		  firstRow: (firstRow min: aReference row)
+		  column: (firstColumn min: aReference column)
+		  lastRow: (lastRow max: aReference row)
+		  column: (lastColumn max: aReference column)
+]
+
 { #category : 'testing' }
 XLSXArea >> intersects: anArea [
 
@@ -172,4 +183,15 @@ XLSXArea >> setFirstRow: top column: left lastRow: bottom column: right [
 	firstColumn := left.
 	lastRow := bottom.
 	lastColumn := right
+]
+
+{ #category : 'accessing' }
+XLSXArea >> withRowsFrom: top to: bottom [
+	"The same columns in other rows."
+
+	^ self class
+		  firstRow: top
+		  column: firstColumn
+		  lastRow: bottom
+		  column: lastColumn
 ]

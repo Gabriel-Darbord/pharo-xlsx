@@ -17,7 +17,8 @@ Class {
 		'formula',
 		'styleIndex',
 		'start',
-		'stop'
+		'stop',
+		'changes'
 	],
 	#category : 'XLSX-Model',
 	#package : 'XLSX',
@@ -31,6 +32,20 @@ XLSXCell >> booleanValue [
 	(#( '0' 'false' ) includes: text) ifTrue: [ ^ false ].
 	text isEmpty ifTrue: [ ^ nil ].
 	^ self signalBadValue
+]
+
+{ #category : 'accessing' }
+XLSXCell >> changes [
+	"What the file has to say in another way: my #address, my #style, my #value with the formula, the text of my #formula, or a #result to remove."
+
+	^ changes ifNil: [ #(  ) ]
+]
+
+{ #category : 'editing' }
+XLSXCell >> clear [
+	"Remove the value and the formula, and keep the style."
+
+	self value: nil
 ]
 
 { #category : 'accessing' }
@@ -51,11 +66,42 @@ XLSXCell >> dateValue [
 		  do: [ self signalBadValue ]
 ]
 
+{ #category : 'editing' }
+XLSXCell >> dropResult [
+	"My value may be wrong after an edit. Without it, Excel computes the formula when it opens the file."
+
+	text ifNil: [ ^ self ].
+	row beChanged.
+	type := #n.
+	text := nil.
+	self noteChange: #result.
+	self workbook needsCalculation: true
+]
+
+{ #category : 'private' }
+XLSXCell >> forgetFormula [
+	"The cells that share my formula get it from another cell."
+
+	formula ifNil: [ ^ self ].
+	formula isMaster ifTrue: [ self sheet passOnFormulaOf: self ].
+	formula := nil.
+	self workbook formulaRemoved
+]
+
 { #category : 'accessing' }
 XLSXCell >> formula [
 	"The text of my formula without the equals sign, or nil when I have none."
 
 	^ formula ifNotNil: [ formula textAt: self reference ]
+]
+
+{ #category : 'editing' }
+XLSXCell >> formula: aString [
+	"See XLSXSheet>>at:putFormula:. A cell without a formula has nil."
+
+	aString ifNil: [ ^ self value: nil ].
+	row beChanged.
+	self sheet at: self reference putFormula: aString
 ]
 
 { #category : 'accessing' }
@@ -81,6 +127,25 @@ XLSXCell >> isEmpty [
 	"Whether I have no value and no formula, but maybe a style."
 
 	^ text isNil and: [ formula isNil ]
+]
+
+{ #category : 'testing' }
+XLSXCell >> isNew [
+
+	^ start isNil
+]
+
+{ #category : 'testing' }
+XLSXCell >> isResult [
+	"Whether a formula gives my value, which may be the array formula of another cell."
+
+	^ formula isNotNil or: [ (row sheet arrayAreaAtRow: row number column: column) isNotNil ]
+]
+
+{ #category : 'private' }
+XLSXCell >> noteChange: aSymbol [
+
+	(self changes includes: aSymbol) ifFalse: [ changes := self changes , { aSymbol } ]
 ]
 
 { #category : 'accessing' }
@@ -120,6 +185,15 @@ XLSXCell >> reference [
 ]
 
 { #category : 'accessing' }
+XLSXCell >> resultArea [
+	"The cells that my formula fills: mine alone, unless it is an array formula or a data table."
+
+	^ formula coversOtherCells
+		  ifTrue: [ formula area ]
+		  ifFalse: [ self reference asXLSXArea ]
+]
+
+{ #category : 'accessing' }
 XLSXCell >> row [
 	^ row
 ]
@@ -131,6 +205,15 @@ XLSXCell >> setRow: aRow column: aColumn [
 	column := aColumn.
 	type := #n.
 	styleIndex := 0
+]
+
+{ #category : 'private' }
+XLSXCell >> setType: aSymbol text: aString [
+
+	type := aSymbol.
+	text := aString.
+	self noteChange: #value.
+	self workbook valueChangedAt: self
 ]
 
 { #category : 'private' }
@@ -187,9 +270,48 @@ XLSXCell >> style [
 	^ self workbook styles at: styleIndex
 ]
 
+{ #category : 'editing' }
+XLSXCell >> style: aStyle [
+	"Take a style of my workbook, such as the one of another cell."
+
+	row beChanged.
+	styleIndex := self workbook styles indexOf: aStyle.
+	self noteChange: #style
+]
+
 { #category : 'accessing' }
 XLSXCell >> styleIndex [
 	^ styleIndex
+]
+
+{ #category : 'private' }
+XLSXCell >> takeContent: aContent [
+	"My style is kept, except when a date needs the format of a date."
+
+	row beChanged.
+	self forgetFormula.
+	self setType: aContent type text: aContent text.
+	(aContent isShownBy: self style numberFormat) ifFalse: [ self style: (self style withNumberFormat: aContent numberFormat code) ]
+]
+
+{ #category : 'editing' }
+XLSXCell >> takeFormula: aFormula [
+	"Have the same formula in another form. The result does not change."
+
+	row beChanged.
+	formula := aFormula.
+	self noteChange: #formula
+]
+
+{ #category : 'private' }
+XLSXCell >> takeFormulaText: aString [
+
+	row beChanged.
+	self forgetFormula.
+	self setType: #n text: nil.
+	formula := XLSXFormula text: aString.
+	row hasFormulas: true.
+	self workbook formulaAdded: self
 ]
 
 { #category : 'accessing' }
@@ -217,8 +339,9 @@ XLSXCell >> type: aSymbol style: anInteger [
 
 { #category : 'accessing' }
 XLSXCell >> value [
-	"What I hold, or the last result of my formula. A number with the format of a date is a date."
+	"What I hold, or the last result of my formula. A number with the format of a date is a date. The answer is nil after an edit that may change the result."
 
+	self isResult ifTrue: [ self workbook updateResults ].
 	text ifNil: [ ^ nil ].
 	type == #n ifTrue: [ ^ self numericValue ].
 	type == #s ifTrue: [ ^ self sharedValue ].
@@ -227,6 +350,14 @@ XLSXCell >> value [
 	type == #e ifTrue: [ ^ XLSXErrorValue code: text ].
 	type == #d ifTrue: [ ^ self dateValue ].
 	^ self signalBadValue
+]
+
+{ #category : 'editing' }
+XLSXCell >> value: anObject [
+	"See XLSXSheet>>at:put:."
+
+	row beChanged.
+	self sheet at: self reference put: anObject
 ]
 
 { #category : 'accessing' }

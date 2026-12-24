@@ -9,6 +9,12 @@ String >> asXLSXArea [
 ]
 
 { #category : '*XLSX' }
+String >> asXLSXContentIn: aCalendar [
+
+	^ XLSXContent string: self
+]
+
+{ #category : '*XLSX' }
 String >> asXLSXReference [
 
 	^ XLSXReference

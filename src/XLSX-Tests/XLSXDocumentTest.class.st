@@ -42,7 +42,7 @@ XLSXDocumentTest >> testAttributes [
 	document setAttribute: #x of: document root to: 'it''s'.
 	document removeAttribute: #y of: document root.
 	document setAttribute: #w of: document root to: '"' , accented.
-	self assert: document isWritten: ('<a w="&quot;{1}" x=''it&#39;s'' z="3"/>' format: { accented })
+	self assert: document isWritten: ('<a x=''it&#39;s'' z="3" w="&quot;{1}"/>' format: { accented })
 ]
 
 { #category : 'tests' }

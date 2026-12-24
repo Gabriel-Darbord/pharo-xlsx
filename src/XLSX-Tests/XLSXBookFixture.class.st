@@ -15,7 +15,8 @@ Class {
 		'prologue',
 		'epilogue',
 		'parts',
-		'mainType'
+		'mainType',
+		'types'
 	],
 	#category : 'XLSX-Tests-Fixtures',
 	#package : 'XLSX-Tests',
@@ -36,7 +37,6 @@ XLSXBookFixture >> allParts [
 		all add: ('xl/worksheets/sheet{1}.xml' format: { index }) -> (self element: 'worksheet' with: each last) ].
 	sharedStrings ifNotNil: [ all add: 'xl/sharedStrings.xml' -> (self element: 'sst' with: sharedStrings) ].
 	styles ifNotNil: [ all add: 'xl/styles.xml' -> (self element: 'styleSheet' with: styles) ].
-	all addAll: parts.
 	^ all
 ]
 
@@ -44,21 +44,31 @@ XLSXBookFixture >> allParts [
 XLSXBookFixture >> bytes [
 
 	^ ByteArray streamContents: [ :stream |
-			  | writer |
+			  | writer replaced |
 			  writer := XLSXArchiveWriter on: stream.
-			  self allParts do: [ :each | writer addMemberNamed: each key contents: each value utf8Encoded ].
+			  replaced := parts collect: [ :each | each key ].
+			  self allParts , parts
+				  reject: [ :each | (replaced includes: each key) and: [ (parts includes: each) not ] ]
+				  thenDo: [ :each | writer addMemberNamed: each key contents: each value utf8Encoded ].
 			  writer finish ]
 ]
 
 { #category : 'private' }
 XLSXBookFixture >> contentTypes [
 
-	^ '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="{1}"/>{2}</Types>'
-		  format: {
-				  mainType.
-				  (String streamContents: [ :stream |
-						   (1 to: sheets size) do: [ :each |
-								   stream << ('<Override PartName="/xl/worksheets/sheet{1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' format: { each }) ] ]) }
+	| overrides |
+	overrides := OrderedCollection with: 'xl/workbook.xml' -> mainType.
+	sheets withIndexDo: [ :each :index |
+		overrides add: ('xl/worksheets/sheet{1}.xml' format: { index }) -> 'openxmlformats-officedocument.spreadsheetml.worksheet+xml' ].
+	overrides addAll: types.
+	^ '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>{1}</Types>'
+		  format: { (String streamContents: [ :stream |
+					   overrides do: [ :each |
+							   stream << ('<Override PartName="/{1}" ContentType="{2}"/>' format: {
+									    each key.
+									    ((each value includes: $/)
+										     ifTrue: [ each value ]
+										     ifFalse: [ 'application/vnd.' , each value ]) }) ] ]) }
 ]
 
 { #category : 'private' }
@@ -101,6 +111,7 @@ XLSXBookFixture >> initialize [
 	super initialize.
 	sheets := OrderedCollection new.
 	parts := OrderedCollection new.
+	types := OrderedCollection new.
 	mainType := 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml'.
 	prologue := epilogue := ''
 ]
@@ -113,9 +124,17 @@ XLSXBookFixture >> mainType: aString [
 
 { #category : 'writing' }
 XLSXBookFixture >> part: aName contents: aString [
-	"Add any other part, such as xl/worksheets/_rels/sheet1.xml.rels. Its type is the one of XML."
+	"Add any other part, such as xl/worksheets/_rels/sheet1.xml.rels, or replace one of mine. The type of a new part is the one of XML."
 
 	parts add: aName -> aString
+]
+
+{ #category : 'accessing' }
+XLSXBookFixture >> part: aName type: aType contents: aString [
+	"The type is the end of the content type, after application/vnd."
+
+	types add: aName -> aType.
+	self part: aName contents: aString
 ]
 
 { #category : 'accessing' }
@@ -138,6 +157,13 @@ XLSXBookFixture >> relationships: associations [
 										    index.
 										    each key.
 										    each value }) ] ]) }
+]
+
+{ #category : 'accessing' }
+XLSXBookFixture >> relationshipsOfSheet: anIndex are: associations [
+	"Each association goes from the type of a relationship to its target."
+
+	self part: ('xl/worksheets/_rels/sheet{1}.xml.rels' format: { anIndex }) contents: (self relationships: associations)
 ]
 
 { #category : 'writing' }

@@ -22,6 +22,29 @@ XLSXTestCase >> reread: aWorkbook [
 ]
 
 { #category : 'private' }
+XLSXTestCase >> rowsOf: aSheet [
+	"The XML of the rows, as the workbook writes them."
+
+	| source start |
+	source := self sourceOf: aSheet.
+	start := (source findString: '<sheetData>') + 11.
+	^ source copyFrom: start to: (source findString: '</sheetData>') - 1
+]
+
+{ #category : 'private' }
+XLSXTestCase >> sheetWithRows: aString [
+
+	^ (self workbookWithRows: aString) sheets first
+]
+
+{ #category : 'private' }
+XLSXTestCase >> sourceOf: aSheet [
+	"The XML of the sheet as the workbook writes it."
+
+	^ aSheet part contents utf8Decoded
+]
+
+{ #category : 'private' }
 XLSXTestCase >> workbookWithRows: aString [
 
 	^ XLSXBookFixture new

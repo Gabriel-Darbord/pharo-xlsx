@@ -110,13 +110,20 @@ XLSXPackage >> parts [
 XLSXPackage >> partsReachableFrom: aPart [
 	"The part with those that its relationships lead to, directly or not."
 
+	^ self partsReachableFrom: aPart without: nil
+]
+
+{ #category : 'accessing' }
+XLSXPackage >> partsReachableFrom: aPart without: anotherPart [
+	"The parts that the relationships lead to when they may not go through the other part."
+
 	| found pending |
 	found := OrderedCollection new.
 	pending := OrderedCollection with: aPart.
 	[ pending isEmpty ] whileFalse: [
 			| next |
 			next := pending removeFirst.
-			(found includes: next) ifFalse: [
+			(next == anotherPart or: [ found includes: next ]) ifFalse: [
 					found add: next.
 					next relationships do: [ :each | each part ifNotNil: [ :part | pending add: part ] ] ] ].
 	^ found

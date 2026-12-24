@@ -19,7 +19,17 @@ Class {
 		'source',
 		'frame',
 		'sharedFormulas',
-		'relationshipId'
+		'relationshipId',
+		'isChanged',
+		'removedRanges',
+		'contentStart',
+		'contentStop',
+		'mergedIndex',
+		'arrayIndex',
+		'tables',
+		'extent',
+		'arrayAreas',
+		'columnStyles'
 	],
 	#category : 'XLSX-Model',
 	#package : 'XLSX',
@@ -27,10 +37,103 @@ Class {
 }
 
 { #category : 'accessing' }
+XLSXSheet class >> elementNames [
+	"The elements of a sheet in the order of the format. A program may add AlternateContent before the drawings, and Excel wants the order."
+
+	^ #( sheetPr dimension sheetViews sheetFormatPr cols sheetData sheetCalcPr sheetProtection protectedRanges scenarios autoFilter
+	     sortState dataConsolidate customSheetViews mergeCells phoneticPr conditionalFormatting dataValidations hyperlinks printOptions
+	     pageMargins pageSetup headerFooter rowBreaks colBreaks customProperties cellWatches ignoredErrors smartTags drawing legacyDrawing
+	     legacyDrawingHF drawingHF picture oleObjects AlternateContent controls webPublishItems tableParts extLst )
+]
+
+{ #category : 'private' }
+XLSXSheet >> addArrayArea: anArea [
+
+	arrayAreas := (arrayAreas ifNil: [ OrderedCollection new ])
+		              add: anArea;
+		              yourself.
+	arrayIndex := nil
+]
+
+{ #category : 'editing' }
+XLSXSheet >> addRow: values [
+	"Put the values in the row after the last one that has a value, from the column A. A nil leaves its cell as it is. Answer the row."
+
+	| number row |
+	self checkIsWorksheet.
+	row := self rows reversed detect: [ :each | (each cells allSatisfy: [ :cell | cell isEmpty ]) not ] ifNone: [ nil ].
+	number := row ifNil: [ 1 ] ifNotNil: [ row number + 1 ].
+	values doWithIndex: [ :each :column | each ifNotNil: [ self at: (XLSXReference row: number column: column) put: each ] ].
+	^ self rowToEditAt: number
+]
+
+{ #category : 'private' }
+XLSXSheet >> addToFrame: aString named: aSymbol [
+	"Add an element at the place that the format gives to its name."
+
+	| order |
+	order := self class elementNames.
+	self frame add: aString to: frame root before: (order allButFirst: (order indexOf: aSymbol))
+]
+
+{ #category : 'private' }
+XLSXSheet >> arrayAreaAtRow: aRow column: aColumn [
+	"The area of the array formula or of the data table that fills the cell with others, or nil. I know them once I keep my rows."
+
+	arrayAreas ifNil: [ ^ nil ].
+	arrayIndex ifNil: [
+			arrayIndex := XLSXAreaIndex new.
+			arrayAreas do: [ :each | arrayIndex add: each value: each ] ].
+	^ arrayIndex valueAtRow: aRow column: aColumn
+]
+
+{ #category : 'accessing' }
 XLSXSheet >> at: anAddress [
 	"The value of the cell, or nil when it is empty."
 
 	^ (self cellAt: anAddress) ifNotNil: [ :cell | cell value ]
+]
+
+{ #category : 'accessing' }
+XLSXSheet >> at: anAddress put: anObject [
+	"Put a value in the cell and keep its style: a number, a string, a boolean, a Date, a DateAndTime, a Time, a Duration, an XLSXErrorValue, or nil for no value. A formula that was there is removed. A string that starts with an equals sign stays a string."
+
+	| reference content |
+	reference := XLSXReference from: anAddress.
+	content := anObject asXLSXContentIn: workbook calendar.
+	self checkIsWorksheet.
+	self checkContent: content at: reference.
+	(anObject ifNil: [ self cellAt: reference ] ifNotNil: [ self cellToEditAt: reference ]) ifNotNil: [ :cell |
+		cell takeContent: content ].
+	^ anObject
+]
+
+{ #category : 'accessing' }
+XLSXSheet >> at: anAddress putFormula: aString [
+	"The formula is as the file writes it: function names in English, and commas between the arguments. The equals sign is not needed. The cell has no value until Excel or another program computes the workbook."
+
+	| reference text |
+	reference := XLSXReference from: anAddress.
+	text := XLSXFormula checkedText: aString.
+	self checkIsWorksheet.
+	self checkFormulaAt: reference.
+	(self cellToEditAt: reference) takeFormulaText: text.
+	^ aString
+]
+
+{ #category : 'editing' }
+XLSXSheet >> beChanged [
+
+	self isChanged ifTrue: [ ^ self ].
+	isChanged := true.
+	self part contentsBlock: [ :stream | XLSXSheetWriter write: self on: stream ]
+]
+
+{ #category : 'editing' }
+XLSXSheet >> cellAdded: aReference [
+	"The sheet says which area its cells take."
+
+	extent := extent ifNil: [ aReference asXLSXArea ] ifNotNil: [ extent including: aReference ]
 ]
 
 { #category : 'accessing' }
@@ -42,10 +145,134 @@ XLSXSheet >> cellAt: anAddress [
 	^ (self rowAt: reference row) ifNotNil: [ :row | row cellAt: reference column ]
 ]
 
+{ #category : 'accessing' }
+XLSXSheet >> cellToEditAt: anAddress [
+	"The cell, which is added when the file has none."
+
+	| reference |
+	reference := XLSXReference from: anAddress.
+	^ (self rowToEditAt: reference row) cellToEditAt: reference column
+]
+
 { #category : 'enumerating' }
 XLSXSheet >> cellsDo: aBlock [
 
 	self rowsDo: [ :row | row cells do: aBlock ]
+]
+
+{ #category : 'checking' }
+XLSXSheet >> checkArrayAt: aReference [
+
+	self rows.
+	(self arrayAreaAtRow: aReference row column: aReference column) ifNotNil: [ :area |
+			XLSXEditError signal:
+				('{1} is part of {2}, which one array formula or data table fills. Its cells cannot change one by one.' format: {
+						 aReference.
+						 area }) ]
+]
+
+{ #category : 'checking' }
+XLSXSheet >> checkContent: aContent at: aReference [
+	"Refuse what would leave the sheet broken, so that Excel would repair it or lose the value."
+
+	aContent text ifNil: [ self checkArrayAt: aReference ] ifNotNil: [ self checkIsFreeAt: aReference ].
+	self tables do: [ :each | each checkContent: aContent at: aReference ]
+]
+
+{ #category : 'checking' }
+XLSXSheet >> checkFormulaAt: aReference [
+
+	self checkIsFreeAt: aReference.
+	self tables do: [ :each | each checkFormulaAt: aReference ]
+]
+
+{ #category : 'checking' }
+XLSXSheet >> checkIsFreeAt: aReference [
+
+	self checkArrayAt: aReference.
+	(self mergedIndex valueAtRow: aReference row column: aReference column) ifNotNil: [ :area |
+			area first = aReference ifFalse: [
+					XLSXEditError signal: ('{1} is inside the merged area {2}, which shows only the value of {3}.' format: {
+								 aReference.
+								 area.
+								 area first }) ] ]
+]
+
+{ #category : 'checking' }
+XLSXSheet >> checkIsWorksheet [
+
+	self isWorksheet ifFalse: [ XLSXEditError signal: ('The sheet {1} has no cells.' format: { name printString }) ]
+]
+
+{ #category : 'editing' }
+XLSXSheet >> checkRow: aRow [
+
+	(aRow isInteger and: [ aRow between: 1 and: XLSXReference maximumRow ]) ifFalse: [
+		XLSXValueError signal: ('A sheet has no row {1}.' format: { aRow }) ]
+]
+
+{ #category : 'editing' }
+XLSXSheet >> clearAt: anAddress [
+	"Remove the value and the formula, and keep the style."
+
+	self at: anAddress put: nil
+]
+
+{ #category : 'accessing' }
+XLSXSheet >> contentStart [
+	"Where the rows start in the source, or 0 when the file has no element for them."
+
+	^ contentStart ifNil: [ 0 ]
+]
+
+{ #category : 'accessing' }
+XLSXSheet >> contentStop [
+
+	^ contentStop ifNil: [ 0 ]
+]
+
+{ #category : 'editing' }
+XLSXSheet >> copyStyleFrom: anAddress to: anArea [
+	"Give all the cells of the area the style of one cell."
+
+	| style area |
+	style := self styleAt: anAddress.
+	area := XLSXArea from: anArea.
+	area firstRow to: area lastRow do: [ :row |
+	area firstColumn to: area lastColumn do: [ :column | self styleAt: (XLSXReference row: row column: column) put: style ] ]
+]
+
+{ #category : 'editing' }
+XLSXSheet >> dropResultsIn: anArea [
+	"The formula at the start of the area may have another result now. When it is no longer there, the area keeps its values."
+
+	| cell |
+	cell := self cellAt: anArea first.
+	(cell isNotNil and: [ cell hasFormula and: [ cell resultArea = anArea ] ]) ifFalse: [ ^ self ].
+	anArea isOneCell ifTrue: [ ^ cell dropResult ].
+	self rows select: [ :row | row number between: anArea firstRow and: anArea lastRow ] thenDo: [ :row |
+		row cells select: [ :each | each column between: anArea firstColumn and: anArea lastColumn ] thenDo: [ :each | each dropResult ] ]
+]
+
+{ #category : 'private' }
+XLSXSheet >> extendDimension [
+
+	| element |
+	extent ifNil: [ ^ self ].
+	element := self frame root elementNamed: #dimension.
+	element ifNotNil: [
+			| area |
+			area := XLSXArea from: (element attributeAt: #ref ifAbsent: [ '' ]) ifInvalid: [ extent ].
+			area := (area including: extent first) including: extent last.
+			area asString = (element attributeAt: #ref) ifFalse: [ frame setAttribute: #ref of: element to: area ] ].
+	extent := nil
+]
+
+{ #category : 'private' }
+XLSXSheet >> forgetRows [
+	"Free the memory that I took to look at my rows. I read them again when they are asked for."
+
+	rows := frame := source := contentStart := contentStop := arrayAreas := arrayIndex := mergedIndex := sharedFormulas := nil
 ]
 
 { #category : 'accessing' }
@@ -55,11 +282,41 @@ XLSXSheet >> formulaAt: anAddress [
 	^ (self cellAt: anAddress) ifNotNil: [ :cell | cell formula ]
 ]
 
+{ #category : 'enumerating' }
+XLSXSheet >> formulaCellsDo: aBlock [
+
+	rows ifNotNil: [ ^ rows do: [ :row | row formulaCellsDo: aBlock ] ].
+	self isWorksheet ifTrue: [
+		(XLSXSheetReader on: self) rowsDo: [ :row | row cells select: [ :each | each hasFormula ] thenDo: aBlock ] ]
+]
+
+{ #category : 'private' }
+XLSXSheet >> formulaCellsIn: anArea do: aBlock [
+	"The cells are kept, so the block may change them."
+
+	self rows do: [ :row |
+			(row hasFormulas and: [ row number between: anArea firstRow and: anArea lastRow ]) ifTrue: [
+				row cells select: [ :each | each hasFormula ] thenDo: aBlock ] ]
+]
+
 { #category : 'accessing' }
 XLSXSheet >> frame [
 	"The XML of the sheet without its rows: what I say of columns, merged cells, links and the rest."
 
 	rows ifNil: [ self load ].
+	^ frame
+]
+
+{ #category : 'writing' }
+XLSXSheet >> frameToWrite [
+	"My frame with an element that is ready for the rows, and with the area that my cells take now."
+
+	| data |
+	self extendDimension.
+	data := frame root elementNamed: #sheetData.
+	data ifNil: [ self addToFrame: ('<{1}></{1}>' format: { (frame prefixed: 'sheetData') }) named: #sheetData ].
+	(data isNotNil and: [ data isEmptyElement and: [ rows isNotEmpty ] ]) ifTrue: [
+		frame replaceElement: data with: ('<{1}></{1}>' format: { data qualifiedName }) ].
 	^ frame
 ]
 
@@ -96,11 +353,45 @@ XLSXSheet >> indexOfRow: anInteger [
 	^ low negated
 ]
 
+{ #category : 'initialization' }
+XLSXSheet >> initialize [
+
+	super initialize.
+	isChanged := false
+]
+
+{ #category : 'editing' }
+XLSXSheet >> insertRows: aNumber before: aRow [
+	"Add empty rows. What is below goes down, and all that names a cell follows: formulas, names, tables, charts, comments. The new rows have no style: see #copyStyleFrom:to:. An error is signaled, and nothing changes, when something cannot follow."
+
+	self checkIsWorksheet.
+	self checkRow: aRow.
+	(aNumber isInteger and: [ aNumber > 0 ]) ifFalse: [ XLSXValueError signal: 'The number of rows to add must be 1 or more.' ].
+	(self rows isNotEmpty and: [ rows last number >= aRow and: [ rows last number + aNumber > XLSXReference maximumRow ] ]) ifTrue: [
+			XLSXEditError signal: ('No row was added to the sheet {1}: its last row, {2}, would leave the sheet.' format: {
+						 name printString.
+						 rows last number }) ].
+	(XLSXShiftPlan for: (XLSXRowInsertion sheet: self first: aRow count: aNumber)) run
+]
+
+{ #category : 'testing' }
+XLSXSheet >> isChanged [
+
+	^ isChanged
+]
+
 { #category : 'testing' }
 XLSXSheet >> isHidden [
 	"A hidden sheet may be shown again in Excel, but a very hidden one only by a macro."
 
 	^ state ~= #visible
+]
+
+{ #category : 'testing' }
+XLSXSheet >> isLoaded [
+	"Whether I keep my rows, because somebody asked for one or changed one."
+
+	^ rows isNotNil
 ]
 
 { #category : 'testing' }
@@ -126,7 +417,9 @@ XLSXSheet >> load [
 			source := XLSXXMLScanner utf8From: self part contents.
 			reader := XLSXSheetReader new setSheet: self scanner: (part scannerOn: source).
 			reader placesDo: [ :row | read add: row ].
-			frame := self frameWithout: reader contentStart to: reader contentStop ].
+			contentStart := reader contentStart.
+			contentStop := reader contentStop.
+			frame := self frameWithout: contentStart to: contentStop ].
 	rows := read
 ]
 
@@ -151,6 +444,15 @@ XLSXSheet >> mergedAreas [
 								   (each attributeAt: #ref) printString }) ] ]
 ]
 
+{ #category : 'private' }
+XLSXSheet >> mergedIndex [
+
+	mergedIndex ifNil: [
+			mergedIndex := XLSXAreaIndex new.
+			self mergedAreas do: [ :each | mergedIndex add: each value: each ] ].
+	^ mergedIndex
+]
+
 { #category : 'accessing' }
 XLSXSheet >> name [
 	^ name
@@ -164,6 +466,28 @@ XLSXSheet >> part [
 			  part ifNil: [
 				  XLSXFormatError signal: ('The workbook names the sheet {1}, but the file has no part for it.' format: { name printString }) ].
 			  part ]
+]
+
+{ #category : 'private' }
+XLSXSheet >> passOnFormulaOf: aCell [
+	"The first of the other cells that share the formula gets its text, and gives it to the rest."
+
+	| formula followers first area |
+	formula := aCell formulaObject.
+	followers := OrderedCollection new.
+	self formulaCellsIn: formula extent do: [ :each | each formulaObject master == formula ifTrue: [ followers add: each ] ].
+	followers ifEmpty: [ ^ sharedFormulas removeKey: formula sharedIndex ifAbsent: [ ] ].
+	first := followers first.
+	area := followers inject: first reference asXLSXArea into: [ :sum :each | sum including: each reference ].
+	first takeFormula: (XLSXFormula new
+			 setKind: #shared
+			 text: first formula
+			 area: area
+			 sharedIndex: formula sharedIndex;
+			 setCell: first reference;
+			 setExtent: area).
+	sharedFormulas at: formula sharedIndex put: first formulaObject.
+	followers allButFirst do: [ :each | each formulaObject setMaster: first formulaObject ]
 ]
 
 { #category : 'printing' }
@@ -187,6 +511,32 @@ XLSXSheet >> relationship [
 	^ relationship
 ]
 
+{ #category : 'editing' }
+XLSXSheet >> removeRow: aRow [
+
+	self removeRowsFrom: aRow to: aRow
+]
+
+{ #category : 'editing' }
+XLSXSheet >> removeRowsFrom: aRow to: anotherRow [
+	"Remove the rows with their cells and their comments. What is below goes up, and all that names a cell follows. An error is signaled, and nothing changes, when a formula, a name or a chart needs one of the rows."
+
+	self checkIsWorksheet.
+	self checkRow: aRow.
+	self checkRow: anotherRow.
+	aRow <= anotherRow ifFalse: [
+			XLSXValueError signal: ('The row {1} is after the row {2}.' format: {
+						 aRow.
+						 anotherRow }) ].
+	(XLSXShiftPlan for: (XLSXRowRemoval sheet: self first: aRow count: anotherRow - aRow + 1)) run
+]
+
+{ #category : 'accessing' }
+XLSXSheet >> removedRanges [
+
+	^ removedRanges ifNil: [ #(  ) ]
+]
+
 { #category : 'accessing' }
 XLSXSheet >> rowAt: anInteger [
 	"The row with this number, from 1, or nil when the file has none."
@@ -194,6 +544,23 @@ XLSXSheet >> rowAt: anInteger [
 	| index |
 	index := self indexOfRow: anInteger.
 	^ index > 0 ifTrue: [ rows at: index ]
+]
+
+{ #category : 'accessing' }
+XLSXSheet >> rowToEditAt: anInteger [
+	"The row with this number, which is added when the file has none."
+
+	| index row |
+	self checkIsWorksheet.
+	index := self indexOfRow: anInteger.
+	index > 0 ifTrue: [ ^ rows at: index ].
+	(anInteger between: 1 and: XLSXReference maximumRow) ifFalse: [
+		XLSXValueError signal: ('A sheet has no row {1}.' format: { anInteger }) ].
+	row := XLSXRow new setSheet: self number: anInteger.
+	row cells: #(  ).
+	rows add: row beforeIndex: index negated.
+	self beChanged.
+	^ row
 ]
 
 { #category : 'accessing' }
@@ -206,7 +573,9 @@ XLSXSheet >> rows [
 
 { #category : 'enumerating' }
 XLSXSheet >> rowsDo: aBlock [
+	"The rows are not kept in memory, so they cannot be edited. See #rows."
 
+	workbook updateResults.
 	rows ifNotNil: [ ^ rows do: aBlock ].
 	self isWorksheet ifTrue: [ (XLSXSheetReader on: self) rowsDo: aBlock ]
 ]
@@ -229,11 +598,90 @@ XLSXSheet >> sharedFormulas [
 	^ sharedFormulas ifNil: [ sharedFormulas := Dictionary new ]
 ]
 
+{ #category : 'private' }
+XLSXSheet >> shiftRows: aShift [
+	"Take the rows away that are lost, and give the others their new numbers. The formulas and the rest are already right."
+
+	| kept |
+	self beChanged.
+	kept := OrderedCollection new: rows size.
+	removedRanges := OrderedCollection withAll: self removedRanges.
+	rows do: [ :each |
+			(aShift row: each number)
+				ifNil: [
+						each isNew ifFalse: [
+								removedRanges add: {
+										each start.
+										each stop } ] ]
+				ifNotNil: [ :number |
+						each number: number.
+						kept add: each ] ].
+	rows := kept.
+	extent := extent ifNotNil: [ aShift area: extent ].
+	arrayAreas := arrayAreas ifNotNil: [ (arrayAreas collect: [ :each | aShift area: each ]) copyWithout: nil ].
+	arrayIndex := mergedIndex := nil
+]
+
+{ #category : 'accessing' }
+XLSXSheet >> source [
+	"The XML of the file, which the places of the rows count in."
+
+	^ source
+]
+
 { #category : 'accessing' }
 XLSXSheet >> state [
 	"Either #visible, #hidden or #veryHidden."
 
 	^ state
+]
+
+{ #category : 'accessing' }
+XLSXSheet >> styleAt: anAddress [
+	"The style that the cell has, or would have."
+
+	| reference index row |
+	reference := XLSXReference from: anAddress.
+	row := self rowAt: reference row.
+	index := row ifNil: [ 0 ] ifNotNil: [
+			         (row cellAt: reference column) ifNotNil: [ :cell | ^ cell style ].
+			         row styleIndexForNewCells ].
+	index = 0 ifTrue: [ index := self styleIndexOfColumn: reference column ].
+	^ workbook styles at: index
+]
+
+{ #category : 'accessing' }
+XLSXSheet >> styleAt: anAddress put: aStyle [
+	"Give the cell a style of this workbook, such as the one of another cell. The value does not change."
+
+	(self cellToEditAt: anAddress) style: aStyle.
+	^ aStyle
+]
+
+{ #category : 'private' }
+XLSXSheet >> styleIndexOfColumn: aColumn [
+	"The style that the sheet gives to the empty cells of the column."
+
+	columnStyles ifNil: [
+			columnStyles := (self frame root elementsAt: #cols named: #col)
+				                collect: [ :each |
+						                {
+							                (each integerAt: #min ifAbsent: [ 0 ]).
+							                (each integerAt: #max ifAbsent: [ 0 ]).
+							                (each integerAt: #style ifAbsent: [ 0 ]) } ]
+				                as: Array ].
+	^ columnStyles detect: [ :each | aColumn between: each first and: each second ] ifFound: [ :each | each third ] ifNone: [ 0 ]
+]
+
+{ #category : 'accessing' }
+XLSXSheet >> tables [
+	"The tables of the sheet: areas with a name, whose columns have names."
+
+	relationship ifNil: [ ^ #(  ) ].
+	^ tables ifNil: [
+			  tables := (self part relationships ofType: 'table')
+				            select: [ :each | each part isNotNil ]
+				            thenCollect: [ :each | XLSXTable new setSheet: self part: each part ] ]
 ]
 
 { #category : 'accessing' }

@@ -41,6 +41,22 @@ XLSXFormulaReference class >> prefix: aString first: aCorner last: anotherCorner
 ]
 
 { #category : 'accessing' }
+XLSXFormulaReference class >> sheetNamesIn: aPrefix [
+	"The prefix ends with an exclamation mark, as in 'My sheet'!"
+
+	| name |
+	name := aPrefix allButLast.
+	(name isNotEmpty and: [ name first = $' ]) ifTrue: [ name := name allButFirst allButLast copyReplaceAll: '''''' with: '''' ].
+	^ $: split: name
+]
+
+{ #category : 'visiting' }
+XLSXFormulaReference >> addTargetsIn: aSheet for: dependencies to: targets [
+
+	^ dependencies addReference: self in: aSheet to: targets
+]
+
+{ #category : 'accessing' }
 XLSXFormulaReference >> area [
 
 	| corners rows columns |
@@ -65,8 +81,24 @@ XLSXFormulaReference >> area [
 ]
 
 { #category : 'accessing' }
+XLSXFormulaReference >> corners [
+	"My two ends, which are the same for one cell."
+
+	^ {
+		  first.
+		  (last ifNil: [ first ]) }
+]
+
+{ #category : 'accessing' }
 XLSXFormulaReference >> first [
 	^ first
+]
+
+{ #category : 'testing' }
+XLSXFormulaReference >> hasRelativeRow [
+	"Whether copying the formula to another row changes me."
+
+	^ self corners anySatisfy: [ :each | each row isNotNil and: [ each rowIsFixed not ] ]
 ]
 
 { #category : 'testing' }
@@ -119,11 +151,13 @@ XLSXFormulaReference >> sheetName [
 XLSXFormulaReference >> sheetNames [
 	"The names before the exclamation mark: none, one, or the two ends of Sheet1:Sheet3!A1."
 
-	| name |
-	prefix ifNil: [ ^ #(  ) ].
-	name := prefix allButLast.
-	(name isNotEmpty and: [ name first = $' ]) ifTrue: [ name := name allButFirst allButLast copyReplaceAll: '''''' with: '''' ].
-	^ $: split: name
+	^ prefix ifNil: [ #(  ) ] ifNotNil: [ self class sheetNamesIn: prefix ]
+]
+
+{ #category : 'moving' }
+XLSXFormulaReference >> shiftedBy: aShift in: aSheet [
+
+	^ aShift reference: self in: aSheet
 ]
 
 { #category : 'copying' }

@@ -13,16 +13,106 @@ Class {
 		'area',
 		'sharedIndex',
 		'master',
-		'masterCell'
+		'masterCell',
+		'tokens',
+		'extent'
 	],
 	#category : 'XLSX-Formulas',
 	#package : 'XLSX',
 	#tag : 'Formulas'
 }
 
+{ #category : 'checking' }
+XLSXFormula class >> checkWordsOf: aString [
+
+	| closing |
+	closing := OrderedCollection new.
+	(XLSXFormulaScanner tokensOf: aString) do: [ :each |
+			each isUnfinished ifTrue: [ self signalBadFormula: aString because: 'a quote or a bracket is not closed' ].
+			each text = '(' ifTrue: [ closing addLast: ')' ].
+			each text = '{' ifTrue: [ closing addLast: '}' ].
+			((each text = ')' or: [ each text = '}' ]) and: [ closing isEmpty or: [ closing removeLast ~= each text ] ]) ifTrue: [
+				self signalBadFormula: aString because: 'a parenthesis is closed but not opened' ].
+			(each text = ';' and: [ closing isEmpty or: [ closing last ~= '}' ] ]) ifTrue: [
+				self signalBadFormula: aString because: 'the arguments need commas between them, not semicolons' ] ].
+	closing ifNotEmpty: [ self signalBadFormula: aString because: 'a parenthesis is not closed' ]
+]
+
+{ #category : 'checking' }
+XLSXFormula class >> checkedText: aString [
+	"The text for the file, without the equals sign. I know the words of a formula and not its grammar, so I refuse only the errors that make Excel repair the file most often."
+
+	| text |
+	text := aString trimBoth.
+	(text beginsWith: '=') ifTrue: [ text := text allButFirst trimBoth ].
+	text ifEmpty: [ XLSXValueError signal: 'A formula cannot be empty.' ].
+	text size > self maximumSize ifTrue: [
+			XLSXValueError signal: ('A formula has at most {1} characters. This one has {2}.' format: {
+						 self maximumSize.
+						 text size }) ].
+	self checkWordsOf: text.
+	^ text
+]
+
+{ #category : 'accessing' }
+XLSXFormula class >> maximumSize [
+	"The longest formula that Excel opens."
+
+	^ 8192
+]
+
+{ #category : 'signalling' }
+XLSXFormula class >> signalBadFormula: aString because: aReason [
+
+	XLSXValueError signal: ('The formula {1} is not possible: {2}.' format: {
+				 (aString truncateWithElipsisTo: 80) printString.
+				 aReason })
+]
+
+{ #category : 'instance creation' }
+XLSXFormula class >> text: aString [
+	"A formula of one cell, without the equals sign."
+
+	^ self new
+		  setKind: #normal
+		  text: aString
+		  area: nil
+		  sharedIndex: nil
+]
+
+{ #category : 'accessing' }
+XLSXFormula >> addFollowerAt: aReference [
+	"Remember which cells share me. The area in the file may be too small."
+
+	extent := (extent ifNil: [ XLSXArea from: masterCell ]) including: aReference
+]
+
 { #category : 'accessing' }
 XLSXFormula >> area [
 	^ area
+]
+
+{ #category : 'private' }
+XLSXFormula >> checkMasterAt: aReference [
+
+	master ifNil: [
+			XLSXFormatError signal: ('The cell {1} shares the formula {2}, which no cell gives.' format: {
+						 aReference.
+						 sharedIndex }) ]
+]
+
+{ #category : 'testing' }
+XLSXFormula >> coversOtherCells [
+	"Whether my results fill several cells, which only have a meaning together."
+
+	^ (self isArray or: [ self isDataTable ]) and: [ area isNotNil and: [ area isOneCell not ] ]
+]
+
+{ #category : 'accessing' }
+XLSXFormula >> extent [
+	"An area with all the cells that share me."
+
+	^ extent ifNil: [ XLSXArea from: masterCell ]
 ]
 
 { #category : 'testing' }
@@ -56,6 +146,12 @@ XLSXFormula >> kind [
 ]
 
 { #category : 'accessing' }
+XLSXFormula >> master [
+
+	^ master
+]
+
+{ #category : 'accessing' }
 XLSXFormula >> masterCell [
 
 	^ masterCell
@@ -66,6 +162,12 @@ XLSXFormula >> setCell: aReference [
 	"The place that my text is written for."
 
 	masterCell := aReference
+]
+
+{ #category : 'initialization' }
+XLSXFormula >> setExtent: anArea [
+
+	extent := anArea
 ]
 
 { #category : 'initialization' }
@@ -101,13 +203,31 @@ XLSXFormula >> textAt: aReference [
 
 	text isNotEmpty ifTrue: [ ^ text ].
 	kind == #dataTable ifTrue: [ ^ nil ].
-	self isShared ifFalse: [ ^ '' ].
-	master ifNil: [
-			XLSXFormatError signal: ('The cell {1} shares the formula {2}, which no cell gives.' format: {
-						 aReference.
-						 sharedIndex }) ].
-	^ XLSXFormulaScanner
-		  translate: master text
-		  byRows: aReference row - master masterCell row
-		  columns: aReference column - master masterCell column
+	^ XLSXFormulaScanner textOf: (self tokensAt: aReference)
+]
+
+{ #category : 'accessing' }
+XLSXFormula >> tokensAt: aReference [
+	"The words of my formula for the cell at this place. The words of a formula that cells share are kept for them."
+
+	| rows columns |
+	text isNotEmpty ifTrue: [
+			self isShared ifFalse: [ ^ XLSXFormulaScanner tokensOf: text ].
+			^ tokens ifNil: [ tokens := XLSXFormulaScanner tokensOf: text ] ].
+	self isShared ifFalse: [ ^ #(  ) ].
+	self checkMasterAt: aReference.
+	rows := aReference row - master masterCell row.
+	columns := aReference column - master masterCell column.
+	^ (master tokensAt: master masterCell) collect: [ :each | each movedByRows: rows columns: columns ]
+]
+
+{ #category : 'copying' }
+XLSXFormula >> withText: aString area: anArea [
+	"The same kind of formula with another text, at another place."
+
+	^ self class new
+		  setKind: kind
+		  text: aString
+		  area: anArea
+		  sharedIndex: sharedIndex
 ]

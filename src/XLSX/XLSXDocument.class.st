@@ -83,11 +83,13 @@ XLSXDocument >> edit: aBlock [
 
 { #category : 'private' }
 XLSXDocument >> editedBytes [
-	"Edits at the same place are made in the order in which they were asked for."
+	"Edits at the same place are made in the order in which they were asked for, but what is added there comes before what is replaced."
 
 	| sorted position |
 	sorted := edits asArray sort: [ :a :b |
-		          a key first < b key first or: [ a key first = b key first and: [ a value second <= b value second ] ] ].
+			          a key first < b key first or: [
+					          a key first = b key first and: [
+						          a key last < b key last or: [ a key last = b key last and: [ a value second <= b value second ] ] ] ] ].
 	position := 0.
 	^ ByteArray streamContents: [ :stream |
 			  sorted do: [ :each |
@@ -112,6 +114,14 @@ XLSXDocument >> elementFrom: aScanner [
 	element := XLSXElement new setName: aScanner xmlName attributes: attributes start: aScanner start.
 	element contentStart: aScanner stop.
 	^ element
+]
+
+{ #category : 'private' }
+XLSXDocument >> endOfAttributesOf: anElement [
+
+	^ anElement attributes isEmpty
+		  ifTrue: [ anElement start + 1 + anElement qualifiedName utf8Encoded size ]
+		  ifFalse: [ anElement attributes last valueStop + 1 ]
 ]
 
 { #category : 'editing' }
@@ -169,6 +179,15 @@ XLSXDocument >> removeElement: anElement [
 ]
 
 { #category : 'editing' }
+XLSXDocument >> replace: aName in: anElement with: aString order: names [
+	"Put the XML in the place of the first element with this name, or where the order of the names wants it. An empty string removes the element."
+
+	^ (anElement elementNamed: aName)
+		  ifNotNil: [ :old | self replaceElement: old with: aString ]
+		  ifNil: [ self add: aString to: anElement before: (names allButFirst: (names indexOf: aName)) ]
+]
+
+{ #category : 'editing' }
 XLSXDocument >> replaceElement: anElement with: aString [
 
 	self replaceFrom: anElement start to: anElement stop with: aString
@@ -205,7 +224,7 @@ XLSXDocument >> setAttribute: aSymbol of: anElement to: anObject [
 					insert: (' {1}="{2}"' format: {
 								 aSymbol.
 								 escaped })
-					at: anElement start + 1 + anElement qualifiedName utf8Encoded size ]
+					at: (self endOfAttributesOf: anElement) ]
 ]
 
 { #category : 'initialization' }
