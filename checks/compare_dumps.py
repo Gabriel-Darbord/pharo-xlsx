@@ -151,7 +151,8 @@ def main():
             for place in places[:3]:
                 texts = [str(each.facts.get(kind.removeprefix("POI "), {}).get(place))[:150] for each in (one, other, poi) if each]
                 print("   ", place, " / ".join(texts))
-    stale = [key for key in known if key not in seen]
+    names = {path.name[: -len(".txt")] for path in paths}
+    stale = [key for key in known if key not in seen and key[0] in names]
     for workbook, kind in stale:
         print(f"{workbook}: {kind} is in the file of the known differences and is not true any more")
     print(f"{len(paths)} workbooks, {cells} cells: {alike} read the same, {len(seen)} known differences, {new} new")

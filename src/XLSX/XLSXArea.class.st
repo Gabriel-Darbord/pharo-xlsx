@@ -57,6 +57,17 @@ XLSXArea >> = anObject [
 ]
 
 { #category : 'converting' }
+XLSXArea >> asAbsoluteString [
+	"The area with dollar signs, as a name needs it: $A$1:$C$9."
+
+	^ '${1}${2}:${3}${4}' format: {
+			  (XLSXReference nameOfColumn: firstColumn).
+			  firstRow.
+			  (XLSXReference nameOfColumn: lastColumn).
+			  lastRow }
+]
+
+{ #category : 'converting' }
 XLSXArea >> asString [
 
 	^ self isOneCell

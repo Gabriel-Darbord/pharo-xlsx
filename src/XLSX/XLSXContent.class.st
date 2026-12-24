@@ -10,7 +10,8 @@ Class {
 	#instVars : [
 		'type',
 		'text',
-		'numberFormat'
+		'numberFormat',
+		'formula'
 	],
 	#category : 'XLSX-Editing',
 	#package : 'XLSX',
@@ -28,6 +29,12 @@ XLSXContent class >> float: aFloat [
 
 	aFloat isFinite ifFalse: [ XLSXValueError signal: ('A cell cannot hold {1}.' format: { aFloat printString }) ].
 	^ self type: #n text: aFloat printString
+]
+
+{ #category : 'instance creation' }
+XLSXContent class >> formula: aString [
+
+	^ self new setFormula: aString
 ]
 
 { #category : 'instance creation' }
@@ -69,6 +76,25 @@ XLSXContent class >> type: aSymbol text: aString [
 	^ self new setType: aSymbol text: aString numberFormat: nil
 ]
 
+{ #category : 'accessing' }
+XLSXContent >> formula [
+	"The text of the formula, or nil."
+
+	^ formula
+]
+
+{ #category : 'testing' }
+XLSXContent >> hasFormula [
+
+	^ formula isNotNil
+]
+
+{ #category : 'testing' }
+XLSXContent >> isEmpty [
+
+	^ text isNil and: [ formula isNil ]
+]
+
 { #category : 'testing' }
 XLSXContent >> isShownBy: aNumberFormat [
 	"Whether a cell with this format gives back the same kind of object."
@@ -82,6 +108,13 @@ XLSXContent >> numberFormat [
 	"The format that shows me as what I am, or nil when any format does."
 
 	^ numberFormat
+]
+
+{ #category : 'initialization' }
+XLSXContent >> setFormula: aString [
+
+	type := #n.
+	formula := aString
 ]
 
 { #category : 'initialization' }

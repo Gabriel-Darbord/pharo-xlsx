@@ -29,7 +29,8 @@ Class {
 		'tables',
 		'extent',
 		'arrayAreas',
-		'columnStyles'
+		'columnStyles',
+		'rowSource'
 	],
 	#category : 'XLSX-Model',
 	#package : 'XLSX',
@@ -55,16 +56,36 @@ XLSXSheet >> addArrayArea: anArea [
 	arrayIndex := nil
 ]
 
+{ #category : 'collections' }
+XLSXSheet >> addDictionaries: aCollection [
+	"Add a row for each dictionary. The first row of the sheet gives the keys. When the sheet is empty, I write all the keys in its first row."
+
+	(XLSXRecords of: self) addAll: aCollection
+]
+
 { #category : 'editing' }
 XLSXSheet >> addRow: values [
 	"Put the values in the row after the last one that has a value, from the column A. A nil leaves its cell as it is. Answer the row."
 
-	| number row |
+	| number |
 	self checkIsWorksheet.
-	row := self rows reversed detect: [ :each | (each cells allSatisfy: [ :cell | cell isEmpty ]) not ] ifNone: [ nil ].
-	number := row ifNil: [ 1 ] ifNotNil: [ row number + 1 ].
-	values doWithIndex: [ :each :column | each ifNotNil: [ self at: (XLSXReference row: number column: column) put: each ] ].
+	number := self lastRowWithValues + 1.
+	values withIndexDo: [ :each :column | each ifNotNil: [ self at: (XLSXReference row: number column: column) put: each ] ].
 	^ self rowToEditAt: number
+]
+
+{ #category : 'collections' }
+XLSXSheet >> addRows: aCollection [
+	"Add a row for each collection of values. See #addRow:."
+
+	aCollection do: [ :each | self addRow: each ]
+]
+
+{ #category : 'layout' }
+XLSXSheet >> addTableNamed: aString area: anArea [
+	"Make a table of cells that have their values already. The first row holds the names of the columns, which are different strings. Answer the table."
+
+	^ (XLSXTableMaker of: self) make: aString in: (XLSXArea from: anArea)
 ]
 
 { #category : 'private' }
@@ -74,6 +95,12 @@ XLSXSheet >> addToFrame: aString named: aSymbol [
 	| order |
 	order := self class elementNames.
 	self frame add: aString to: frame root before: (order allButFirst: (order indexOf: aSymbol))
+]
+
+{ #category : 'layout' }
+XLSXSheet >> areaMerged: anArea [
+
+	mergedIndex := nil
 ]
 
 { #category : 'private' }
@@ -87,6 +114,20 @@ XLSXSheet >> arrayAreaAtRow: aRow column: aColumn [
 	^ arrayIndex valueAtRow: aRow column: aColumn
 ]
 
+{ #category : 'collections' }
+XLSXSheet >> asArrays [
+	"The values from the cell A1 to the last row and the last column with a value: an array of rows of the same size, with nil for an empty cell."
+
+	^ (XLSXRecords of: self) arrays
+]
+
+{ #category : 'collections' }
+XLSXSheet >> asDictionaries [
+	"A dictionary for each row with values after the first one, which gives the keys as strings."
+
+	^ (XLSXRecords of: self) dictionaries
+]
+
 { #category : 'accessing' }
 XLSXSheet >> at: anAddress [
 	"The value of the cell, or nil when it is empty."
@@ -96,12 +137,15 @@ XLSXSheet >> at: anAddress [
 
 { #category : 'accessing' }
 XLSXSheet >> at: anAddress put: anObject [
-	"Put a value in the cell and keep its style: a number, a string, a boolean, a Date, a DateAndTime, a Time, a Duration, an XLSXErrorValue, or nil for no value. A formula that was there is removed. A string that starts with an equals sign stays a string."
+	"Put a value in the cell and keep its style: a number, a string, a boolean, a Date, a DateAndTime, a Time, a Duration, an XLSXErrorValue, an XLSXFormula, or nil for no value. A formula that was there is removed. A string that starts with an equals sign stays a string."
 
 	| reference content |
 	reference := XLSXReference from: anAddress.
 	content := anObject asXLSXContentIn: workbook calendar.
 	self checkIsWorksheet.
+	content formula ifNotNil: [ :text |
+			self at: reference putFormula: text.
+			^ anObject ].
 	self checkContent: content at: reference.
 	(anObject ifNil: [ self cellAt: reference ] ifNotNil: [ self cellToEditAt: reference ]) ifNotNil: [ :cell |
 		cell takeContent: content ].
@@ -123,8 +167,10 @@ XLSXSheet >> at: anAddress putFormula: aString [
 
 { #category : 'editing' }
 XLSXSheet >> beChanged [
+	"From here on my part has the contents that I write, so I read the ones of the file first."
 
 	self isChanged ifTrue: [ ^ self ].
+	self frame.
 	isChanged := true.
 	self part contentsBlock: [ :stream | XLSXSheetWriter write: self on: stream ]
 ]
@@ -160,6 +206,15 @@ XLSXSheet >> cellsDo: aBlock [
 	self rowsDo: [ :row | row cells do: aBlock ]
 ]
 
+{ #category : 'accessing' }
+XLSXSheet >> cellsIn: anArea do: aBlock [
+	"Evaluate the block with each cell that the file has in the area."
+
+	self rows
+		select: [ :row | row number between: anArea firstRow and: anArea lastRow ]
+		thenDo: [ :row | row cells select: [ :each | each column between: anArea firstColumn and: anArea lastColumn ] thenDo: aBlock ]
+]
+
 { #category : 'checking' }
 XLSXSheet >> checkArrayAt: aReference [
 
@@ -184,6 +239,15 @@ XLSXSheet >> checkFormulaAt: aReference [
 
 	self checkIsFreeAt: aReference.
 	self tables do: [ :each | each checkFormulaAt: aReference ]
+]
+
+{ #category : 'checking' }
+XLSXSheet >> checkHasRows [
+
+	rowSource ifNil: [ ^ self ].
+	XLSXEditError signal:
+		('The rows of the sheet {1} are made when the workbook is written. Its cells can be read after the file is opened again.'
+			 format: { name printString })
 ]
 
 { #category : 'checking' }
@@ -268,6 +332,20 @@ XLSXSheet >> extendDimension [
 	extent := nil
 ]
 
+{ #category : 'layout' }
+XLSXSheet >> filterArea [
+	"The cells that the filter of the sheet uses, or nil. A table has its own filter."
+
+	^ (XLSXFilter of: self) area
+]
+
+{ #category : 'layout' }
+XLSXSheet >> filterArea: anArea [
+	"Put the buttons of a filter in the first row of the area, such as 'A1:C9'. All rows stay visible. A nil removes the filter."
+
+	(XLSXFilter of: self) area: (anArea ifNotNil: [ XLSXArea from: anArea ])
+]
+
 { #category : 'private' }
 XLSXSheet >> forgetRows [
 	"Free the memory that I took to look at my rows. I read them again when they are asked for."
@@ -315,7 +393,7 @@ XLSXSheet >> frameToWrite [
 	self extendDimension.
 	data := frame root elementNamed: #sheetData.
 	data ifNil: [ self addToFrame: ('<{1}></{1}>' format: { (frame prefixed: 'sheetData') }) named: #sheetData ].
-	(data isNotNil and: [ data isEmptyElement and: [ rows isNotEmpty ] ]) ifTrue: [
+	(data isNotNil and: [ data isEmptyElement and: [ rows isNotEmpty or: [ rowSource isNotNil ] ] ]) ifTrue: [
 		frame replaceElement: data with: ('<{1}></{1}>' format: { data qualifiedName }) ].
 	^ frame
 ]
@@ -328,6 +406,26 @@ XLSXSheet >> frameWithout: start to: stop [
 		  on: (start ifNil: [ source ] ifNotNil: [ (source first: start) , (source allButFirst: stop) ])
 		  limits: workbook package limits
 		  source: part name
+]
+
+{ #category : 'layout' }
+XLSXSheet >> freezeRows: aNumber columns: anotherNumber [
+	"The first rows and columns stay on the screen when the user moves. Two zeros free them."
+
+	(XLSXPanes of: self) freezeRows: aNumber columns: anotherNumber
+]
+
+{ #category : 'layout' }
+XLSXSheet >> frozenColumns [
+
+	^ (XLSXPanes of: self) columns
+]
+
+{ #category : 'layout' }
+XLSXSheet >> frozenRows [
+	"How many rows stay on the screen when the user moves."
+
+	^ (XLSXPanes of: self) rows
 ]
 
 { #category : 'accessing' }
@@ -409,6 +507,31 @@ XLSXSheet >> isWorksheet [
 ]
 
 { #category : 'private' }
+XLSXSheet >> lastRowWithValues [
+
+	| index |
+	index := self rows findLast: [ :each | each cells anySatisfy: [ :cell | cell isEmpty not ] ].
+	^ index = 0
+		  ifTrue: [ 0 ]
+		  ifFalse: [ (rows at: index) number ]
+]
+
+{ #category : 'layout' }
+XLSXSheet >> linkAt: anAddress [
+	"Where the link of the cell goes, or nil. A place of the workbook begins with a number sign: '#Sheet2!A1'."
+
+	^ (XLSXLinks of: self) at: (XLSXReference from: anAddress)
+]
+
+{ #category : 'layout' }
+XLSXSheet >> linkAt: anAddress put: aString [
+	"Link the cell to an address of the web, or to a place of the workbook such as '#Sheet2!A1'. A nil removes the link. The value and the style of the cell do not change."
+
+	(XLSXLinks of: self) at: (XLSXReference from: anAddress) put: aString.
+	^ aString
+]
+
+{ #category : 'private' }
 XLSXSheet >> load [
 
 	| read reader |
@@ -421,6 +544,13 @@ XLSXSheet >> load [
 			contentStop := reader contentStop.
 			frame := self frameWithout: contentStart to: contentStop ].
 	rows := read
+]
+
+{ #category : 'layout' }
+XLSXSheet >> mergeArea: anArea [
+	"Show the cells of the area, such as 'A1:C1', as one. Only the first one may have a value."
+
+	(XLSXMerger of: self) merge: (XLSXArea from: anArea)
 ]
 
 { #category : 'accessing' }
@@ -546,6 +676,13 @@ XLSXSheet >> rowAt: anInteger [
 	^ index > 0 ifTrue: [ rows at: index ]
 ]
 
+{ #category : 'writing' }
+XLSXSheet >> rowSource [
+	"The block that makes the rows, or nil. See #writeRowsWith:."
+
+	^ rowSource
+]
+
 { #category : 'accessing' }
 XLSXSheet >> rowToEditAt: anInteger [
 	"The row with this number, which is added when the file has none."
@@ -567,6 +704,7 @@ XLSXSheet >> rowToEditAt: anInteger [
 XLSXSheet >> rows [
 	"The rows that the file has. This keeps the XML of the sheet in memory, but #rowsDo: does not."
 
+	self checkHasRows.
 	rows ifNil: [ self load ].
 	^ rows
 ]
@@ -575,6 +713,7 @@ XLSXSheet >> rows [
 XLSXSheet >> rowsDo: aBlock [
 	"The rows are not kept in memory, so they cannot be edited. See #rows."
 
+	self checkHasRows.
 	workbook updateResults.
 	rows ifNotNil: [ ^ rows do: aBlock ].
 	self isWorksheet ifTrue: [ (XLSXSheetReader on: self) rowsDo: aBlock ]
@@ -673,6 +812,13 @@ XLSXSheet >> styleIndexOfColumn: aColumn [
 	^ columnStyles detect: [ :each | aColumn between: each first and: each second ] ifFound: [ :each | each third ] ifNone: [ 0 ]
 ]
 
+{ #category : 'layout' }
+XLSXSheet >> tableAdded: aPart [
+
+	tables := nil.
+	^ self tables detect: [ :each | each part == aPart ]
+]
+
 { #category : 'accessing' }
 XLSXSheet >> tables [
 	"The tables of the sheet: areas with a name, whose columns have names."
@@ -684,7 +830,33 @@ XLSXSheet >> tables [
 				            thenCollect: [ :each | XLSXTable new setSheet: self part: each part ] ]
 ]
 
+{ #category : 'layout' }
+XLSXSheet >> widthOfColumn: aColumn [
+	"The width in characters, or nil when the file does not say it. The column is a string such as 'B', or a number from 1."
+
+	^ (XLSXColumns of: self) widthOf: (XLSXReference columnFrom: aColumn)
+]
+
+{ #category : 'layout' }
+XLSXSheet >> widthOfColumn: aColumn put: aNumber [
+	"The width is about the number of digits that the cells show, from 0 to 255."
+
+	(XLSXColumns of: self) widthOf: (XLSXReference columnFrom: aColumn) put: aNumber.
+	^ aNumber
+]
+
 { #category : 'accessing' }
 XLSXSheet >> workbook [
 	^ workbook
+]
+
+{ #category : 'writing' }
+XLSXSheet >> writeRowsWith: aBlock [
+	"Make the rows when the workbook is written, so that a large sheet does not fill the memory. The block gets an XLSXRowStream each time the workbook is written. The sheet must have no rows, and its cells cannot be read before the file is opened again."
+
+	self checkIsWorksheet.
+	self rows ifNotEmpty: [ XLSXEditError signal: ('The sheet {1} has rows already.' format: { name printString }) ].
+	self beChanged.
+	(self frame root elementNamed: #dimension) ifNotNil: [ :element | frame removeElement: element ].
+	rowSource := aBlock
 ]

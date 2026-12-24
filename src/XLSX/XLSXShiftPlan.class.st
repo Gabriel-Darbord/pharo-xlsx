@@ -48,6 +48,8 @@ XLSXShiftPlan >> checkParts [
 	self class unknownTypes do: [ :each |
 			(workbook package partsWithType: each key) ifNotEmpty: [
 				self refuse: ('the workbook holds {1}, which this library cannot change' format: { each value }) ] ].
+	(workbook sheets anySatisfy: [ :each | each rowSource isNotNil ]) ifTrue: [
+		self refuse: 'the rows of a sheet are made when the workbook is written, and their formulas cannot follow' ].
 	shift sheet part relationships do: [ :each |
 			(self class knownRelations includes: each type) ifFalse: [
 				self refuse: ('the sheet has a part of the type {1}, which this library does not know' format: { each type printString }) ] ]

@@ -16,9 +16,22 @@ XLSXTestCase class >> isAbstract [
 ]
 
 { #category : 'private' }
+XLSXTestCase >> newSheet [
+	"The only sheet of a new workbook."
+
+	^ XLSXWorkbook new addSheetNamed: 'Data'
+]
+
+{ #category : 'private' }
 XLSXTestCase >> reread: aWorkbook [
 
 	^ XLSXWorkbook fromBytes: aWorkbook bytes
+]
+
+{ #category : 'private' }
+XLSXTestCase >> rereadSheet: aSheet [
+
+	^ (self reread: aSheet workbook) sheetNamed: aSheet name
 ]
 
 { #category : 'private' }

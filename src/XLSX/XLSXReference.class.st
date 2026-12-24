@@ -19,6 +19,19 @@ Class {
 	#tag : 'Model'
 }
 
+{ #category : 'columns' }
+XLSXReference class >> columnFrom: anObject [
+	"The number of the column that a string such as 'AB' or a number means."
+
+	| column |
+	column := anObject isString
+		          ifTrue: [ self columnNamed: anObject ]
+		          ifFalse: [ anObject ].
+	(column isInteger and: [ column between: 1 and: self maximumColumn ]) ifFalse: [
+		XLSXValueError signal: ('A sheet has no column {1}.' format: { anObject printString }) ].
+	^ column
+]
+
 { #category : 'converting' }
 XLSXReference class >> columnNamed: aString [
 	"The number of a column such as 'AB', or nil."

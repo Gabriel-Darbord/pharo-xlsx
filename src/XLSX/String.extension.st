@@ -15,6 +15,15 @@ String >> asXLSXContentIn: aCalendar [
 ]
 
 { #category : '*XLSX' }
+String >> asXLSXFormula [
+	"The string as a formula for a cell. The equals sign is not needed."
+
+	"'SUM(A1:A9)' asXLSXFormula"
+
+	^ XLSXFormula text: (XLSXFormula checkedText: self)
+]
+
+{ #category : '*XLSX' }
 String >> asXLSXReference [
 
 	^ XLSXReference

@@ -176,6 +176,31 @@ XLSXSheetWriter >> writeAttribute: aString value: aValue [
 		nextPutAll: '"'
 ]
 
+{ #category : 'rows' }
+XLSXSheetWriter >> writeCellAt: anAddress style: anInteger content: aContent [
+	"The content is a cell or an XLSXContent."
+
+	self writeStart: 'c'.
+	writer
+		nextPutAll: ' r="';
+		nextPutAll: anAddress;
+		nextPutAll: '"'.
+	anInteger = 0 ifFalse: [
+			writer
+				nextPutAll: ' s="';
+				print: anInteger;
+				nextPutAll: '"' ].
+	aContent type == #n ifFalse: [
+			writer
+				nextPutAll: ' t="';
+				nextPutAll: aContent type;
+				nextPutAll: '"' ].
+	aContent isEmpty ifTrue: [ ^ writer nextPutAll: '/>' ].
+	writer nextPutAll: '>'.
+	self writeContentOf: aContent on: writer.
+	self writeEnd: 'c'
+]
+
 { #category : 'writing' }
 XLSXSheetWriter >> writeChangedCell: aCell [
 
@@ -256,17 +281,16 @@ XLSXSheetWriter >> writeEnd: aName on: aWriter [
 		nextPutAll: '>'
 ]
 
-{ #category : 'writing' }
+{ #category : 'rows' }
+XLSXSheetWriter >> writeEndOfRow [
+
+	self writeEnd: 'row'
+]
+
+{ #category : 'rows' }
 XLSXSheetWriter >> writeNewCell: aCell [
 
-	self writeStart: 'c'.
-	self writeAttribute: ' r="' value: aCell reference asString.
-	aCell styleIndex = 0 ifFalse: [ self writeAttribute: ' s="' value: aCell styleIndex printString ].
-	aCell type == #n ifFalse: [ self writeAttribute: ' t="' value: aCell type ].
-	aCell isEmpty ifTrue: [ ^ writer nextPutAll: '/>' ].
-	writer nextPutAll: '>'.
-	self writeContentOf: aCell on: writer.
-	self writeEnd: 'c'
+	self writeCellAt: aCell reference asString style: aCell styleIndex content: aCell
 ]
 
 { #category : 'writing' }
@@ -285,6 +309,7 @@ XLSXSheetWriter >> writeNewRow: aRow [
 XLSXSheetWriter >> writeRows [
 
 	| splicer last |
+	sheet rowSource ifNotNil: [ :block | ^ self writeRowsWith: block ].
 	last := sheet contentStart.
 	splicer := self splicerFrom: last removed: sheet removedRanges.
 	sheet rows do: [ :row |
@@ -301,6 +326,12 @@ XLSXSheetWriter >> writeRows [
 	splicer copyTo: sheet contentStop
 ]
 
+{ #category : 'rows' }
+XLSXSheetWriter >> writeRowsWith: aBlock [
+
+	aBlock value: (XLSXRowStream new setSheet: sheet writer: self)
+]
+
 { #category : 'private' }
 XLSXSheetWriter >> writeStart: aName [
 
@@ -315,6 +346,16 @@ XLSXSheetWriter >> writeStart: aName on: aWriter [
 		nextPutAll: '<';
 		nextPutAll: prefix;
 		nextPutAll: aName
+]
+
+{ #category : 'rows' }
+XLSXSheetWriter >> writeStartOfRow: anInteger [
+
+	self writeStart: 'row'.
+	writer
+		nextPutAll: ' r="';
+		print: anInteger;
+		nextPutAll: '">'
 ]
 
 { #category : 'writing' }

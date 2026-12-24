@@ -92,6 +92,12 @@ XLSXFormula >> area [
 	^ area
 ]
 
+{ #category : 'converting' }
+XLSXFormula >> asXLSXContentIn: aCalendar [
+
+	^ XLSXContent formula: text
+]
+
 { #category : 'private' }
 XLSXFormula >> checkMasterAt: aReference [
 

@@ -34,6 +34,36 @@ XLSXPackage class >> fromBytes: aByteArray limits: aLimits [
 	^ self new setArchive: (XLSXArchive fromBytes: aByteArray limits: aLimits) limits: aLimits
 ]
 
+{ #category : 'instance creation' }
+XLSXPackage class >> newWorkbook [
+	"The parts of a workbook without sheets."
+
+	^ self fromBytes: (ByteArray streamContents: [ :stream |
+				   | writer |
+				   writer := XLSXArchiveWriter on: stream.
+				   self newWorkbookParts do: [ :each |
+					   writer
+						   addMemberNamed: each key
+						   contents: ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' , each value) utf8Encoded ].
+				   writer finish ])
+]
+
+{ #category : 'private' }
+XLSXPackage class >> newWorkbookParts [
+	"XLSXStyles adds the styles, and a workbook adds its sheets."
+
+	^ {
+		  ('[Content_Types].xml'
+		   ->
+		   '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/></Types>').
+		  ('_rels/.rels'
+		   ->
+		   '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>').
+		  ('xl/workbook.xml'
+		   ->
+		   '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><bookViews><workbookView/></bookViews><sheets/></workbook>') }
+]
+
 { #category : 'editing' }
 XLSXPackage >> addPart: aPart [
 

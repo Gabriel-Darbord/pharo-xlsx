@@ -37,7 +37,7 @@ XLSXWorkbook class >> fromBytes: aByteArray [
 XLSXWorkbook class >> fromBytes: aByteArray limits: aLimits [
 	"The limits protect the image from a file made to fill its memory."
 
-	^ self new setPackage: (XLSXPackage fromBytes: aByteArray limits: aLimits)
+	^ self on: (XLSXPackage fromBytes: aByteArray limits: aLimits)
 ]
 
 { #category : 'instance creation' }
@@ -50,6 +50,24 @@ XLSXWorkbook class >> fromFile: aFileReference [
 XLSXWorkbook class >> fromFile: aFileReference limits: aLimits [
 
 	^ self fromBytes: (aFileReference asFileReference binaryReadStreamDo: [ :stream | stream upToEnd ]) limits: aLimits
+]
+
+{ #category : 'instance creation' }
+XLSXWorkbook class >> new [
+	"A workbook without sheets, which needs one before it is written."
+
+	| workbook |
+	workbook := self on: XLSXPackage newWorkbook.
+	workbook styles createPart.
+	^ workbook
+]
+
+{ #category : 'instance creation' }
+XLSXWorkbook class >> on: aPackage [
+
+	^ self basicNew
+		  initialize;
+		  setPackage: aPackage
 ]
 
 { #category : 'editing' }
@@ -101,8 +119,7 @@ XLSXWorkbook >> askForCalculation [
 				document
 					add: ('<{1} fullCalcOnLoad="1"/>' format: { (document prefixed: 'calcPr') })
 					to: document root
-					before: #( oleSize customWorkbookViews pivotCaches smartTagPr smartTagTypes webPublishing fileRecoveryPr webPublishObjects
-						   extLst AlternateContent ) ]
+					before: self elementNamesAfterCalculation ]
 ]
 
 { #category : 'writing' }
@@ -198,6 +215,29 @@ XLSXWorkbook >> document [
 	"The XML of the workbook, which names the sheets."
 
 	^ part document
+]
+
+{ #category : 'private' }
+XLSXWorkbook >> elementNamesAfterCalculation [
+	"The elements that the format wants after the settings of the calculation."
+
+	^ #( oleSize customWorkbookViews pivotCaches smartTagPr smartTagTypes webPublishing fileRecoveryPr webPublishObjects
+	     extLst AlternateContent )
+]
+
+{ #category : 'private' }
+XLSXWorkbook >> ensureView [
+	"The view of a sheet belongs to a view of the workbook."
+
+	| document |
+	document := self document.
+	(document root elementNamed: #bookViews) ifNil: [
+			document
+				add: ('<{1}><{2}/></{1}>' format: {
+							 (document prefixed: 'bookViews').
+							 (document prefixed: 'workbookView') })
+				to: document root
+				before: #( sheets ) ]
 ]
 
 { #category : 'results' }
@@ -309,6 +349,15 @@ XLSXWorkbook >> readSheets [
 ]
 
 { #category : 'private' }
+XLSXWorkbook >> relationshipNamespace [
+	"The one of the attributes that name a relationship. The strict variant of the format has its own."
+
+	^ (self document root namespace includesSubstring: 'purl.oclc.org')
+		  ifTrue: [ 'http://purl.oclc.org/ooxml/officeDocument/relationships' ]
+		  ifFalse: [ 'http://schemas.openxmlformats.org/officeDocument/2006/relationships' ]
+]
+
+{ #category : 'private' }
 XLSXWorkbook >> removeCalculationChain [
 	"The order in which Excel computed the formulas last time. Excel makes a new one, but repairs a file whose old one names a cell without a formula."
 
@@ -324,6 +373,37 @@ XLSXWorkbook >> removeSheet: aSheet [
 	(sheets includes: aSheet) ifFalse: [
 		XLSXValueError signal: ('The sheet {1} is not in the workbook.' format: { aSheet name printString }) ].
 	(XLSXSheetRemovalPlan for: (XLSXSheetRemoval of: aSheet)) run
+]
+
+{ #category : 'private' }
+XLSXWorkbook >> setName: aName of: aSheet to: aFormula [
+	"Give the sheet a hidden name of its own, or remove the name when the formula is nil."
+
+	| list index old source |
+	list := self document root elementNamed: #definedNames.
+	index := (sheets indexOf: aSheet) - 1.
+	old := list ifNotNil: [
+			       list elements
+				       detect: [ :each | (each attributeAt: #name) = aName and: [ (each integerAt: #localSheetId) = index ] ]
+				       ifNone: [ nil ] ].
+	old ifNotNil: [
+			aFormula ifNotNil: [ ^ self document setText: aFormula of: old ].
+			^ self document removeElement: (list elements size = 1
+					   ifTrue: [ list ]
+					   ifFalse: [ old ]) ].
+	aFormula ifNil: [ ^ self ].
+	source := '<{1} name="{2}" localSheetId="{3}" hidden="1">{4}</{1}>' format: {
+			          (self document prefixed: 'definedName').
+			          aName.
+			          index.
+			          (XLSXXMLWriter escaped: aFormula) }.
+	list ifNotNil: [ ^ self document add: source to: list ].
+	self document
+		add: ('<{1}>{2}</{1}>' format: {
+					 (self document prefixed: 'definedNames').
+					 source })
+		to: self document root
+		before: #( calcPr ) , self elementNamesAfterCalculation
 ]
 
 { #category : 'initialization' }
@@ -346,17 +426,14 @@ XLSXWorkbook >> sharedStrings [
 XLSXWorkbook >> sheetElementNamed: aString relationship: anIdentifier [
 	"The number of a sheet is never used twice. The prefix of the relationships is declared again, since the file may use another one."
 
-	| number relations |
-	number := sheets inject: 0 into: [ :sum :each | sum max: (each identifier ifNil: [ 0 ]) ].
-	relations := (self document root namespace includesSubstring: 'purl.oclc.org')
-		             ifTrue: [ 'http://purl.oclc.org/ooxml/officeDocument/relationships' ]
-		             ifFalse: [ 'http://schemas.openxmlformats.org/officeDocument/2006/relationships' ].
+	| number |
+	number := sheets inject: 0 into: [ :max :each | max max: (each identifier ifNil: [ 0 ]) ].
 	^ '<{1} name="{2}" sheetId="{3}" r:id="{4}" xmlns:r="{5}"/>' format: {
 			  (self document prefixed: 'sheet').
 			  (XLSXXMLWriter escapedAttribute: aString).
 			  (number + 1).
 			  anIdentifier.
-			  relations }
+			  self relationshipNamespace }
 ]
 
 { #category : 'accessing' }
@@ -411,6 +488,7 @@ XLSXWorkbook >> valueChangedAt: aCell [
 XLSXWorkbook >> writeOn: aBinaryStream [
 	"Write the workbook. What the edits did not touch has the same bytes as in the file."
 
+	sheets ifEmpty: [ XLSXEditError signal: 'A workbook needs a sheet: see #addSheetNamed:.' ].
 	self needsCalculation ifTrue: [ self askForCalculation ].
 	package writeOn: aBinaryStream
 ]

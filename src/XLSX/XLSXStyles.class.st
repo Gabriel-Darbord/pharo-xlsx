@@ -89,11 +89,12 @@ XLSXStyles >> createList: aList [
 
 { #category : 'private' }
 XLSXStyles >> createPart [
-	"A workbook without styles gets the ones that Excel gives to a new workbook."
+	"A workbook without styles gets the ones that Excel gives to a new workbook. Some programs look for the usual name of the part."
 
 	| name |
 	part ifNotNil: [ ^ self ].
-	name := workbookPart package unusedNameLike: workbookPart folder , 'styles{1}.xml'.
+	name := workbookPart folder , 'styles.xml'.
+	(workbookPart package partNamed: name) ifNotNil: [ name := workbookPart package unusedNameLike: workbookPart folder , 'styles{1}.xml' ].
 	part := workbookPart package
 		        addPartNamed: name
 		        contentType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml'
