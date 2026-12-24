@@ -51,9 +51,9 @@ XLSXFormulaReference class >> sheetNamesIn: aPrefix [
 ]
 
 { #category : 'visiting' }
-XLSXFormulaReference >> addTargetsIn: aSheet for: dependencies to: targets [
+XLSXFormulaReference >> addTargetsTo: targets [
 
-	^ dependencies addReference: self in: aSheet to: targets
+	^ targets addReference: self
 ]
 
 { #category : 'accessing' }
@@ -112,6 +112,12 @@ XLSXFormulaReference >> isExternal [
 XLSXFormulaReference >> isReference [
 
 	^ true
+]
+
+{ #category : 'testing' }
+XLSXFormulaReference >> isRelative [
+
+	^ self corners anySatisfy: [ :each | each isRelative ]
 ]
 
 { #category : 'accessing' }

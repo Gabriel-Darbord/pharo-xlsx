@@ -110,6 +110,17 @@ XLSXArea >> firstRow [
 	^ firstRow
 ]
 
+{ #category : 'converting' }
+XLSXArea >> grownByRows: rows columns: columns [
+	"The same first cell with more rows and columns, up to the end of the sheet."
+
+	^ self class
+		  firstRow: firstRow
+		  column: firstColumn
+		  lastRow: (lastRow + rows min: XLSXReference maximumRow)
+		  column: (lastColumn + columns min: XLSXReference maximumColumn)
+]
+
 { #category : 'comparing' }
 XLSXArea >> hash [
 

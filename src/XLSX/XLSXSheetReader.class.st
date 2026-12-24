@@ -220,14 +220,14 @@ XLSXSheetReader >> setSheet: aSheet scanner: aScanner [
 XLSXSheetReader >> shareFormula: aFormula at: aReference [
 	"The first cell gives the formula to the others. It is the same object each time the cell is read, since it knows the cells that share it."
 
-	| master |
-	master := sharedFormulas at: aFormula sharedIndex ifAbsent: [ nil ].
 	aFormula isMaster ifFalse: [
+			| master |
+			master := sharedFormulas formulaWithIndex: aFormula sharedIndex for: aReference.
 			master ifNotNil: [ master addFollowerAt: aReference ].
 			^ aFormula setMaster: master ].
-	(master isNotNil and: [ master masterCell = aReference ]) ifTrue: [ ^ master ].
+	(sharedFormulas formulaWithIndex: aFormula sharedIndex at: aReference) ifNotNil: [ :known | ^ known ].
 	aFormula setCell: aReference.
-	^ sharedFormulas at: aFormula sharedIndex put: aFormula
+	^ sharedFormulas add: aFormula
 ]
 
 { #category : 'signalling' }

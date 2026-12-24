@@ -56,6 +56,13 @@ XLSXRowMoveTest >> formulasOf: aSheet [
 									    each formula }) ] ])
 ]
 
+{ #category : 'support' }
+XLSXRowMoveTest >> rowsWithTwoGroups [
+	"Two groups of cells share the formula 0. A1:A2 reads the column B, and A5:A6 the column C."
+
+	^ '<row r="1"><c r="A1"><f t="shared" ref="A1:A2" si="0">B1</f><v>1</v></c></row><row r="2"><c r="A2"><f t="shared" si="0"/><v>1</v></c></row><row r="5"><c r="A5"><f t="shared" ref="A5:A6" si="0">C5*2</f><v>1</v></c></row><row r="6"><c r="A6"><f t="shared" si="0"/><v>1</v></c></row>'
+]
+
 { #category : 'tests' }
 XLSXRowMoveTest >> testAddRow [
 
@@ -430,6 +437,42 @@ XLSXRowMoveTest >> testTheOtherPartsKeepTheirBytes [
 	book sheets first insertRows: 1 before: 1.
 	self deny: book sheets second part isChanged.
 	self deny: (original partNamed: 'xl/styles.xml') isChanged
+]
+
+{ #category : 'tests' }
+XLSXRowMoveTest >> testTwoGroupsWithTheSameNumber [
+
+	| sheet |
+	sheet := self sheetWithRows: self rowsWithTwoGroups.
+	self assert: (sheet formulaAt: 'A2') equals: 'B2'.
+	self assert: (sheet formulaAt: 'A6') equals: 'C6*2'.
+	sheet insertRows: 1 before: 1.
+	self assert: (self formulasOf: (self rereadSheet: sheet)) equals: 'A2=B2 A3=B3 A6=C6*2 A7=C7*2'
+]
+
+{ #category : 'tests' }
+XLSXRowMoveTest >> testTwoGroupsWithTheSameNumberLoseTheirFirstCell [
+
+	{
+		('A1' -> 'A2=B2 A5=C5*2 A6=C6*2').
+		('A5' -> 'A1=B1 A2=B2 A6=C6*2') } do: [ :each |
+			| sheet |
+			sheet := self sheetWithRows: self rowsWithTwoGroups.
+			sheet at: each key put: 3.
+			self assert: (self formulasOf: sheet) equals: each value.
+			self assert: (self formulasOf: (self rereadSheet: sheet)) equals: each value ]
+]
+
+{ #category : 'tests' }
+XLSXRowMoveTest >> testTwoGroupsWithTheSameNumberSideBySide [
+
+	| sheet |
+	sheet := self sheetWithRows:
+		         '<row r="1"><c r="A1"><f t="shared" ref="A1:A2" si="0">B1</f></c><c r="D1"><f t="shared" ref="D1:D2" si="0">E1*2</f></c></row><row r="2"><c r="A2"><f t="shared" si="0"/></c><c r="D2"><f t="shared" si="0"/></c></row>'.
+	self assert: (sheet formulaAt: 'A2') equals: 'B2'.
+	self assert: (sheet formulaAt: 'D2') equals: 'E2*2'.
+	sheet removeRow: 1.
+	self assert: (self formulasOf: (self rereadSheet: sheet)) equals: 'A1=B1 D1=E1*2'
 ]
 
 { #category : 'tests' }

@@ -105,6 +105,13 @@ XLSXFormulaCorner >> isCell [
 	^ row isNotNil and: [ column isNotNil ]
 ]
 
+{ #category : 'testing' }
+XLSXFormulaCorner >> isRelative [
+	"Whether my row or my column has no dollar sign."
+
+	^ (row isNotNil and: [ rowIsFixed not ]) or: [ column isNotNil and: [ columnIsFixed not ] ]
+]
+
 { #category : 'copying' }
 XLSXFormulaCorner >> movedByRows: rows columns: columns [
 	"As copying a formula does. A place outside the sheet comes back on the other side, as in Excel."

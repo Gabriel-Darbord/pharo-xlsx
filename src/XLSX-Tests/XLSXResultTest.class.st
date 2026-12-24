@@ -9,6 +9,38 @@ Class {
 	#tag : 'Editing'
 }
 
+{ #category : 'private' }
+XLSXResultTest >> assert: aFormula names: names dependsOn: cells notOn: others [
+	"Edit one cell of a new copy at a time, and see whether the formula in H20 loses its result, also in the file."
+
+	cells do: [ :each |
+			self
+				assert: aFormula
+				names: names
+				losesItsResult: true
+				after: each ].
+	others do: [ :each |
+			self
+				assert: aFormula
+				names: names
+				losesItsResult: false
+				after: each ]
+]
+
+{ #category : 'private' }
+XLSXResultTest >> assert: aFormula names: names losesItsResult: aBoolean after: anAddress [
+
+	| workbook copy |
+	workbook := XLSXBookFixture new
+		            rows: ('<row r="20"><c r="H20"><f>{1}</f><v>1</v></c></row>' format: { aFormula });
+		            epilogue: ('<definedNames>{1}</definedNames>' format: { names });
+		            workbook.
+	workbook sheets first at: anAddress put: 777.
+	copy := self reread: workbook.
+	self assert: anAddress -> (copy sheets first at: 'H20') isNil equals: anAddress -> aBoolean.
+	self assert: anAddress -> (copy document root elementNamed: #calcPr) isNotNil equals: anAddress -> aBoolean
+]
+
 { #category : 'tests' }
 XLSXResultTest >> chainRows [
 	"B1 depends on A1, C1 on B1, D1 on E1, and all have a result."
@@ -31,6 +63,80 @@ XLSXResultTest >> testAsksForACalculationOnlyWhenAResultIsMissing [
 ]
 
 { #category : 'tests' }
+XLSXResultTest >> testExtendsTheCellsThatSUMIFAdds [
+	"Excel gives the third argument the size of the first."
+
+	#( 'SUMIF(A1:A3,"&gt;0",C1)' 'AVERAGEIF(A1:A3,"&gt;0",C1)' 'IF(TRUE,SUMIF(A1:A3,MAX(1,2),C1:C2),0)'
+	   'SUMIF(A1:A3,1, C1 )' 'SUMIF($A$1:$A$3,1,Sheet1!$C$1)' ) do: [ :each |
+			self
+				assert: each
+				names: ''
+				dependsOn: #( 'A3' 'C1' 'C2' 'C3' )
+				notOn: #( 'A4' 'C4' 'D1' ) ].
+	self
+		assert: 'SUMIF(A1:B2,1,C5)'
+		names: ''
+		dependsOn: #( 'B2' 'C5' 'D6' )
+		notOn: #( 'E5' 'C7' ).
+	self
+		assert: 'SUMIF(A:A,1,C5)'
+		names: ''
+		dependsOn: #( 'A9' 'C5' 'C900' )
+		notOn: #( 'C4' 'D5' ).
+	self
+		assert: 'SUMIF(A1:A3,1,C1:C5)'
+		names: ''
+		dependsOn: #( 'C5' )
+		notOn: #( 'C6' ).
+	self
+		assert: 'SUMIF(A1:A3,1)'
+		names: ''
+		dependsOn: #( 'A3' )
+		notOn: #( 'C1' ).
+	self
+		assert: 'SUMIF(A1:A3,1,)'
+		names: ''
+		dependsOn: #( 'A3' )
+		notOn: #( 'C1' )
+]
+
+{ #category : 'tests' }
+XLSXResultTest >> testExtendsTheCellsThatSUMIFFindsInAnotherWay [
+	"The place of the first cell is not known then, so more results are removed than Excel needs."
+
+	self
+		assert: 'SUMIF(Tested,1,Added)'
+		names: '<definedName name="Tested">Sheet1!$A$1:$A$3</definedName><definedName name="Added">Sheet1!$C$1</definedName>'
+		dependsOn: #( 'A3' 'C1' 'C3' )
+		notOn: #( 'A4' 'C4' ).
+	self
+		assert: 'SUMIF(A1:A3,1,INDEX(C1:C5,B1))'
+		names: ''
+		dependsOn: #( 'B1' 'C1' 'C5' 'C7' )
+		notOn: #( 'C8' ).
+	self
+		assert: 'SUMIF(IF(B1,A1:A3,D1:D9),1,C1)'
+		names: ''
+		dependsOn: #( 'C9' )
+		notOn: #( 'C10' ).
+	self
+		assert: '_xlfn.LET(_xlpm.x,A1:A3,SUMIF(_xlpm.x,1,C1))'
+		names: ''
+		dependsOn: #( 'A3' 'C3' )
+		notOn: #(  ).
+	self
+		assert: '_xlfn.LET(_xlpm.x,C1,SUMIF(A1:A3,1,_xlpm.x))'
+		names: ''
+		dependsOn: #( 'A3' 'C3' )
+		notOn: #(  ).
+	self
+		assert: 'SUMIF([1]Data!A1:A3,1,[1]Data!C1)'
+		names: ''
+		dependsOn: #(  )
+		notOn: #( 'A3' 'C1' 'C3' )
+]
+
+{ #category : 'tests' }
 XLSXResultTest >> testFollowsAFormulaThatWasPut [
 
 	| sheet |
@@ -41,6 +147,47 @@ XLSXResultTest >> testFollowsAFormulaThatWasPut [
 	self assert: (sheet at: 'D1') isNil.
 	sheet at: 'F1' put: 1.
 	self assert: (sheet at: 'E1') isNil
+]
+
+{ #category : 'tests' }
+XLSXResultTest >> testFollowsNamesFromTheCellThatUsesThem [
+	"The file writes a name for the cell A1. The place before the first column is the last column."
+
+	self
+		assert: 'left*2'
+		names: '<definedName name="left">Sheet1!XFD1</definedName>'
+		dependsOn: #( 'G20' )
+		notOn: #( 'XFD1' 'G1' 'H19' ).
+	self
+		assert: 'above*2'
+		names: '<definedName name="above">Sheet1!A1048576</definedName>'
+		dependsOn: #( 'H19' )
+		notOn: #( 'A1048576' 'G20' ).
+	self
+		assert: 'mixed'
+		names: '<definedName name="mixed">Sheet1!$B1</definedName>'
+		dependsOn: #( 'B20' )
+		notOn: #( 'B1' 'I20' ).
+	self
+		assert: 'fixed'
+		names: '<definedName name="fixed">Sheet1!$B$1</definedName>'
+		dependsOn: #( 'B1' )
+		notOn: #( 'B20' ).
+	self
+		assert: 'outer'
+		names: '<definedName name="outer">SUM(left)</definedName><definedName name="left">Sheet1!XFD1</definedName>'
+		dependsOn: #( 'G20' )
+		notOn: #( 'XFD1' )
+]
+
+{ #category : 'tests' }
+XLSXResultTest >> testFollowsNamesThatAreFunctions [
+
+	self
+		assert: 'AddRate(A1)'
+		names: '<definedName name="AddRate">_xlfn.LAMBDA(_xlpm.x,_xlpm.x+Sheet1!$C$1)</definedName>'
+		dependsOn: #( 'A1' 'C1' )
+		notOn: #( 'A2' )
 ]
 
 { #category : 'tests' }
@@ -68,6 +215,21 @@ XLSXResultTest >> testFollowsOtherSheetsNamesAndTables [
 ]
 
 { #category : 'tests' }
+XLSXResultTest >> testFollowsRelativeNamesWhenRowsMove [
+	"The name means the cell three rows below. The formula of A5 reads A8. After the row 6 is lost, this is the old A9."
+
+	| sheet |
+	sheet := (XLSXBookFixture new
+		          rows:
+			          '<row r="5"><c r="A5"><f>down</f><v>5</v></c><c r="B5"><f>place</f><v>5</v></c><c r="C5"><f>A8</f><v>5</v></c></row><row r="6"/><row r="8"><c r="A8"><v>5</v></c></row>';
+		          epilogue:
+			          '<definedNames><definedName name="down">Sheet1!A4</definedName><definedName name="place">ROW()</definedName></definedNames>';
+		          workbook) sheets first.
+	sheet removeRow: 6.
+	self assert: (sheet rowAt: 5) values equals: #( nil nil 5 )
+]
+
+{ #category : 'tests' }
 XLSXResultTest >> testFollowsSharedFormulas [
 
 	| sheet |
@@ -75,6 +237,21 @@ XLSXResultTest >> testFollowsSharedFormulas [
 		         '<row r="1"><c r="B1"><f t="shared" ref="B1:B2" si="0">A1*2</f><v>2</v></c></row><row r="2"><c r="B2"><f t="shared" si="0"/><v>4</v></c></row>'.
 	sheet at: 'A2' put: 3.
 	self assert: (sheet at: 'B1') equals: 2.
+	self assert: (sheet at: 'B2') isNil
+]
+
+{ #category : 'tests' }
+XLSXResultTest >> testRelativeNameInAnArrayFormula [
+	"Each cell of the array may read another one, so any edit removes the results."
+
+	| sheet |
+	sheet := (XLSXBookFixture new
+		          rows:
+			          '<row r="1"><c r="B1"><f t="array" ref="B1:B2">left</f><v>1</v></c></row><row r="2"><c r="B2"><v>1</v></c></row>';
+		          epilogue: '<definedNames><definedName name="left">Sheet1!XFD1</definedName></definedNames>';
+		          workbook) sheets first.
+	sheet at: 'A2' put: 3.
+	self assert: (sheet at: 'B1') isNil.
 	self assert: (sheet at: 'B2') isNil
 ]
 

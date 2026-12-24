@@ -131,6 +131,13 @@ XLSXReference >> hash [
 	^ row * 16384 + column
 ]
 
+{ #category : 'testing' }
+XLSXReference >> isBefore: aReference [
+	"Whether the file has my cell first: row after row, and from left to right."
+
+	^ row < aReference row or: [ row = aReference row and: [ column < aReference column ] ]
+]
+
 { #category : 'printing' }
 XLSXReference >> printOn: aStream [
 

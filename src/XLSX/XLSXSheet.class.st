@@ -606,7 +606,7 @@ XLSXSheet >> passOnFormulaOf: aCell [
 	formula := aCell formulaObject.
 	followers := OrderedCollection new.
 	self formulaCellsIn: formula extent do: [ :each | each formulaObject master == formula ifTrue: [ followers add: each ] ].
-	followers ifEmpty: [ ^ sharedFormulas removeKey: formula sharedIndex ifAbsent: [ ] ].
+	followers ifEmpty: [ ^ sharedFormulas remove: formula ].
 	first := followers first.
 	area := followers inject: first reference asXLSXArea into: [ :sum :each | sum including: each reference ].
 	first takeFormula: (XLSXFormula new
@@ -616,7 +616,7 @@ XLSXSheet >> passOnFormulaOf: aCell [
 			 sharedIndex: formula sharedIndex;
 			 setCell: first reference;
 			 setExtent: area).
-	sharedFormulas at: formula sharedIndex put: first formulaObject.
+	sharedFormulas replace: formula with: first formulaObject.
 	followers allButFirst do: [ :each | each formulaObject setMaster: first formulaObject ]
 ]
 
@@ -732,9 +732,9 @@ XLSXSheet >> setWorkbook: aWorkbook element: anElement [
 
 { #category : 'accessing' }
 XLSXSheet >> sharedFormulas [
-	"The formulas that several cells share, by their number."
+	"The formulas that several cells share."
 
-	^ sharedFormulas ifNil: [ sharedFormulas := Dictionary new ]
+	^ sharedFormulas ifNil: [ sharedFormulas := XLSXSharedFormulas new ]
 ]
 
 { #category : 'private' }

@@ -42,10 +42,16 @@ book writeTo: 'sales.xlsx' asFileReference
 ## Results of formulas
 
 The library does not compute. After an edit, the last results of some formulas may be wrong:
-those that name the cell, and those that name these formulas, through names and tables too. The
+those that read the cell, and those that read these formulas, through names and tables too. The
 library removes these results, and asks Excel to compute the workbook when it opens it. So a
-program never reads an old result as if it were true. Because of this, Excel may ask to save the
+program does not read an old result as if it were true. Because of this, Excel may ask to save the
 file when you close it.
+
+- `SUMIF` and `AVERAGEIF` may read more cells than they name. The library follows these cells too.
+- When the library cannot know which cells a formula reads, as with `INDIRECT`, each edit removes
+  its result.
+- A function of a macro may read cells that its formula does not name. The library cannot see this,
+  and keeps the result.
 
 ```smalltalk
 sheet at: 'B3' put: 1.5.

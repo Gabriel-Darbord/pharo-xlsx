@@ -20,13 +20,13 @@ XLSXFormulaToken class >> kind: aSymbol text: aString [
 ]
 
 { #category : 'visiting' }
-XLSXFormulaToken >> addTargetsIn: aSheet for: dependencies to: targets [
+XLSXFormulaToken >> addTargetsTo: targets [
 	"Add the areas that I read. Answer false when nobody can know them, as for the cells between two calculated ends."
 
-	kind == #name ifTrue: [ ^ dependencies addName: text in: aSheet to: targets ].
-	kind == #table ifTrue: [ ^ dependencies addTable: text in: aSheet to: targets ].
-	kind == #operator ifTrue: [ ^ text ~= ':' ].
-	^ (self isFunctionIn: XLSXDependencies functionsThatReadAnyCell) not
+	kind == #name ifTrue: [ ^ targets addName: self ].
+	kind == #table ifTrue: [ ^ targets addTable: text ].
+	kind == #function ifTrue: [ ^ targets addFunction: self ].
+	^ kind ~~ #operator or: [ text ~= ':' ]
 ]
 
 { #category : 'testing' }
@@ -43,12 +43,26 @@ XLSXFormulaToken >> isReference [
 ]
 
 { #category : 'testing' }
+XLSXFormulaToken >> isRelative [
+	"Whether I mean another cell when the formula is copied to another place."
+
+	^ false
+]
+
+{ #category : 'testing' }
 XLSXFormulaToken >> isUnfinished [
 	"Whether the formula ends before my last quote or bracket."
 
 	kind == #string ifTrue: [ ^ text size = 1 or: [ text last ~= $" or: [ (text occurrencesOf: $") odd ] ] ].
 	kind == #table ifTrue: [ ^ text last ~= $] ].
 	^ kind == #operator and: [ text first = $' ]
+]
+
+{ #category : 'testing' }
+XLSXFormulaToken >> isVariable [
+	"Whether I am a variable of LET or LAMBDA."
+
+	^ kind == #name and: [ text beginsWith: '_xlpm.' ]
 ]
 
 { #category : 'testing' }

@@ -19,20 +19,6 @@ Class {
 	#tag : 'Editing'
 }
 
-{ #category : 'accessing' }
-XLSXDependencies class >> functionsThatReadAnyCell [
-	"The arguments of these functions do not say which cells they read."
-
-	^ #( 'INDIRECT' 'OFFSET' 'GETPIVOTDATA' )
-]
-
-{ #category : 'accessing' }
-XLSXDependencies class >> functionsThatReadPlaces [
-	"The result of these functions depends on where cells and sheets are."
-
-	^ #( 'ROW' 'CELL' 'SHEET' 'SHEETS' 'INFO' )
-]
-
 { #category : 'instance creation' }
 XLSXDependencies class >> on: aWorkbook [
 
@@ -42,63 +28,13 @@ XLSXDependencies class >> on: aWorkbook [
 { #category : 'adding' }
 XLSXDependencies >> addCell: aCell [
 
-	| dependent tokens targets |
+	| dependent targets |
 	dependent := XLSXDependent sheet: aCell sheet reference: aCell reference resultArea: aCell resultArea.
 	aCell formulaObject isDataTable ifTrue: [ ^ always add: dependent ].
-	tokens := aCell formulaObject tokensAt: aCell reference.
-	(tokens anySatisfy: [ :each | each isFunctionIn: self class functionsThatReadPlaces ]) ifTrue: [ bound add: dependent ].
-	targets := Set new.
-	(self addTargetsOf: tokens in: aCell sheet to: targets) ifFalse: [ ^ always add: dependent ].
-	targets do: [ :each | (indexes at: each key ifAbsentPut: [ XLSXAreaIndex new ]) add: each value value: dependent ]
-]
-
-{ #category : 'visiting' }
-XLSXDependencies >> addName: aString in: aSheet to: targets [
-	"A name of the sheet hides a name of the workbook. The words true and false, and the variables of LET and LAMBDA, read no cell."
-
-	| mark sheet word name |
-	((#( 'true' 'false' ) includes: aString asLowercase) or: [ aString beginsWith: '_xlpm.' ]) ifTrue: [ ^ true ].
-	mark := aString lastIndexOf: $!.
-	word := aString allButFirst: mark.
-	sheet := mark = 0
-		         ifTrue: [ aSheet ]
-		         ifFalse: [ workbook sheetNamed: (XLSXFormulaReference sheetNamesIn: (aString first: mark)) first ifAbsent: [ nil ] ].
-	name := names at: (self keyOf: word in: sheet) ifAbsent: [ names at: (self keyOf: word in: nil) ifAbsent: [ ^ false ] ].
-	^ self addNamed: name in: sheet to: targets
-]
-
-{ #category : 'private' }
-XLSXDependencies >> addNamed: aName in: aSheet to: targets [
-	"A name that uses itself has no cells. The name is out of the list while its own formula is read."
-
-	| key |
-	key := self keyOf: aName name in: aName sheet.
-	names removeKey: key.
-	^ [ self addTargetsOf: (XLSXFormulaScanner tokensOf: aName formula) in: aSheet to: targets ] ensure: [ names at: key put: aName ]
-]
-
-{ #category : 'visiting' }
-XLSXDependencies >> addReference: aReference in: aSheet to: targets [
-
-	aReference isExternal ifTrue: [ ^ true ].
-	(self sheetsOf: aReference in: aSheet) do: [ :each | targets add: each -> aReference area ].
-	^ true
-]
-
-{ #category : 'visiting' }
-XLSXDependencies >> addTable: aString in: aSheet to: targets [
-
-	| name |
-	name := aString copyUpTo: $[.
-	targets add: (tables at: name asLowercase ifAbsent: [ ^ false ]).
-	^ true
-]
-
-{ #category : 'private' }
-XLSXDependencies >> addTargetsOf: tokens in: aSheet to: targets [
-	"Add the areas that the words of a formula read, each with its sheet. Answer false when nobody can know them."
-
-	^ tokens allSatisfy: [ :each | each addTargetsIn: aSheet for: self to: targets ]
+	targets := XLSXFormulaTargets of: dependent in: self.
+	(targets addTokens: (aCell formulaObject tokensAt: aCell reference)) ifFalse: [ ^ always add: dependent ].
+	targets dependsOnPlaces ifTrue: [ bound add: dependent ].
+	targets areas do: [ :each | (indexes at: each key ifAbsentPut: [ XLSXAreaIndex new ]) add: each value value: dependent ]
 ]
 
 { #category : 'accessing' }
@@ -142,7 +78,14 @@ XLSXDependencies >> setWorkbook: aWorkbook [
 	workbook sheets do: [ :sheet | sheet formulaCellsDo: [ :cell | self addCell: cell ] ]
 ]
 
-{ #category : 'private' }
+{ #category : 'accessing' }
+XLSXDependencies >> sheetOfPrefix: aString [
+	"The sheet before an exclamation mark, or nil."
+
+	^ workbook sheetNamed: (XLSXFormulaReference sheetNamesIn: aString) first ifAbsent: [ nil ]
+]
+
+{ #category : 'accessing' }
 XLSXDependencies >> sheetsOf: aReference in: aSheet [
 	"One sheet, or all those between the two ends of Sheet1:Sheet3."
 
@@ -157,6 +100,13 @@ XLSXDependencies >> sheetsOf: aReference in: aSheet [
 		  to: ((sheets indexOf: ends first) max: (sheets indexOf: ends second))
 ]
 
+{ #category : 'accessing' }
+XLSXDependencies >> tableNamed: aString ifAbsent: aBlock [
+	"The sheet of the table with its area."
+
+	^ tables at: aString asLowercase ifAbsent: aBlock
+]
+
 { #category : 'private' }
 XLSXDependencies >> take: aDependent into: found then: pending [
 
@@ -164,4 +114,17 @@ XLSXDependencies >> take: aDependent into: found then: pending [
 	aDependent beStale.
 	found add: aDependent.
 	pending add: aDependent sheet -> aDependent resultArea
+]
+
+{ #category : 'enumerating' }
+XLSXDependencies >> withoutName: aString in: aSheet do: aBlock ifAbsent: anotherBlock [
+	"Evaluate the block with the name, which I do not know during that time. A name of the sheet hides a name of the workbook."
+
+	| name key |
+	name := names
+		        at: (self keyOf: aString in: aSheet)
+		        ifAbsent: [ names at: (self keyOf: aString in: nil) ifAbsent: [ ^ anotherBlock value ] ].
+	key := self keyOf: name name in: name sheet.
+	names removeKey: key.
+	^ [ aBlock value: name ] ensure: [ names at: key put: name ]
 ]

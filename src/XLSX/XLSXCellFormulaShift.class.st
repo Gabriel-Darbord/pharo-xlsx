@@ -108,7 +108,7 @@ XLSXCellFormulaShift >> planCells: cells sharing: aFormula [
 
 	| kept first texts text |
 	kept := cells select: [ :each | (self placeOf: each) isNotNil ].
-	kept ifEmpty: [ ^ plan performLater: [ sheet sharedFormulas removeKey: aFormula sharedIndex ifAbsent: [ ] ] ].
+	kept ifEmpty: [ ^ plan performLater: [ sheet sharedFormulas remove: aFormula ] ].
 	first := kept detect: [ :each | each formulaObject == aFormula ] ifNone: [ kept first ].
 	texts := kept collect: [ :each | self textOf: each ].
 	(kept size = cells size and: [
@@ -129,7 +129,7 @@ XLSXCellFormulaShift >> planCells: cells sharing: aFormula [
 		ifFalse: [
 				plan performLater: [
 						kept with: texts do: [ :cell :each | cell takeFormula: (XLSXFormula text: each) ].
-						sheet sharedFormulas removeKey: aFormula sharedIndex ifAbsent: [ ] ] ]
+						sheet sharedFormulas remove: aFormula ] ]
 ]
 
 { #category : 'planning' }
@@ -162,7 +162,7 @@ XLSXCellFormulaShift >> shareAgain: aFormula by: cells first: aCell text: aStrin
 		setExtent: area.
 	plan performLater: [
 			aCell takeFormula: formula.
-			sheet sharedFormulas at: aFormula sharedIndex put: formula.
+			sheet sharedFormulas replace: aFormula with: formula.
 			cells do: [ :each | each == aCell ifFalse: [ each formulaObject setMaster: formula ] ] ]
 ]
 
