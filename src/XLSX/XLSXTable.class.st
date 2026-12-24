@@ -73,7 +73,7 @@ XLSXTable >> columnElements [
 { #category : 'accessing' }
 XLSXTable >> columnNames [
 
-	^ self columnElements collect: [ :each | XLSXEscapes decode: (each attributeAt: #name ifAbsent: [ '' ]) ]
+	^ self columnElements collect: [ :each | XLSXEscapes decode: (each attributeAt: #name ifAbsent: [ '' ]) ] as: Array
 ]
 
 { #category : 'private' }
