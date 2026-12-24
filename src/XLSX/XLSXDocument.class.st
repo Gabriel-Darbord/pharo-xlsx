@@ -15,7 +15,8 @@ Class {
 		'bytes',
 		'root',
 		'edits',
-		'maximumDepth'
+		'maximumDepth',
+		'source'
 	],
 	#category : 'XLSX-XML',
 	#package : 'XLSX',
@@ -25,13 +26,14 @@ Class {
 { #category : 'instance creation' }
 XLSXDocument class >> on: aByteArray [
 
-	^ self on: aByteArray limits: XLSXLimits new
+	^ self on: aByteArray limits: XLSXLimits new source: nil
 ]
 
 { #category : 'instance creation' }
-XLSXDocument class >> on: aByteArray limits: aLimits [
+XLSXDocument class >> on: aByteArray limits: aLimits source: aString [
+	"The string names what the bytes are, for the errors."
 
-	^ self new setBytes: (XLSXXMLScanner utf8From: aByteArray) limits: aLimits
+	^ self new setBytes: (XLSXXMLScanner utf8From: aByteArray) limits: aLimits source: aString
 ]
 
 { #category : 'editing' }
@@ -122,9 +124,10 @@ XLSXDocument >> insert: aString at: anOffset [
 XLSXDocument >> parse [
 
 	| scanner stack |
-	scanner := (XLSXXMLScanner on: bytes)
-		           maximumDepth: maximumDepth;
-		           yourself.
+	scanner := XLSXXMLScanner on: bytes.
+	scanner
+		maximumDepth: maximumDepth;
+		source: source.
 	stack := OrderedCollection new.
 	root := nil.
 	[ scanner next isNil ] whileFalse: [
@@ -206,10 +209,11 @@ XLSXDocument >> setAttribute: aSymbol of: anElement to: anObject [
 ]
 
 { #category : 'initialization' }
-XLSXDocument >> setBytes: aByteArray limits: aLimits [
+XLSXDocument >> setBytes: aByteArray limits: aLimits source: aString [
 
 	bytes := aByteArray.
 	maximumDepth := aLimits maximumDepth.
+	source := aString.
 	self parse
 ]
 

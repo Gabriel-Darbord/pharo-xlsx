@@ -1,0 +1,66 @@
+# workbook	kind	POI reads the same as	reason
+46535.xlsx	value	pharo	An empty text; openpyxl reads it as no value.
+47089.xlsm	names	pharo	openpyxl keeps print areas, print titles and filters apart from the names.
+47737.xlsx	names	pharo	openpyxl keeps print areas, print titles and filters apart from the names.
+47737.xlsx	value	pharo	An empty text; openpyxl reads it as no value.
+49156.xlsx	names	pharo	openpyxl keeps print areas, print titles and filters apart from the names.
+49156.xlsx	format	openpyxl	The file gives its own code to a built-in number; the others use the built-in code, which means the same.
+49609.xlsx	opens	pharo	The name of a member differs by case; openpyxl cannot open the file.
+52575_main.xlsx	value	pharo	A text that the file writes as an inline string without its element is; openpyxl loses it.
+54206.xlsx	value	pharo	An empty text; openpyxl reads it as no value.
+54764.xlsx	opens	openpyxl	XML entities: refused when the shared strings are read, so the numbers can still be read.
+56644.xlsx	names	pharo	openpyxl keeps print areas, print titles and filters apart from the names.
+57523.xlsx	names	pharo	openpyxl keeps print areas, print titles and filters apart from the names.
+57914.xlsx	sheets	openpyxl	The strict variant of the format, in which openpyxl and POI find no sheet.
+59021.xlsx	value	pharo	An empty text; openpyxl reads it as no value.
+59021.xlsx	format	pharo	The cell of an empty text, which openpyxl leaves out.
+60289.xlsx	value	pharo	The text has the escape _x000d_, which openpyxl does not decode.
+60512.xlsm	value	pharo	An empty text; openpyxl reads it as no value.
+60512.xlsm	format	pharo	The cell of an empty text, which openpyxl leaves out.
+62629_target.xlsm	names	pharo	openpyxl keeps print areas, print titles and filters apart from the names.
+64420.xlsm	sheets	pharo	openpyxl counts a macro sheet as a worksheet; allSheets has it here.
+CVLKRA-KYC_Download_File_Structure_V3.1.xlsx	names	pharo	openpyxl keeps print areas, print titles and filters apart from the names.
+ElapsedFormatTests.xlsx	value	pharo	An empty text; openpyxl reads it as no value.
+Excel_file_with_trash_item.xlsx	names	pharo	openpyxl keeps print areas, print titles and filters apart from the names.
+FormatChoiceTests.xlsx	value	pharo	An empty text; openpyxl reads it as no value.
+FormatConditionTests.xlsx	value	pharo	An empty text; openpyxl reads it as no value.
+FormulaEvalTestData_Copy.xlsx	value	pharo	An empty text; openpyxl reads it as no value.
+GeneralFormatTests.xlsx	value	pharo	An empty text; openpyxl reads it as no value.
+LIBRE_OFFICE-116306-0.xlsx	names	pharo	openpyxl keeps print areas, print titles and filters apart from the names.
+LIBRE_OFFICE-128382-0.xlsx	opens	pharo	openpyxl fails on the styles.
+NewlineInFormulas.xlsx	formula	neither	Shared formulas: the same formula, with the line break where the file has it.
+NumberFormatApproxTests.xlsx	value	pharo	An empty text; openpyxl reads it as no value.
+RepeatingRowsCols.xlsx	names	pharo	openpyxl keeps print areas, print titles and filters apart from the names.
+SampleSS.strict.xlsx	sheets	openpyxl	The strict variant of the format, in which openpyxl and POI find no sheet.
+SimpleStrict.xlsx	sheets	openpyxl	The strict variant of the format, in which openpyxl and POI find no sheet.
+StructuredRefs-lots-with-lookups.xlsx	names	pharo	openpyxl keeps print areas, print titles and filters apart from the names.
+Tables.xlsx	names	pharo	openpyxl keeps print areas, print titles and filters apart from the names.
+absolute-anchor-over-empty-sheet.xlsx	names	pharo	openpyxl keeps print areas, print titles and filters apart from the names.
+bug60858.xlsx	value	pharo	The number -1 with a date format is before the first day, so it stays a number.
+bug66675.xlsx	names	pharo	openpyxl keeps print areas, print titles and filters apart from the names.
+bug66827.xlsx	names	pharo	openpyxl keeps print areas, print titles and filters apart from the names.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5937385319563264.xlsx	opens	openpyxl	A damaged member: its sheet is refused when it is read, the others are read.
+customIndexedColors.xlsx	names	pharo	openpyxl keeps print areas, print titles and filters apart from the names.
+dataValidationTableRange.xlsx	names	pharo	openpyxl keeps print areas, print titles and filters apart from the names.
+dataValidationTableRange.xlsx	value	pharo	An empty text; openpyxl reads it as no value.
+duplicate-filename-case-insensitive.xlsx	opens	pharo	Two members have names that differ by case only: refused.
+duplicate-filename.xlsx	opens	pharo	Two members have the same name: refused.
+invalid_cell_reference.xlsx	opens	pharo	openpyxl refuses the whole file; here only the sheet with the bad address is refused.
+mv-calculator-final-2-20-2013.xlsm	names	pharo	openpyxl keeps print areas, print titles and filters apart from the names.
+mv-calculator-final-2-20-2013.xlsm	format	openpyxl	The file gives its own code to a built-in number; the others use the built-in code, which means the same.
+noSharedStringTable.xlsx	format	openpyxl	The file gives its own code to a built-in number; the others use the built-in code, which means the same.
+npe.xlsx	names	pharo	openpyxl keeps print areas, print titles and filters apart from the names.
+picture.xlsx	opens	pharo	openpyxl fails on the styles.
+poc-shared-strings.xlsx	error	openpyxl	A row of the number 0, which Excel does not have, is refused with an error.
+poc-xmlbomb-empty.xlsx	opens	openpyxl	XML entities: refused when the shared strings are read, so the numbers can still be read.
+poc-xmlbomb.xlsx	opens	openpyxl	XML entities: refused when the shared strings are read, so the numbers can still be read.
+sample-beta.xlsx	opens	pharo	A format from before Excel 2007: refused.
+sample.strict.xlsx	sheets	openpyxl	The strict variant of the format, in which openpyxl and POI find no sheet.
+style-alternate-content.xlsx	opens	pharo	openpyxl fails on the styles.
+testSharedFormulasRangeSetBlankBug.xlsx	formula	neither	Shared formulas: the same formula, with the spaces that the file has.
+xlmmacro.xlsm	sheets	pharo	openpyxl counts a macro sheet as a worksheet; allSheets has it here.
+xlsx-corrupted.xlsx	opens	pharo	The relations of the package are damaged: refused.
+xssf-enum.xltx.xlsx	names	pharo	openpyxl keeps print areas, print titles and filters apart from the names.
+LIBRE_OFFICE-128382-0.xlsx	POI value	neither	POI reads a number below 1 with the format of a time as a moment of the day 0; here it is a time.
+LIBRE_OFFICE-128382-0.xlsx	POI format	neither	The built-in number format 14, which each program writes its own way.
+invalid_cell_reference.xlsx	POI error	neither	A cell with the address B, without a row, is refused with an error.

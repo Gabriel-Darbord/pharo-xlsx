@@ -39,7 +39,7 @@ XLSXElement >> attributeAt: aSymbol [
 { #category : 'accessing' }
 XLSXElement >> attributeAt: aSymbol ifAbsent: aBlock [
 
-	^ (self attributeAt: aSymbol) ifNil: aBlock
+	^ (self attributeAt: aSymbol) ifNil: [ aBlock value ]
 ]
 
 { #category : 'accessing' }
@@ -141,6 +141,19 @@ XLSXElement >> name [
 	"The name without its prefix."
 
 	^ name localName
+]
+
+{ #category : 'accessing' }
+XLSXElement >> namespace [
+	"The namespace that I declare for my own prefix, or nil when I do not. Only a root element is sure to do it."
+
+	^ attributes
+		  detect: [ :each |
+				  self prefix
+					  ifNil: [ each prefix isNil and: [ each localName == #xmlns ] ]
+					  ifNotNil: [ :prefix | each declaresNamespace and: [ each localName == prefix asSymbol ] ] ]
+		  ifFound: [ :attribute | attribute value ]
+		  ifNone: [ nil ]
 ]
 
 { #category : 'accessing' }

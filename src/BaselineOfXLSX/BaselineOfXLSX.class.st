@@ -22,10 +22,12 @@ BaselineOfXLSX >> baseline: spec [
 	spec for: #common do: [
 			spec
 				package: 'XLSX';
-				package: 'XLSX-Tests' with: [ spec requires: #( 'XLSX' ) ].
+				package: 'XLSX-Tests' with: [ spec requires: #( 'XLSX' ) ];
+				package: 'XLSX-Checks' with: [ spec requires: #( 'XLSX' ) ].
 			spec
 				group: 'default' with: #( 'XLSX' );
 				group: 'Core' with: #( 'XLSX' );
 				group: 'Tests' with: #( 'default' 'XLSX-Tests' );
-				group: 'all' with: #( 'Tests' ) ]
+				group: 'Checks' with: #( 'default' 'XLSX-Checks' );
+				group: 'all' with: #( 'Tests' 'Checks' ) ]
 ]

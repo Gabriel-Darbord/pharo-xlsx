@@ -38,7 +38,9 @@ Class {
 		'valueIsPlain',
 		'valueIsRaw',
 		'names',
-		'maximumDepth'
+		'maximumDepth',
+		'rowOfAddress',
+		'source'
 	],
 	#category : 'XLSX-XML',
 	#package : 'XLSX',
@@ -193,8 +195,7 @@ XLSXXMLScanner >> checkAttributes [
 	"Two attributes with one name are an error of XML. The names are unique objects, so this compares no characters."
 
 	attributeCount > self class maximumAttributes ifTrue: [
-		XLSXDangerousFileError signal:
-			('The XML has an element with more than {1} attributes.' format: { self class maximumAttributes }) ].
+		self signalDangerous: ('has an element with more than {1} attributes' format: { self class maximumAttributes }) ].
 	2 to: attributeCount do: [ :index |
 			| attribute |
 			attribute := attributeNames at: index.
@@ -208,6 +209,35 @@ XLSXXMLScanner >> closeElement [
 
 	name := openNames removeLast.
 	openNames isEmpty ifTrue: [ rootIsDone := true ]
+]
+
+{ #category : 'attributes' }
+XLSXXMLScanner >> columnAttributeAt: aSymbol [
+	"The number of the column of an attribute that is the address of a cell, such as BC12. Answer nil when it is absent, and 0 when it is no address. This makes no string, as a large sheet has millions of addresses."
+
+	1 to: attributeCount do: [ :index |
+			((attributeNames at: index) localName == aSymbol and: [ (attributeNames at: index) prefix isNil ]) ifTrue: [
+				^ self columnFrom: (attributeStarts at: index) to: (attributeStops at: index) ] ].
+	^ nil
+]
+
+{ #category : 'attributes' }
+XLSXXMLScanner >> columnFrom: start to: stop [
+
+	| column place byte |
+	column := rowOfAddress := 0.
+	place := start.
+	[ place <= stop and: [ (byte := bytes at: place) >= 65 ] ] whileTrue: [
+			byte := byte bitAnd: 223.
+			(byte > 90 or: [ column > 16384 ]) ifTrue: [ ^ 0 ].
+			column := column * 26 + byte - 64.
+			place := place + 1 ].
+	(column > 16384 or: [ place > stop or: [ stop - place > 6 ] ]) ifTrue: [ ^ 0 ].
+	place to: stop do: [ :index |
+			byte := (bytes at: index) - 48.
+			(byte between: 0 and: 9) ifFalse: [ ^ 0 ].
+			rowOfAddress := rowOfAddress * 10 + byte ].
+	^ column
 ]
 
 { #category : 'text' }
@@ -386,6 +416,35 @@ XLSXXMLScanner >> next [
 ]
 
 { #category : 'text' }
+XLSXXMLScanner >> nextRichText [
+	"The text up to the end of the element that just started, which is a string of a workbook: a text, or several with their own format. What tells how to pronounce the text, the elements rPh, is no part of it."
+
+	| depth result |
+	depth := self depth.
+	result := nil.
+	[ self next = #end and: [ self depth < depth ] ] whileFalse: [
+			kind = #start ifTrue: [
+					self name = #rPh ifTrue: [ self skipElement ].
+					self name = #t ifTrue: [
+							| text |
+							text := self nextText.
+							result := result ifNil: [ text ] ifNotNil: [ result , text ] ] ] ].
+	^ result ifNil: [ '' ]
+]
+
+{ #category : 'text' }
+XLSXXMLScanner >> nextText [
+	"The text up to the end of the element that just started, with the text of the elements in it."
+
+	| depth result |
+	depth := self depth.
+	result := nil.
+	[ self next = #end and: [ self depth < depth ] ] whileFalse: [
+		kind = #text ifTrue: [ result := result ifNil: [ self text ] ifNotNil: [ result , self text ] ] ].
+	^ result ifNil: [ '' ]
+]
+
+{ #category : 'text' }
 XLSXXMLScanner >> normalizedLines: aString [
 	"XML ends each line with a line feed, whatever the file has."
 
@@ -398,6 +457,13 @@ XLSXXMLScanner >> normalizedLines: aString [
 XLSXXMLScanner >> prefix [
 
 	^ name prefix
+]
+
+{ #category : 'accessing' }
+XLSXXMLScanner >> rowOfAddress [
+	"The row of the address that #columnAttributeAt: read."
+
+	^ rowOfAddress
 ]
 
 { #category : 'scanning' }
@@ -480,7 +546,7 @@ XLSXXMLScanner >> scanDeclaration [
 	opening := (bytes copyFrom: position to: position + 8) asString.
 	opening = '<![CDATA[' ifTrue: [ ^ self scanCharacterData ].
 	opening = '<!DOCTYPE' ifTrue: [
-		XLSXDangerousFileError signal: 'The XML declares a document type, which may define entities. The library refuses it.' ].
+		self signalDangerous: 'declares a document type, which may define entities. The library refuses it' ].
 	self signalMalformed: 'it has a declaration that is not known'
 ]
 
@@ -544,7 +610,7 @@ XLSXXMLScanner >> scanStartTag [
 	name := element.
 	openNames addLast: element.
 	openNames size > maximumDepth ifTrue: [
-		XLSXDangerousFileError signal: ('The XML nests more than {1} elements.' format: { maximumDepth }) ].
+		self signalDangerous: ('nests more than {1} elements' format: { maximumDepth }) ].
 	endIsPending := isEmpty.
 	position := index + 1.
 	kind := #start.
@@ -597,9 +663,18 @@ XLSXXMLScanner >> signalBadAttribute [
 ]
 
 { #category : 'signalling' }
+XLSXXMLScanner >> signalDangerous: aString [
+
+	XLSXDangerousFileError signal: ('{1} {2}.' format: {
+				 self sourceName.
+				 aString })
+]
+
+{ #category : 'signalling' }
 XLSXXMLScanner >> signalMalformed: aString [
 
-	XLSXFormatError signal: ('The XML is not well formed at byte {1}: {2}.' format: {
+	XLSXFormatError signal: ('{1} is not well formed at byte {2}: {3}.' format: {
+				 self sourceName.
 				 self start.
 				 aString })
 ]
@@ -609,6 +684,15 @@ XLSXXMLScanner >> skipByteOrderMark [
 
 	(limit >= 3 and: [ (bytes at: 1) = 16rEF and: [ (bytes at: 2) = 16rBB and: [ (bytes at: 3) = 16rBF ] ] ]) ifTrue: [
 		position := 4 ]
+]
+
+{ #category : 'scanning' }
+XLSXXMLScanner >> skipElement [
+	"Go to the end of the element that just started."
+
+	| depth |
+	depth := self depth.
+	[ self next = #end and: [ self depth < depth ] ] whileFalse
 ]
 
 { #category : 'scanning' }
@@ -643,6 +727,19 @@ XLSXXMLScanner >> skipSpaceFrom: anIndex [
 	index := anIndex.
 	[ index <= limit and: [ (bytes at: index) <= 32 ] ] whileTrue: [ index := index + 1 ].
 	^ index
+]
+
+{ #category : 'accessing' }
+XLSXXMLScanner >> source: aString [
+	"What I read, such as the name of a part. My errors say it."
+
+	source := aString
+]
+
+{ #category : 'signalling' }
+XLSXXMLScanner >> sourceName [
+
+	^ source ifNil: [ 'The XML' ] ifNotNil: [ 'The XML of {1}' format: { source } ]
 ]
 
 { #category : 'accessing' }

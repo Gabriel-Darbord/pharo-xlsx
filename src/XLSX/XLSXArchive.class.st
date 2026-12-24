@@ -48,14 +48,16 @@ XLSXArchive >> bytesAt: anOffset size: anInteger [
 
 { #category : 'checking' }
 XLSXArchive >> checkMembers [
+	"Two names that differ only by case are the same part, so that nobody can say which of the two is meant."
 
 	| names previous |
 	names := Set new.
 	members do: [ :each |
 			each checkName.
 			limits checkPart: each name size: each size compressedSize: each compressedSize.
-			(names includes: each name) ifTrue: [ XLSXFormatError signal: ('The archive has two members named {1}.' format: { each name }) ].
-			names add: each name ].
+			(names includes: each name asLowercase) ifTrue: [
+				XLSXFormatError signal: ('The archive has two members named {1}.' format: { each name }) ].
+			names add: each name asLowercase ].
 	limits checkTotalSize: (members inject: 0 into: [ :sum :each | sum + each size ]).
 	previous := nil.
 	(members asSortedCollection: [ :a :b | a headerOffset <= b headerOffset ]) do: [ :each |

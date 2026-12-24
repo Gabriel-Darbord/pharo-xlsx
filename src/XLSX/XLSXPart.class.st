@@ -51,24 +51,11 @@ XLSXPart >> contentsBlock: aBlock [
 	contentsBlock := aBlock
 ]
 
-{ #category : 'private' }
-XLSXPart >> describingErrorsDo: aBlock [
-	"An error about XML says in which part it is."
-
-	^ aBlock
-		  on: XLSXFormatError , XLSXDangerousFileError
-		  do: [ :error |
-				  (error messageText includesSubstring: name) ifTrue: [ error pass ].
-				  error class new signal: ('{1}: {2}' format: {
-							   name.
-							   error messageText }) ]
-]
-
 { #category : 'accessing' }
 XLSXPart >> document [
 
 	document ifNil: [
-			document := self describingErrorsDo: [ XLSXDocument on: self unchangedContents limits: package limits ].
+			document := XLSXDocument on: self unchangedContents limits: package limits source: name.
 			originalBytes := document bytes ].
 	^ document
 ]
@@ -124,6 +111,15 @@ XLSXPart >> package [
 	^ package
 ]
 
+{ #category : 'private' }
+XLSXPart >> prepared: aScanner [
+
+	^ aScanner
+		  maximumDepth: package limits maximumDepth;
+		  source: name;
+		  yourself
+]
+
 { #category : 'printing' }
 XLSXPart >> printOn: aStream [
 
@@ -144,13 +140,16 @@ XLSXPart >> relationships [
 XLSXPart >> scanner [
 	"A scanner at the start of my XML. It does not hold all of it, unless the encoding is a rare one."
 
-	^ self describingErrorsDo: [
-			  (self isChanged
-				   ifTrue: [ XLSXXMLScanner on: self contents ]
-				   ifFalse: [
-						   self isInUTF8
-							   ifTrue: [ XLSXXMLScanner onStream: member readStream ]
-							   ifFalse: [ XLSXXMLScanner on: member contents ] ]) maximumDepth: package limits maximumDepth ]
+	^ (self isChanged or: [ self isInUTF8 not ])
+		  ifTrue: [ self scannerOn: self contents ]
+		  ifFalse: [ self prepared: (XLSXXMLScanner onStream: member readStream) ]
+]
+
+{ #category : 'accessing' }
+XLSXPart >> scannerOn: aByteArray [
+	"A scanner on all my bytes or on a piece of them."
+
+	^ self prepared: (XLSXXMLScanner on: aByteArray)
 ]
 
 { #category : 'initialization' }
