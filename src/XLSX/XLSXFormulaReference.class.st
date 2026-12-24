@@ -44,10 +44,10 @@ XLSXFormulaReference class >> prefix: aString first: aCorner last: anotherCorner
 XLSXFormulaReference class >> sheetNamesIn: aPrefix [
 	"The prefix ends with an exclamation mark, as in 'My sheet'!"
 
-	| name |
-	name := aPrefix allButLast.
-	(name isNotEmpty and: [ name first = $' ]) ifTrue: [ name := name allButFirst allButLast copyReplaceAll: '''''' with: '''' ].
-	^ $: split: name
+	| names |
+	names := aPrefix allButLast.
+	(names isNotEmpty and: [ names first = $' ]) ifTrue: [ names := names allButFirst allButLast copyReplaceAll: '''''' with: '''' ].
+	^ $: split: names
 ]
 
 { #category : 'visiting' }

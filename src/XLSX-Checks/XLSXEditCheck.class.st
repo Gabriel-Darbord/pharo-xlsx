@@ -265,7 +265,7 @@ XLSXEditCheck >> rowsToTryIn: aSheet [
 
 	| size |
 	size := aSheet rows size.
-	^ (#( 2 4 1 3 5 ) collect: [ :each | (aSheet rows at: (size * each // 6 max: 1)) number ]) asOrderedCollection removeDuplicates
+	^ (#( 2 4 1 3 5 ) collect: [ :each | (aSheet rows at: (size * each // 6 max: 1)) number ] as: OrderedCollection) removeDuplicates
 ]
 
 { #category : 'editing' }

@@ -29,6 +29,20 @@ XLSXShift class >> sheet: aSheet first: aRow count: anInteger [
 	^ self new setSheet: aSheet first: aRow count: anInteger
 ]
 
+{ #category : 'editing' }
+XLSXShift >> applyAfter: aWorkbook [
+	"Tell the workbook which results may change, now that its cells are at their new places."
+
+	self subclassResponsibility
+]
+
+{ #category : 'editing' }
+XLSXShift >> applyBefore: aWorkbook [
+	"Tell the workbook which results may change, while its cells are still at their old places."
+
+	self subclassResponsibility
+]
+
 { #category : 'moving' }
 XLSXShift >> area: anArea [
 	"Where the area goes, or nil when nothing stays of it."
@@ -118,6 +132,13 @@ XLSXShift >> reference: aReference in: aSheet [
 	^ aReference
 		  withFirst: (aReference first withRow: moved first)
 		  last: (aReference last ifNotNil: [ :corner | corner withRow: moved second ])
+]
+
+{ #category : 'errors' }
+XLSXShift >> refusal [
+	"The start of the message when the change is refused."
+
+	^ self subclassResponsibility
 ]
 
 { #category : 'moving' }

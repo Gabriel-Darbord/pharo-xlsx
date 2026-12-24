@@ -320,7 +320,7 @@ XLSXRowMoveTest >> testNamesFollow [
 		        workbook.
 	self assertRefused: [ book sheets first removeRow: 5 ] in: book because: 'total'.
 	book sheets first insertRows: 1 before: 2.
-	self assert: ((self reread: book) names collect: [ :each | each formula ]) asArray equals: #( 'Sheet1!$6:$7' 'Sheet1!$A$6' )
+	self assert: ((self reread: book) names collect: [ :each | each formula ] as: Array) equals: #( 'Sheet1!$6:$7' 'Sheet1!$A$6' )
 ]
 
 { #category : 'tests' }

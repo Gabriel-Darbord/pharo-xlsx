@@ -795,14 +795,14 @@ XLSXXMLScanner >> text [
 { #category : 'text' }
 XLSXXMLScanner >> withEntities: aString [
 
-	| source |
-	source := aString readStream.
+	| input |
+	input := aString readStream.
 	^ String streamContents: [ :out |
-			  [ source atEnd ] whileFalse: [
+			  [ input atEnd ] whileFalse: [
 					  | next |
-					  next := source next.
+					  next := input next.
 					  out nextPut: (next = $&
-							   ifTrue: [ self characterFor: (source upTo: $;) ]
+							   ifTrue: [ self characterFor: (input upTo: $;) ]
 							   ifFalse: [ next ]) ] ]
 ]
 

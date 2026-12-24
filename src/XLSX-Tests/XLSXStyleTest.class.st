@@ -56,7 +56,7 @@ XLSXStyleTest >> testMakesAStyleFromAnother [
 	style := ((self reread: workbook) sheets first cellAt: 'A1') style.
 	self assert: style index equals: 2.
 	self assert: style numberFormat code equals: 'dd/mm/yy'.
-	self assert: (style font elements collect: [ :each | each name ]) asArray equals: #( b color ).
+	self assert: (style font elements collect: [ :each | each name ] as: Array) equals: #( b color ).
 	self assert: ((style fill elementNamed: #patternFill) elementNamed: #fgColor) attributes first value equals: 'FFFFFF00'.
 	self assert: ((style border elementNamed: #left) attributeAt: #style) equals: 'thin'.
 	self assert: (style alignment booleanAt: #wrapText)
