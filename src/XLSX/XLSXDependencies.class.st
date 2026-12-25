@@ -1,0 +1,165 @@
+"
+I know which formulas of a workbook depend on which cells, so that an edit removes the results that may be wrong, and only those. A name, a table and a chain of formulas are followed. A formula whose cells I cannot know, such as one with INDIRECT, counts as depending on all of them.
+
+	(XLSXDependencies on: workbook) dependentsOf: { sheet -> (XLSXArea from: 'A1') }
+"
+Class {
+	#name : 'XLSXDependencies',
+	#superclass : 'Object',
+	#instVars : [
+		'workbook',
+		'indexes',
+		'names',
+		'tables',
+		'bound',
+		'always',
+		'nameTokens',
+		'numberOfWords',
+		'maximumNumberOfWords'
+	],
+	#category : 'XLSX-Editing',
+	#package : 'XLSX',
+	#tag : 'Editing'
+}
+
+{ #category : 'accessing' }
+XLSXDependencies class >> maximumNumberOfWords [
+	"The words that I read for one workbook, with the places where I note them. Beyond that, each edit removes the result of a formula."
+
+	^ 20000000
+]
+
+{ #category : 'instance creation' }
+XLSXDependencies class >> on: aWorkbook [
+
+	^ self on: aWorkbook maximumNumberOfWords: self maximumNumberOfWords
+]
+
+{ #category : 'instance creation' }
+XLSXDependencies class >> on: aWorkbook maximumNumberOfWords: anInteger [
+	"The formulas that come after so many words count as depending on all cells."
+
+	^ self new setWorkbook: aWorkbook maximumNumberOfWords: anInteger
+]
+
+{ #category : 'adding' }
+XLSXDependencies >> addCell: aCell [
+	"After too many words, I no longer look at the formulas: a small file can hold a long formula that very many cells share."
+
+	| dependent targets isKnown |
+	dependent := XLSXDependent sheet: aCell sheet reference: aCell reference resultArea: aCell resultArea.
+	(aCell formulaObject isDataTable or: [ numberOfWords > maximumNumberOfWords ]) ifTrue: [ ^ always add: dependent ].
+	targets := XLSXFormulaTargets of: dependent in: self.
+	isKnown := targets addTokens: (aCell formulaObject tokensAt: aCell reference).
+	numberOfWords := numberOfWords + targets numberOfWords.
+	isKnown ifFalse: [ ^ always add: dependent ].
+	targets dependsOnPlaces ifTrue: [ bound add: dependent ].
+	targets areas do: [ :each |
+		numberOfWords := numberOfWords
+		                 + ((indexes at: each key ifAbsentPut: [ XLSXDependentIndex new ]) add: each value value: dependent) ]
+]
+
+{ #category : 'accessing' }
+XLSXDependencies >> dependentsOf: changes placesMoved: aBoolean [
+	"The formulas whose result may be wrong after the changes, without those that had none already. A change is a sheet with an area."
+
+	| found pending |
+	found := OrderedCollection new.
+	(changes isEmpty and: [ aBoolean not ]) ifTrue: [ ^ found ].
+	pending := changes asOrderedCollection.
+	always do: [ :each | self take: each into: found then: pending ].
+	always := OrderedCollection new.
+	aBoolean ifTrue: [
+			bound do: [ :each | self take: each into: found then: pending ].
+			bound := OrderedCollection new ].
+	[ pending isEmpty ] whileFalse: [
+			| change |
+			change := pending removeLast.
+			indexes
+				at: change key
+				ifPresent: [ :index | index takeIntersecting: change value do: [ :each | self take: each into: found then: pending ] ] ].
+	^ found
+]
+
+{ #category : 'private' }
+XLSXDependencies >> keyOf: aString in: aSheet [
+
+	^ {
+		  aSheet.
+		  aString asLowercase }
+]
+
+{ #category : 'initialization' }
+XLSXDependencies >> setWorkbook: aWorkbook maximumNumberOfWords: anInteger [
+
+	workbook := aWorkbook.
+	maximumNumberOfWords := anInteger.
+	indexes := IdentityDictionary new.
+	always := OrderedCollection new.
+	bound := OrderedCollection new.
+	nameTokens := IdentityDictionary new.
+	numberOfWords := 0.
+	names := Dictionary new.
+	workbook names do: [ :each | names at: (self keyOf: each name in: each sheet) put: each ].
+	tables := Dictionary new.
+	workbook sheets do: [ :sheet | sheet tables do: [ :each | tables at: each name asLowercase put: sheet -> each area ] ].
+	workbook sheets do: [ :sheet | sheet formulaCellsDo: [ :cell | self addCell: cell ] ]
+]
+
+{ #category : 'accessing' }
+XLSXDependencies >> sheetOfPrefix: aString [
+	"The sheet before an exclamation mark, or nil."
+
+	^ workbook sheetNamed: (XLSXFormulaReference sheetNamesIn: aString) first ifAbsent: [ nil ]
+]
+
+{ #category : 'accessing' }
+XLSXDependencies >> sheetsOf: aReference in: aSheet [
+	"One sheet, or all those between the two ends of Sheet1:Sheet3."
+
+	| sheetNames ends sheets |
+	sheetNames := aReference sheetNames.
+	sheetNames ifEmpty: [ ^ { aSheet } ].
+	ends := sheetNames collect: [ :each | workbook sheetNamed: each ifAbsent: [ ^ #(  ) ] ].
+	ends size = 1 ifTrue: [ ^ ends ].
+	sheets := workbook allSheets.
+	^ sheets
+		  copyFrom: ((sheets indexOf: ends first) min: (sheets indexOf: ends second))
+		  to: ((sheets indexOf: ends first) max: (sheets indexOf: ends second))
+]
+
+{ #category : 'accessing' }
+XLSXDependencies >> tableNamed: aString ifAbsent: aBlock [
+	"The sheet of the table with its area."
+
+	^ tables at: aString asLowercase ifAbsent: aBlock
+]
+
+{ #category : 'private' }
+XLSXDependencies >> take: aDependent into: found then: pending [
+
+	aDependent isStale ifTrue: [ ^ self ].
+	aDependent beStale.
+	found add: aDependent.
+	pending add: aDependent sheet -> aDependent resultArea
+]
+
+{ #category : 'accessing' }
+XLSXDependencies >> tokensOfName: aName [
+	"The words of its formula. They are kept, because many cells may use the name."
+
+	^ nameTokens at: aName ifAbsentPut: [ XLSXFormulaScanner tokensOf: aName formula ]
+]
+
+{ #category : 'enumerating' }
+XLSXDependencies >> withoutName: aString in: aSheet do: aBlock ifAbsent: anotherBlock [
+	"Evaluate the block with the name, which I do not know during that time. A name of the sheet hides a name of the workbook."
+
+	| name key |
+	name := names
+		        at: (self keyOf: aString in: aSheet)
+		        ifAbsent: [ names at: (self keyOf: aString in: nil) ifAbsent: [ ^ anotherBlock value ] ].
+	key := self keyOf: name name in: name sheet.
+	names removeKey: key.
+	^ [ aBlock value: name ] ensure: [ names at: key put: name ]
+]

@@ -1,0 +1,54 @@
+name: Pharo
+
+# Runs the tests on one version of Pharo, then compares the library with
+# openpyxl, Apache POI and the schemas of ECMA-376, for the workflows that call it.
+on:
+  workflow_call:
+    inputs:
+      smalltalk:
+        description: The image, as smalltalkCI names it.
+        type: string
+        required: true
+      every:
+        description: Take one workbook of POI out of this many. 1 is the whole check.
+        type: number
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests and checks
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: hpi-swa/setup-smalltalkCI@c0a3a3b942ac515b6c3846ca2f65802d353757ef # 1.6.3
+        with:
+          smalltalk-image: ${{ inputs.smalltalk }}
+      - name: Run the tests
+        run: smalltalkci -s "$SMALLTALK"
+        env:
+          SMALLTALK: ${{ inputs.smalltalk }}
+        timeout-minutes: 20
+      - name: Fetch the workbooks of POI, the schemas and openpyxl
+        run: |
+          scripts/fetch-poi-files.sh
+          scripts/fetch-schemas.sh
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet --requirement checks/requirements.txt
+      # The image is the one that smalltalkCI loaded the project into.
+      - name: Compare with other programs
+        run: |
+          SMALLTALK_CI_HOME=$(cd "$(dirname "$(command -v smalltalkci)")/.." && pwd)
+          export SMALLTALK_CI_HOME
+          source "$SMALLTALK_CI_HOME/env_vars"
+          export PHARO="$SMALLTALK_CI_VM $SMALLTALK_CI_IMAGE --no-default-preferences"
+          export PYTHON="$RUNNER_TEMP/venv/bin/python"
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          scripts/check.sh "$RUNNER_TEMP/work" "$EVERY"
+        shell: bash
+        env:
+          EVERY: ${{ inputs.every }}
+        timeout-minutes: 40

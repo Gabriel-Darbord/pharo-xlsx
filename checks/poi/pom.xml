@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The jars of Apache POI for PoiDump.java, the second judge of the check. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>checks</groupId>
+  <artifactId>poi-dump</artifactId>
+  <version>1</version>
+  <packaging>pom</packaging>
+  <dependencies>
+    <dependency>
+      <groupId>org.apache.poi</groupId>
+      <artifactId>poi-ooxml</artifactId>
+      <version>5.5.1</version>
+      <exclusions>
+        <exclusion><groupId>org.apache.pdfbox</groupId><artifactId>*</artifactId></exclusion>
+        <exclusion><groupId>de.rototor.pdfbox</groupId><artifactId>*</artifactId></exclusion>
+        <exclusion><groupId>org.apache.xmlgraphics</groupId><artifactId>*</artifactId></exclusion>
+        <exclusion><groupId>org.apache.poi</groupId><artifactId>poi-ooxml-lite</artifactId></exclusion>
+      </exclusions>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.poi</groupId>
+      <artifactId>poi-ooxml-full</artifactId>
+      <version>5.5.1</version>
+    </dependency>
+  </dependencies>
+</project>
