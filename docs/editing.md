@@ -50,6 +50,8 @@ file when you close it.
 - `SUMIF` and `AVERAGEIF` may read more cells than they name. The library follows these cells too.
 - When the library cannot know which cells a formula reads, as with `INDIRECT`, each edit removes
   its result.
+- The library stops following the cells of formulas when a workbook has too many long ones. Each edit
+  then removes the results of the formulas that are left.
 - A function of a macro may read cells that its formula does not name. The library cannot see this,
   and keeps the result.
 

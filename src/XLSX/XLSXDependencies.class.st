@@ -13,29 +13,50 @@ Class {
 		'tables',
 		'bound',
 		'always',
-		'nameTokens'
+		'nameTokens',
+		'numberOfWords',
+		'maximumNumberOfWords'
 	],
 	#category : 'XLSX-Editing',
 	#package : 'XLSX',
 	#tag : 'Editing'
 }
 
+{ #category : 'accessing' }
+XLSXDependencies class >> maximumNumberOfWords [
+	"The words that I read for one workbook, with the places where I note them. Beyond that, each edit removes the result of a formula."
+
+	^ 20000000
+]
+
 { #category : 'instance creation' }
 XLSXDependencies class >> on: aWorkbook [
 
-	^ self new setWorkbook: aWorkbook
+	^ self on: aWorkbook maximumNumberOfWords: self maximumNumberOfWords
+]
+
+{ #category : 'instance creation' }
+XLSXDependencies class >> on: aWorkbook maximumNumberOfWords: anInteger [
+	"The formulas that come after so many words count as depending on all cells."
+
+	^ self new setWorkbook: aWorkbook maximumNumberOfWords: anInteger
 ]
 
 { #category : 'adding' }
 XLSXDependencies >> addCell: aCell [
+	"After too many words, I no longer look at the formulas: a small file can hold a long formula that very many cells share."
 
-	| dependent targets |
+	| dependent targets isKnown |
 	dependent := XLSXDependent sheet: aCell sheet reference: aCell reference resultArea: aCell resultArea.
-	aCell formulaObject isDataTable ifTrue: [ ^ always add: dependent ].
+	(aCell formulaObject isDataTable or: [ numberOfWords > maximumNumberOfWords ]) ifTrue: [ ^ always add: dependent ].
 	targets := XLSXFormulaTargets of: dependent in: self.
-	(targets addTokens: (aCell formulaObject tokensAt: aCell reference)) ifFalse: [ ^ always add: dependent ].
+	isKnown := targets addTokens: (aCell formulaObject tokensAt: aCell reference).
+	numberOfWords := numberOfWords + targets numberOfWords.
+	isKnown ifFalse: [ ^ always add: dependent ].
 	targets dependsOnPlaces ifTrue: [ bound add: dependent ].
-	targets areas do: [ :each | (indexes at: each key ifAbsentPut: [ XLSXAreaIndex new ]) add: each value value: dependent ]
+	targets areas do: [ :each |
+		numberOfWords := numberOfWords
+		                 + ((indexes at: each key ifAbsentPut: [ XLSXDependentIndex new ]) add: each value value: dependent) ]
 ]
 
 { #category : 'accessing' }
@@ -47,13 +68,16 @@ XLSXDependencies >> dependentsOf: changes placesMoved: aBoolean [
 	(changes isEmpty and: [ aBoolean not ]) ifTrue: [ ^ found ].
 	pending := changes asOrderedCollection.
 	always do: [ :each | self take: each into: found then: pending ].
-	aBoolean ifTrue: [ bound do: [ :each | self take: each into: found then: pending ] ].
+	always := OrderedCollection new.
+	aBoolean ifTrue: [
+			bound do: [ :each | self take: each into: found then: pending ].
+			bound := OrderedCollection new ].
 	[ pending isEmpty ] whileFalse: [
 			| change |
 			change := pending removeLast.
 			indexes
 				at: change key
-				ifPresent: [ :index | index intersecting: change value do: [ :each | self take: each into: found then: pending ] ] ].
+				ifPresent: [ :index | index takeIntersecting: change value do: [ :each | self take: each into: found then: pending ] ] ].
 	^ found
 ]
 
@@ -66,13 +90,15 @@ XLSXDependencies >> keyOf: aString in: aSheet [
 ]
 
 { #category : 'initialization' }
-XLSXDependencies >> setWorkbook: aWorkbook [
+XLSXDependencies >> setWorkbook: aWorkbook maximumNumberOfWords: anInteger [
 
 	workbook := aWorkbook.
+	maximumNumberOfWords := anInteger.
 	indexes := IdentityDictionary new.
 	always := OrderedCollection new.
 	bound := OrderedCollection new.
 	nameTokens := IdentityDictionary new.
+	numberOfWords := 0.
 	names := Dictionary new.
 	workbook names do: [ :each | names at: (self keyOf: each name in: each sheet) put: each ].
 	tables := Dictionary new.

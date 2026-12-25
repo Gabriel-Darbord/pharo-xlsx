@@ -32,14 +32,6 @@ XLSXRowIntervals >> binOf: aRow at: aLevel [
 	^ (aRow - 1 bitShift: aLevel negated) * 32 + aLevel
 ]
 
-{ #category : 'enumerating' }
-XLSXRowIntervals >> from: start to: stop do: aBlock [
-
-	start = stop ifTrue: [ ^ self at: start do: aBlock ].
-	bins do: [ :entries |
-		entries do: [ :each | (each first <= stop and: [ start <= each second ]) ifTrue: [ aBlock value: each last ] ] ]
-]
-
 { #category : 'accessing' }
 XLSXRowIntervals >> from: start to: stop put: anObject [
 

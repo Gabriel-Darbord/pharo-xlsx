@@ -314,7 +314,7 @@ XLSXSheet >> dropResultsIn: anArea [
 	cell := self cellAt: anArea first.
 	(cell isNotNil and: [ cell hasFormula and: [ cell resultArea = anArea ] ]) ifFalse: [ ^ self ].
 	anArea isOneCell ifTrue: [ ^ cell dropResult ].
-	self rows select: [ :row | row number between: anArea firstRow and: anArea lastRow ] thenDo: [ :row |
+	(self rowsIn: anArea) do: [ :row |
 		row cells select: [ :each | each column between: anArea firstColumn and: anArea lastColumn ] thenDo: [ :each | each dropResult ] ]
 ]
 
@@ -372,9 +372,9 @@ XLSXSheet >> formulaCellsDo: aBlock [
 XLSXSheet >> formulaCellsIn: anArea do: aBlock [
 	"The cells are kept, so the block may change them."
 
-	self rows do: [ :row |
-			(row hasFormulas and: [ row number between: anArea firstRow and: anArea lastRow ]) ifTrue: [
-				row cells select: [ :each | each hasFormula ] thenDo: aBlock ] ]
+	(self rowsIn: anArea)
+		select: [ :row | row hasFormulas ]
+		thenDo: [ :row | row cells select: [ :each | each hasFormula ] thenDo: aBlock ]
 ]
 
 { #category : 'accessing' }
@@ -717,6 +717,18 @@ XLSXSheet >> rowsDo: aBlock [
 	workbook updateResults.
 	rows ifNotNil: [ ^ rows do: aBlock ].
 	self isWorksheet ifTrue: [ (XLSXSheetReader on: self) rowsDo: aBlock ]
+]
+
+{ #category : 'private' }
+XLSXSheet >> rowsIn: anArea [
+	"The rows that the area crosses, without looking at the others."
+
+	| first last |
+	first := (self indexOfRow: anArea firstRow) abs.
+	last := self indexOfRow: anArea lastRow.
+	^ self rows copyFrom: first to: (last < 0
+			   ifTrue: [ last negated - 1 ]
+			   ifFalse: [ last ])
 ]
 
 { #category : 'initialization' }

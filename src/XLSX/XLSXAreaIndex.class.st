@@ -36,17 +36,6 @@ XLSXAreaIndex >> initialize [
 	wide := XLSXRowIntervals new
 ]
 
-{ #category : 'enumerating' }
-XLSXAreaIndex >> intersecting: anArea do: aBlock [
-	"Evaluate the block with the value of each area that shares a cell with this one, maybe more than once."
-
-	anArea isOneCell ifTrue: [ ^ self row: anArea firstRow column: anArea firstColumn do: aBlock ].
-	columns keysAndValuesDo: [ :column :intervals |
-			(column between: anArea firstColumn and: anArea lastColumn) ifTrue: [
-				intervals from: anArea firstRow to: anArea lastRow do: aBlock ] ].
-	wide from: anArea firstRow to: anArea lastRow do: [ :each | (each first intersects: anArea) ifTrue: [ aBlock value: each last ] ]
-]
-
 { #category : 'private' }
 XLSXAreaIndex >> maximumWidth [
 	"An area with more columns is kept once and not for each column."

@@ -92,15 +92,18 @@ XLSXFormulaTargets >> addExtendedAreasOf: tokens [
 XLSXFormulaTargets >> addFormulaOfName: aName in: aSheet [
 	"The file writes the formula of a name for the cell A1. The cells of an array formula may each read another cell. The areas of a name are the same each time that the formula uses it."
 
-	| tokens |
-	(followed includes: aName -> aSheet) ifTrue: [ ^ true ].
+	| key tokens |
+	key := {
+		       aName.
+		       aSheet }.
+	(followed includes: key) ifTrue: [ ^ true ].
 	tokens := dependencies tokensOfName: aName.
 	(tokens anySatisfy: [ :each | each isRelative ]) ifTrue: [
 			dependent resultArea isOneCell ifFalse: [ ^ false ].
 			dependsOnPlaces := true.
 			tokens := tokens collect: [ :each | each movedByRows: dependent reference row - 1 columns: dependent reference column - 1 ] ].
 	(self addTokens: tokens in: aSheet) ifFalse: [ ^ false ].
-	followed add: aName -> aSheet.
+	followed add: key.
 	^ true
 ]
 
@@ -140,9 +143,15 @@ XLSXFormulaTargets >> addName: aString ifAbsent: aBlock [
 
 { #category : 'adding' }
 XLSXFormulaTargets >> addReference: aReference [
+	"A reference to many sheets counts as many words."
 
+	| sheets area |
 	aReference isExternal ifTrue: [ ^ true ].
-	(dependencies sheetsOf: aReference in: sheet) do: [ :each | areas add: each -> aReference area ].
+	sheets := dependencies sheetsOf: aReference in: sheet.
+	numberOfWords := numberOfWords + (sheets size - 1 max: 0).
+	numberOfWords > self class maximumNumberOfWords ifTrue: [ ^ false ].
+	area := aReference area.
+	sheets do: [ :each | areas add: each -> area ].
 	^ true
 ]
 
@@ -174,7 +183,7 @@ XLSXFormulaTargets >> addTokens: tokens in: aSheet [
 
 { #category : 'accessing' }
 XLSXFormulaTargets >> areas [
-	"The sheets, each with an area."
+	"The sheets, each with an area. The same area may come more than once."
 
 	^ areas
 ]
@@ -186,7 +195,7 @@ XLSXFormulaTargets >> areasOf: tokens ifUnknown: aBlock [
 	| allAreas allFollowed |
 	allAreas := areas.
 	allFollowed := followed.
-	areas := Set new.
+	areas := OrderedCollection new.
 	followed := Set new.
 	isInArgument := true.
 	^ [
@@ -234,13 +243,20 @@ XLSXFormulaTargets >> extend: anArea givenBy: tokens rows: rows columns: columns
 		  ifFalse: [ anArea grownByRows: rows columns: columns ]
 ]
 
+{ #category : 'accessing' }
+XLSXFormulaTargets >> numberOfWords [
+	"The words that I read until now."
+
+	^ numberOfWords
+]
+
 { #category : 'initialization' }
 XLSXFormulaTargets >> setDependent: aDependent dependencies: someDependencies [
 
 	dependent := aDependent.
 	dependencies := someDependencies.
 	sheet := aDependent sheet.
-	areas := Set new.
+	areas := OrderedCollection new.
 	followed := Set new.
 	numberOfWords := 0.
 	isInArgument := false.

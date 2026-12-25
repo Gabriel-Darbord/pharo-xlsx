@@ -61,6 +61,22 @@ XLSXResultTest >> namesThatUse: aPattern last: aString [
 								    ifFalse: [ aPattern format: { ('nm_' , (each + 1) asString) } ]) }) ] ]
 ]
 
+{ #category : 'private' }
+XLSXResultTest >> sheetWithShared: aFormula inRows: aNumber [
+	"The cells of the column H share the formula, and each has a result."
+
+	^ self sheetWithRows: (String streamContents: [ :stream |
+				   1 to: aNumber do: [ :row |
+						   stream << ('<row r="{1}"><c r="H{1}">{2}<v>1</v></c></row>' format: {
+								    row.
+								    (row = 1
+									     ifTrue: [
+											     '<f t="shared" si="0" ref="H1:H{1}">{2}</f>' format: {
+													     aNumber.
+													     aFormula } ]
+									     ifFalse: [ '<f t="shared" si="0"/>' ]) }) ] ])
+]
+
 { #category : 'tests' }
 XLSXResultTest >> testAsksForACalculationOnlyWhenAResultIsMissing [
 
@@ -163,6 +179,34 @@ XLSXResultTest >> testFollowsAFormulaThatWasPut [
 ]
 
 { #category : 'tests' }
+XLSXResultTest >> testFollowsALongChainOfFormulas [
+	"Each formula reads all the results above it, or the same very wide area. The time must not grow with the square of the formulas."
+
+	#( 'SUM($A$1,H$1:H1)' 'SUM($A$1,AA:ZZ)' ) do: [ :each |
+			| sheet |
+			sheet := self sheetWithShared: each inRows: 20000.
+			sheet at: 'B1' put: 3.
+			self assert: (sheet at: 'H20000') equals: 1.
+			sheet at: 'A1' put: 3.
+			self assert: (sheet at: 'H1') isNil.
+			self assert: (sheet at: 'H20000') isNil ]
+]
+
+{ #category : 'tests' }
+XLSXResultTest >> testFollowsALongFormulaOfManyCells [
+	"The time must not grow with the square of the references."
+
+	| sheet |
+	sheet := self sheetWithShared: ('+' join: ((1 to: 1500) collect: [ :each | 'B' , each asString ])) inRows: 400.
+	sheet at: 'A1' put: 3.
+	self assert: (sheet at: 'H1') equals: 1.
+	sheet at: 'B1501' put: 3.
+	self assert: (sheet at: 'H1') equals: 1.
+	self assert: (sheet at: 'H2') isNil.
+	self assert: (sheet at: 'H400') isNil
+]
+
+{ #category : 'tests' }
 XLSXResultTest >> testFollowsEachNameOnce [
 	"Each name uses the next one twice. To follow it each time would take years."
 
@@ -181,6 +225,22 @@ XLSXResultTest >> testFollowsEachNameOnce [
 		names: (self namesThatUse: '{1}+{1}' last: 'nm_1')
 		dependsOn: #( 'A1' 'B1' )
 		notOn: #(  )
+]
+
+{ #category : 'tests' }
+XLSXResultTest >> testFollowsManySharedFormulasWithOneNumber [
+
+	| sheet |
+	sheet := self sheetWithRows: (String streamContents: [ :stream |
+				          1 to: 20000 do: [ :row |
+						          stream
+						          <<
+							          ('<row r="{1}"><c r="G{1}"><f t="shared" si="0" ref="G{1}:H{1}">A{1}</f><v>1</v></c><c r="H{1}"><f t="shared" si="0"/><v>1</v></c></row>'
+								           format: { row }) ] ]).
+	self assert: (sheet cellAt: 'H20000') formula equals: 'B20000'.
+	sheet at: 'B20000' put: 3.
+	self assert: (sheet rowAt: 20000) values equals: #( nil 3 nil nil nil nil 1 nil ).
+	self assert: (sheet at: 'H19999') equals: 1
 ]
 
 { #category : 'tests' }
@@ -291,6 +351,18 @@ XLSXResultTest >> testGivesUpAfterTooManyWords [
 		names: names
 		dependsOn: #( 'A1' 'B1' )
 		notOn: #(  )
+]
+
+{ #category : 'tests' }
+XLSXResultTest >> testGivesUpAfterTooManyWordsInOneWorkbook [
+	"The first formulas are followed. The others may read any cell."
+
+	| sheet dependents |
+	sheet := self sheetWithShared: 'A1+B1' inRows: 100.
+	dependents := (XLSXDependencies on: sheet workbook maximumNumberOfWords: 50)
+		              dependentsOf: { (sheet -> (XLSXArea from: 'Z1')) }
+		              placesMoved: false.
+	self assert: (dependents collect: [ :each | each reference row ] as: Array) equals: (12 to: 100) asArray
 ]
 
 { #category : 'tests' }
