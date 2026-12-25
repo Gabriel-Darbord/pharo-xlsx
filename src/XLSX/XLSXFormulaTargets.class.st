@@ -1,8 +1,8 @@
 "
-I find the areas that the formula of one cell reads, each with its sheet. I follow the names and the tables of the workbook. A name without dollar signs is read from the place of the cell.
+I find the areas that the formula of one cell reads, each with its sheet. I follow the names and the tables of the workbook. A name without dollar signs is read from the place of the cell. I follow each name once, and I give up after too many words, because a small file can hold names that use each other billions of times.
 
 	targets := XLSXFormulaTargets of: dependent in: dependencies.
-	(targets addTokens: tokens) ifTrue: [ targets areas ].	""false when nobody can know all the areas""
+	(targets addTokens: tokens) ifTrue: [ targets areas ].	""false when I cannot know all the areas""
 	targets dependsOnPlaces	""whether the result may change when only the places of cells change""
 "
 Class {
@@ -13,7 +13,10 @@ Class {
 		'dependent',
 		'sheet',
 		'areas',
-		'dependsOnPlaces'
+		'dependsOnPlaces',
+		'followed',
+		'numberOfWords',
+		'isInArgument'
 	],
 	#category : 'XLSX-Editing',
 	#package : 'XLSX',
@@ -41,6 +44,13 @@ XLSXFormulaTargets class >> functionsThatReadPlaces [
 	^ #( 'ROW' 'CELL' 'SHEET' 'SHEETS' 'INFO' )
 ]
 
+{ #category : 'accessing' }
+XLSXFormulaTargets class >> maximumNumberOfWords [
+	"The words that I read for one formula, with those of its names. A formula that Excel opens has at most 8192."
+
+	^ 10000
+]
+
 { #category : 'instance creation' }
 XLSXFormulaTargets class >> of: aDependent in: someDependencies [
 
@@ -49,16 +59,17 @@ XLSXFormulaTargets class >> of: aDependent in: someDependencies [
 
 { #category : 'extending' }
 XLSXFormulaTargets >> addExtendedAreaFor: arguments [
-	"The first argument is tested, and the third is added. Answer false when nobody can know the areas."
+	"The first argument is tested, and the third is added. Answer false when I cannot know the areas."
 
-	| tested rows columns |
+	| tested added rows columns |
 	(arguments size < 3 or: [ arguments third isEmpty ]) ifTrue: [ ^ true ].
 	(arguments first , arguments third anySatisfy: [ :each | each isVariable ]) ifTrue: [ ^ false ].
-	tested := (self areasOf: arguments first) collect: [ :each | each value ] as: Array.
-	tested ifEmpty: [ ^ (self areasOf: arguments third) isEmpty ].
-	rows := (tested collect: [ :each | each numberOfRows ]) max - 1.
-	columns := (tested collect: [ :each | each numberOfColumns ]) max - 1.
-	(self areasOf: arguments third) do: [ :each |
+	tested := self areasOf: arguments first ifUnknown: [ ^ false ].
+	added := self areasOf: arguments third ifUnknown: [ ^ false ].
+	tested ifEmpty: [ ^ added isEmpty ].
+	rows := (tested collect: [ :each | each value numberOfRows ]) max - 1.
+	columns := (tested collect: [ :each | each value numberOfColumns ]) max - 1.
+	added do: [ :each |
 			areas add: each key -> (self
 					 extend: each value
 					 givenBy: arguments third
@@ -79,22 +90,26 @@ XLSXFormulaTargets >> addExtendedAreasOf: tokens [
 
 { #category : 'private' }
 XLSXFormulaTargets >> addFormulaOfName: aName in: aSheet [
-	"The file writes the formula of a name for the cell A1. The cells of an array formula may each read another cell."
+	"The file writes the formula of a name for the cell A1. The cells of an array formula may each read another cell. The areas of a name are the same each time that the formula uses it."
 
 	| tokens |
-	tokens := XLSXFormulaScanner tokensOf: aName formula.
+	(followed includes: aName -> aSheet) ifTrue: [ ^ true ].
+	tokens := dependencies tokensOfName: aName.
 	(tokens anySatisfy: [ :each | each isRelative ]) ifTrue: [
 			dependent resultArea isOneCell ifFalse: [ ^ false ].
 			dependsOnPlaces := true.
 			tokens := tokens collect: [ :each | each movedByRows: dependent reference row - 1 columns: dependent reference column - 1 ] ].
-	^ self addTokens: tokens in: aSheet
+	(self addTokens: tokens in: aSheet) ifFalse: [ ^ false ].
+	followed add: aName -> aSheet.
+	^ true
 ]
 
 { #category : 'adding' }
 XLSXFormulaTargets >> addFunction: aToken [
-	"A name of the workbook may be a function too, made with LAMBDA."
+	"A name of the workbook may be a function too, made with LAMBDA. A SUMIF inside an argument of another one would make me follow the same words again and again, so I give up."
 
 	(aToken isFunctionIn: self class functionsThatReadAnyCell) ifTrue: [ ^ false ].
+	(isInArgument and: [ aToken isFunctionIn: self class functionsThatExtendTheirCells ]) ifTrue: [ ^ false ].
 	(aToken isFunctionIn: self class functionsThatReadPlaces) ifTrue: [ dependsOnPlaces := true ].
 	^ self addName: aToken text ifAbsent: [ true ]
 ]
@@ -140,8 +155,10 @@ XLSXFormulaTargets >> addTable: aString [
 
 { #category : 'adding' }
 XLSXFormulaTargets >> addTokens: tokens [
-	"Add the areas that the words of a formula read. Answer false when nobody can know them."
+	"Add the areas that the words of a formula read. Answer false when I cannot know them."
 
+	numberOfWords := numberOfWords + tokens size.
+	numberOfWords > self class maximumNumberOfWords ifTrue: [ ^ false ].
 	^ (tokens allSatisfy: [ :each | each addTargetsTo: self ]) and: [ self addExtendedAreasOf: tokens ]
 ]
 
@@ -163,13 +180,22 @@ XLSXFormulaTargets >> areas [
 ]
 
 { #category : 'extending' }
-XLSXFormulaTargets >> areasOf: tokens [
-	"The areas of a part of the formula. They are known, because those of the whole formula are."
+XLSXFormulaTargets >> areasOf: tokens ifUnknown: aBlock [
+	"The areas of one argument alone."
 
-	| targets |
-	targets := self class of: dependent in: dependencies.
-	targets addTokens: tokens in: sheet.
-	^ targets areas
+	| allAreas allFollowed |
+	allAreas := areas.
+	allFollowed := followed.
+	areas := Set new.
+	followed := Set new.
+	isInArgument := true.
+	^ [
+		  (self addTokens: tokens)
+			  ifTrue: [ areas ]
+			  ifFalse: [ aBlock value ] ] ensure: [
+			  areas := allAreas.
+			  followed := allFollowed.
+			  isInArgument := false ]
 ]
 
 { #category : 'extending' }
@@ -215,5 +241,8 @@ XLSXFormulaTargets >> setDependent: aDependent dependencies: someDependencies [
 	dependencies := someDependencies.
 	sheet := aDependent sheet.
 	areas := Set new.
+	followed := Set new.
+	numberOfWords := 0.
+	isInArgument := false.
 	dependsOnPlaces := false
 ]

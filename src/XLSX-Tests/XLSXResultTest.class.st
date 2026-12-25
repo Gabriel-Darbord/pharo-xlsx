@@ -48,6 +48,19 @@ XLSXResultTest >> chainRows [
 	^ '<row r="1"><c r="A1"><v>1</v></c><c r="B1"><f>A1*2</f><v>2</v></c><c r="C1" t="str"><f>"x"&amp;B1</f><v>x2</v></c><c r="D1"><f>E1+1</f><v>1</v></c></row>'
 ]
 
+{ #category : 'private' }
+XLSXResultTest >> namesThatUse: aPattern last: aString [
+	"The names nm_1 to nm_41. Each uses the next one as the pattern says, and the last one is the string."
+
+	^ String streamContents: [ :stream |
+			  1 to: 41 do: [ :each |
+					  stream << ('<definedName name="nm_{1}">{2}</definedName>' format: {
+							   each.
+							   (each = 41
+								    ifTrue: [ aString ]
+								    ifFalse: [ aPattern format: { ('nm_' , (each + 1) asString) } ]) }) ] ]
+]
+
 { #category : 'tests' }
 XLSXResultTest >> testAsksForACalculationOnlyWhenAResultIsMissing [
 
@@ -150,6 +163,27 @@ XLSXResultTest >> testFollowsAFormulaThatWasPut [
 ]
 
 { #category : 'tests' }
+XLSXResultTest >> testFollowsEachNameOnce [
+	"Each name uses the next one twice. To follow it each time would take years."
+
+	self
+		assert: 'nm_1'
+		names: (self namesThatUse: '{1}+{1}' last: 'Sheet1!$A$1')
+		dependsOn: #( 'A1' )
+		notOn: #( 'B1' ).
+	self
+		assert: 'nm_1'
+		names: (self namesThatUse: '{1}+{1}' last: 'Sheet1!XFD1')
+		dependsOn: #( 'G20' )
+		notOn: #( 'A1' ).
+	self
+		assert: 'nm_1'
+		names: (self namesThatUse: '{1}+{1}' last: 'nm_1')
+		dependsOn: #( 'A1' 'B1' )
+		notOn: #(  )
+]
+
+{ #category : 'tests' }
 XLSXResultTest >> testFollowsNamesFromTheCellThatUsesThem [
 	"The file writes a name for the cell A1. The place before the first column is the last column."
 
@@ -238,6 +272,47 @@ XLSXResultTest >> testFollowsSharedFormulas [
 	sheet at: 'A2' put: 3.
 	self assert: (sheet at: 'B1') equals: 2.
 	self assert: (sheet at: 'B2') isNil
+]
+
+{ #category : 'tests' }
+XLSXResultTest >> testGivesUpAfterTooManyWords [
+	"Each SUMIF follows the names of its arguments again. After some time any cell may be one of those that the formula reads."
+
+	| names formula |
+	names := self namesThatUse: '{1}+{1}' last: 'Sheet1!$A$1'.
+	self
+		assert: 'SUMIF(nm_1,1,nm_1)'
+		names: names
+		dependsOn: #( 'A1' )
+		notOn: #( 'B1' ).
+	formula := '+' join: ((1 to: 100) collect: [ :each | 'SUMIF(nm_1,1,nm_1)' ]).
+	self
+		assert: formula
+		names: names
+		dependsOn: #( 'A1' 'B1' )
+		notOn: #(  )
+]
+
+{ #category : 'tests' }
+XLSXResultTest >> testGivesUpWhenASUMIFIsInAnother [
+
+	| nested |
+	self
+		assert: 'nm_1'
+		names: (self namesThatUse: 'SUMIF({1},1,{1})' last: 'Sheet1!$A$1')
+		dependsOn: #( 'A1' 'B1' )
+		notOn: #(  ).
+	nested := (1 to: 60) inject: 'A1' into: [ :formula :each | 'SUMIF({1},1,B1)' format: { formula } ].
+	self
+		assert: nested
+		names: ''
+		dependsOn: #( 'A1' 'B1' 'C1' )
+		notOn: #(  ).
+	self
+		assert: 'SUMIF(A1:A3,SUMIF(B1:B3,1,C1),D1)'
+		names: ''
+		dependsOn: #( 'A3' 'B3' 'C3' 'D3' )
+		notOn: #( 'C4' 'D4' 'E1' )
 ]
 
 { #category : 'tests' }

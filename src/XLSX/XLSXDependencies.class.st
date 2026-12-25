@@ -12,7 +12,8 @@ Class {
 		'names',
 		'tables',
 		'bound',
-		'always'
+		'always',
+		'nameTokens'
 	],
 	#category : 'XLSX-Editing',
 	#package : 'XLSX',
@@ -71,6 +72,7 @@ XLSXDependencies >> setWorkbook: aWorkbook [
 	indexes := IdentityDictionary new.
 	always := OrderedCollection new.
 	bound := OrderedCollection new.
+	nameTokens := IdentityDictionary new.
 	names := Dictionary new.
 	workbook names do: [ :each | names at: (self keyOf: each name in: each sheet) put: each ].
 	tables := Dictionary new.
@@ -114,6 +116,13 @@ XLSXDependencies >> take: aDependent into: found then: pending [
 	aDependent beStale.
 	found add: aDependent.
 	pending add: aDependent sheet -> aDependent resultArea
+]
+
+{ #category : 'accessing' }
+XLSXDependencies >> tokensOfName: aName [
+	"The words of its formula. They are kept, because many cells may use the name."
+
+	^ nameTokens at: aName ifAbsentPut: [ XLSXFormulaScanner tokensOf: aName formula ]
 ]
 
 { #category : 'enumerating' }
