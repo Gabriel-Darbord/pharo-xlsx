@@ -39,9 +39,9 @@ XLSXFormulaTargets class >> functionsThatReadAnyCell [
 
 { #category : 'accessing' }
 XLSXFormulaTargets class >> functionsThatReadPlaces [
-	"The result of these functions depends on where cells and sheets are."
+	"The result of these functions depends on where cells and sheets are, or on the text of a formula, which says where."
 
-	^ #( 'ROW' 'CELL' 'SHEET' 'SHEETS' 'INFO' )
+	^ #( 'ROW' 'COLUMN' 'CELL' 'SHEET' 'SHEETS' 'INFO' 'FORMULATEXT' )
 ]
 
 { #category : 'accessing' }

@@ -10,50 +10,12 @@ Class {
 }
 
 { #category : 'support' }
-XLSXRowMoveTest >> anchor: attributes from: aRow offset: anOffset to: anotherRow offset: anotherOffset [
-	"The rows of an anchor count from 0."
-
-	^ '<d:twoCellAnchor{1}><d:from><d:col>1</d:col><d:colOff>0</d:colOff><d:row>{2}</d:row><d:rowOff>{3}</d:rowOff></d:from><d:to><d:col>4</d:col><d:colOff>0</d:colOff><d:row>{4}</d:row><d:rowOff>{5}</d:rowOff></d:to></d:twoCellAnchor>'
-		  format: {
-				  attributes.
-				  aRow.
-				  anOffset.
-				  anotherRow.
-				  anotherOffset }
-]
-
-{ #category : 'support' }
 XLSXRowMoveTest >> assertAnchor: aString after: aBlock is: anotherString [
 
 	| book |
 	book := self workbookWithDrawing: aString chart: 'Data!$A$1'.
 	aBlock value: book sheets first.
 	self assert: ((self textOf: 'xl/drawings/drawing1.xml' in: book) copyAfter: $>) equals: anotherString , '</d:wsDr>'
-]
-
-{ #category : 'support' }
-XLSXRowMoveTest >> assertRefused: aBlock in: aWorkbook because: aString [
-	"A refused change changes nothing."
-
-	| before |
-	before := aWorkbook bytes.
-	self
-		should: aBlock
-		raise: XLSXEditError
-		whoseDescriptionIncludes: aString
-		description: 'The reason of the refusal'.
-	self assert: aWorkbook bytes equals: before
-]
-
-{ #category : 'support' }
-XLSXRowMoveTest >> formulasOf: aSheet [
-	"The addresses of the cells with their formulas, in a string."
-
-	^ ' ' join: (Array streamContents: [ :stream |
-				   aSheet formulaCellsDo: [ :each |
-						   stream nextPut: ('{1}={2}' format: {
-									    each reference.
-									    each formula }) ] ])
 ]
 
 { #category : 'support' }
@@ -365,7 +327,10 @@ XLSXRowMoveTest >> testRowNumbersOutOfTheSheet [
 	sheet := self sheetWithRows: '<row r="1048576"><c r="A1048576"><v>1</v></c></row>'.
 	self should: [ sheet insertRows: 1 before: 0 ] raise: XLSXError.
 	self should: [ sheet removeRow: 1048577 ] raise: XLSXError.
-	self assertRefused: [ sheet insertRows: 1 before: 5 ] in: sheet workbook because: 'its last row, 1048576, would leave the sheet'
+	self
+		assertRefused: [ sheet insertRows: 1 before: 5 ]
+		in: sheet workbook
+		because: 'the last row of the sheet, 1048576, would leave it'
 ]
 
 { #category : 'tests' }
@@ -482,40 +447,4 @@ XLSXRowMoveTest >> testUnknownElementIsRefused [
 	| book |
 	book := self workbookWith: '<sheetData/><futureThing ref="A2:B9"/>'.
 	self assertRefused: [ book sheets first insertRows: 1 before: 1 ] in: book because: 'futureThing'
-]
-
-{ #category : 'support' }
-XLSXRowMoveTest >> textOf: aName in: aWorkbook [
-	"What the part holds after the workbook was written."
-
-	^ (((self reread: aWorkbook) package partNamed: aName) ifNil: [ ^ nil ]) contents utf8Decoded
-]
-
-{ #category : 'support' }
-XLSXRowMoveTest >> workbookWith: aString [
-	"A workbook with one sheet that holds this."
-
-	^ XLSXBookFixture new
-		  sheet: 'Data' with: aString;
-		  workbook
-]
-
-{ #category : 'support' }
-XLSXRowMoveTest >> workbookWithDrawing: anAnchor chart: aFormula [
-
-	^ XLSXBookFixture new
-		  sheet: 'Data' with: '<sheetData/><drawing r:id="rId1"/>';
-		  relationshipsOfSheet: 1 are: { ('drawing' -> '../drawings/drawing1.xml') };
-		  part: 'xl/drawings/drawing1.xml'
-		  type: 'openxmlformats-officedocument.drawing+xml'
-		  contents:
-			  ('<d:wsDr xmlns:d="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing">{1}</d:wsDr>' format: { anAnchor });
-		  part: 'xl/drawings/_rels/drawing1.xml.rels'
-		  contents: (XLSXBookFixture new relationships: { ('chart' -> '../charts/chart1.xml') });
-		  part: 'xl/charts/chart1.xml'
-		  type: 'openxmlformats-officedocument.drawingml.chart+xml'
-		  contents:
-			  ('<c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:f>{1}</c:f></c:chartSpace>' format:
-					   { aFormula });
-		  workbook
 ]

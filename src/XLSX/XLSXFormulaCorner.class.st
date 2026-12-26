@@ -156,7 +156,17 @@ XLSXFormulaCorner >> setColumn: aColumn isFixed: aBoolean row: aRow isFixed: ano
 	rowIsFixed := anotherBoolean
 ]
 
-{ #category : 'copying' }
+{ #category : 'converting' }
+XLSXFormulaCorner >> withColumn: aColumn [
+
+	^ self class new
+		  setColumn: aColumn
+		  isFixed: columnIsFixed
+		  row: row
+		  isFixed: rowIsFixed
+]
+
+{ #category : 'converting' }
 XLSXFormulaCorner >> withRow: aRow [
 
 	^ self class new

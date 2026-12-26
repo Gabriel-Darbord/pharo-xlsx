@@ -24,75 +24,79 @@ XLSXRelativeFormula class >> text: aString sheet: aSheet areas: areas [
 ]
 
 { #category : 'private' }
-XLSXRelativeFormula >> firstColumnOf: someAreas [
+XLSXRelativeFormula >> firstKeptOf: anArea [
+	"The number of the first row or column that stays, or nil when the whole area is lost."
 
-	^ (someAreas collect: [ :each | each firstColumn ]) min
-]
-
-{ #category : 'private' }
-XLSXRelativeFormula >> firstKeptRowOf: anArea [
-	"Or nil when the whole area is lost."
-
+	| first last |
+	first := shift axis firstOf: anArea.
+	last := shift axis lastOf: anArea.
 	^ {
-		  anArea firstRow.
-		  (shift last + 1) }
-		  detect: [ :each | (each between: anArea firstRow and: anArea lastRow) and: [ (self placeOf: each) isNotNil ] ]
-		  ifNone: [ nil ]
+		  first.
+		  (shift last + 1) } detect: [ :each | (each between: first and: last) and: [ (self placeOf: each) isNotNil ] ] ifNone: [ nil ]
+]
+
+{ #category : 'accessing' }
+XLSXRelativeFormula >> firstNumber [
+	"The row or the column of the cell that the formula is written for."
+
+	^ self firstNumberAlong: shift axis of: areas
 ]
 
 { #category : 'private' }
-XLSXRelativeFormula >> firstRow [
+XLSXRelativeFormula >> firstNumberAlong: anAxis of: someAreas [
 
-	^ (areas collect: [ :each | each firstRow ]) min
+	^ (someAreas collect: [ :each | anAxis firstOf: each ]) min
 ]
 
-{ #category : 'private' }
+{ #category : 'testing' }
 XLSXRelativeFormula >> isSameForAllCells: aReference [
-	"The way from a cell to the cells that it uses must change in the same way for all. It is enough to look at the rows around those where something changes."
+	"The way from a cell to the cells that it uses must change in the same way for all. It is enough to look at the rows or the columns around those where something changes."
 
 	| ways |
 	ways := Set new.
-	(self rowsToTryFor: aReference) do: [ :row |
-			(self placeOf: row) ifNotNil: [ :place |
-					(self targetRowsOf: aReference from: row) ifNotNil: [ :old |
+	(self numbersToTryFor: aReference) do: [ :number |
+			(self placeOf: number) ifNotNil: [ :place |
+					(self targetsOf: aReference from: number) ifNotNil: [ :old |
 							| new |
 							new := (shift moves: aReference in: sheet)
-								       ifTrue: [ (shift rowsFrom: old min to: old max) ifNil: [ ^ false ] ]
+								       ifTrue: [ (shift placesFrom: old min to: old max) ifNil: [ ^ false ] ]
 								       ifFalse: [ old asArray sorted ].
 							old first > old last ifTrue: [ new := new reversed ].
 							ways add: (aReference corners with: new collect: [ :corner :each |
-										 corner rowIsFixed
+										 (shift axis isFixedIn: corner)
 											 ifTrue: [ each ]
 											 ifFalse: [ each - place ] ]) ] ] ].
 	^ ways size <= 1
 ]
 
 { #category : 'private' }
-XLSXRelativeFormula >> placeOf: aRow [
+XLSXRelativeFormula >> numbersToTryFor: aReference [
 
-	^ sheet == shift sheet
-		  ifTrue: [ shift row: aRow ]
-		  ifFalse: [ aRow ]
-]
-
-{ #category : 'private' }
-XLSXRelativeFormula >> rowsToTryFor: aReference [
-
-	| rows |
-	rows := Set new.
+	| axis numbers |
+	axis := shift axis.
+	numbers := Set new.
 	{
 		(shift first - 1).
 		shift first.
 		shift last.
-		(shift last + 1) } do: [ :row |
-			rows add: row.
-			aReference corners do: [ :each | rows add: row - (each row - self firstRow) ] ].
-	rows := rows select: [ :row | areas anySatisfy: [ :each | row between: each firstRow and: each lastRow ] ].
+		(shift last + 1) } do: [ :number |
+			numbers add: number.
+			aReference corners do: [ :each | numbers add: number - ((axis numberOf: each) - self firstNumber) ] ].
+	numbers := numbers select: [ :number |
+		           areas anySatisfy: [ :each | number between: (axis firstOf: each) and: (axis lastOf: each) ] ].
 	areas do: [ :each |
-			rows
-				add: each firstRow;
-				add: each lastRow ].
-	^ rows
+			numbers
+				add: (axis firstOf: each);
+				add: (axis lastOf: each) ].
+	^ numbers
+]
+
+{ #category : 'private' }
+XLSXRelativeFormula >> placeOf: aNumber [
+
+	^ (shift movesCellsOf: sheet)
+		  ifTrue: [ shift placeOf: aNumber ]
+		  ifFalse: [ aNumber ]
 ]
 
 { #category : 'initialization' }
@@ -107,27 +111,30 @@ XLSXRelativeFormula >> setTokens: aCollection sheet: aSheet areas: anotherCollec
 XLSXRelativeFormula >> shiftedBy: aShift [
 	"The text for the first cell that stays. Answer nil when the cells would need different texts, or when one of them uses a cell that is lost."
 
-	| kept rows columns |
+	| axis kept along across |
 	shift := aShift.
-	areas ifEmpty: [ ^ shift textOf: tokens in: sheet ].
+	axis := shift axis.
+	(areas isEmpty or: [ shift movesCells not ]) ifTrue: [ ^ shift textOf: tokens in: sheet ].
 	tokens
-		select: [ :each | each isReference and: [ each hasRelativeRow ] ]
+		select: [ :each | each isReference and: [ axis isRelative: each ] ]
 		thenDo: [ :each | (self isSameForAllCells: each) ifFalse: [ ^ nil ] ].
-	kept := areas select: [ :each | (self firstKeptRowOf: each) isNotNil ].
-	rows := (kept collect: [ :each | self firstKeptRowOf: each ]) min - self firstRow.
-	columns := (self firstColumnOf: kept) - (self firstColumnOf: areas).
-	(rows = 0 and: [ columns = 0 ]) ifFalse: [ tokens := tokens collect: [ :each | each movedByRows: rows columns: columns ] ].
+	kept := areas select: [ :each | (self firstKeptOf: each) isNotNil ].
+	along := (kept collect: [ :each | self firstKeptOf: each ]) min - self firstNumber.
+	across := (self firstNumberAlong: axis across of: kept) - (self firstNumberAlong: axis across of: areas).
+	(along = 0 and: [ across = 0 ]) ifFalse: [
+		tokens := tokens collect: [ :each | axis across copy: (axis copy: each by: along) by: across ] ].
 	^ shift textOf: tokens in: sheet
 ]
 
 { #category : 'private' }
-XLSXRelativeFormula >> targetRowsOf: aReference from: aRow [
-	"The rows that the reference means for a cell of this row, or nil when they would leave the sheet."
+XLSXRelativeFormula >> targetsOf: aReference from: aNumber [
+	"The rows or the columns that the reference means for a cell with this number, or nil when they would leave the sheet."
 
-	| rows |
-	rows := aReference corners collect: [ :each |
-			        each rowIsFixed
-				        ifTrue: [ each row ]
-				        ifFalse: [ each row + aRow - self firstRow ] ].
-	^ (rows allSatisfy: [ :each | each between: 1 and: XLSXReference maximumRow ]) ifTrue: [ rows ]
+	| axis numbers |
+	axis := shift axis.
+	numbers := aReference corners collect: [ :each |
+			           (axis isFixedIn: each)
+				           ifTrue: [ axis numberOf: each ]
+				           ifFalse: [ (axis numberOf: each) + aNumber - self firstNumber ] ].
+	^ (numbers allSatisfy: [ :each | each between: 1 and: axis maximum ]) ifTrue: [ numbers ]
 ]

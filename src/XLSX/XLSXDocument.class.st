@@ -247,6 +247,13 @@ XLSXDocument >> setText: aString of: anElement [
 ]
 
 { #category : 'accessing' }
+XLSXDocument >> source [
+	"What the bytes are, such as the name of a part, or nil."
+
+	^ source
+]
+
+{ #category : 'accessing' }
 XLSXDocument >> sourceOf: anElement [
 
 	^ (bytes copyFrom: anElement start + 1 to: anElement stop) utf8Decoded

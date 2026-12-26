@@ -39,3 +39,12 @@ String >> hasXLSXText: aString at: start [
 	aString withIndexDo: [ :each :index | (self at: start + index - 1) asUppercase = each ifFalse: [ ^ false ] ].
 	^ true
 ]
+
+{ #category : '*XLSX' }
+String >> isSameXLSXNameAs: aString [
+	"Whether Excel takes both for one name. The case of all alphabets counts, and #sameAs: knows only the Latin one."
+
+	"('Жук' isSameXLSXNameAs: 'жУК') >>> true"
+
+	^ self = aString or: [ self size = aString size and: [ self asLowercase = aString asLowercase ] ]
+]

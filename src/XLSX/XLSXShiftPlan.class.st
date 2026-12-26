@@ -1,7 +1,14 @@
 "
-I move everything in a workbook that says where a row is: formulas, names, tables, merged areas, comments, drawings, charts, rules and links. I look at everything first and refuse the change when something would break. Only then do I edit, so a refused change changes nothing.
+I plan an edit that moves cells or changes how formulas name them. I look first at everything in the workbook that says where a cell is: formulas, names, tables, merged areas, comments, drawings, charts, rules and links. Something that cannot follow is the reason to refuse the edit. Until I run, nothing changes, so a workbook whose edit is refused can be used as before.
 
-	(XLSXShiftPlan for: (XLSXRowInsertion sheet: sheet first: 5 count: 2)) run
+	plan := sheet planToInsertColumns: 1 before: 'C'.
+	plan isPossible.	""false when something cannot follow""
+	plan refusal.	""why, or nil""
+	plan partNames.	""the parts whose places or names change""
+	plan placeOf: 'C5'.	""where the cell goes""
+	plan run
+
+I look at the workbook again each time that I am asked, so I am right even after other edits.
 "
 Class {
 	#name : 'XLSXShiftPlan',
@@ -11,7 +18,8 @@ Class {
 		'workbook',
 		'edits',
 		'actions',
-		'touched'
+		'touched',
+		'lastActions'
 	],
 	#category : 'XLSX-Editing',
 	#package : 'XLSX',
@@ -43,16 +51,61 @@ XLSXShiftPlan class >> unknownTypes [
 ]
 
 { #category : 'planning' }
+XLSXShiftPlan >> changeSheet: aSheet with: aBlock [
+	"Evaluate the block when all is planned. It changes the formulas of the sheet."
+
+	touched add: aSheet.
+	actions add: aBlock
+]
+
+{ #category : 'planning' }
 XLSXShiftPlan >> checkParts [
 
 	self class unknownTypes do: [ :each |
 			(workbook package partsWithType: each key) ifNotEmpty: [
 				self refuse: ('the workbook holds {1}, which this library cannot change' format: { each value }) ] ].
 	(workbook sheets anySatisfy: [ :each | each rowSource isNotNil ]) ifTrue: [
-		self refuse: 'the rows of a sheet are made when the workbook is written, and their formulas cannot follow' ].
+		self refuse: 'the rows of a sheet are made when the workbook is written, and their formulas cannot follow' ]
+]
+
+{ #category : 'planning' }
+XLSXShiftPlan >> checkRelations [
+
 	shift sheet part relationships do: [ :each |
 			(self class knownRelations includes: each type) ifFalse: [
 				self refuse: ('the sheet has a part of the type {1}, which this library does not know' format: { each type printString }) ] ]
+]
+
+{ #category : 'planning' }
+XLSXShiftPlan >> checkRoom [
+
+	shift axis checkRoomFor: shift in: self
+]
+
+{ #category : 'planning' }
+XLSXShiftPlan >> checkRoomForColumns [
+	"An empty cell counts when it has a style, as in Excel."
+
+	shift sheet rows do: [ :row |
+			(shift pushesOut: row lastColumn) ifTrue: [
+				self refuse: ('the cell {1} would leave the sheet' format: { (XLSXReference row: row number column: row lastColumn) }) ] ]
+]
+
+{ #category : 'planning' }
+XLSXShiftPlan >> checkRoomForRows [
+
+	| rows |
+	rows := shift sheet rows.
+	(rows isNotEmpty and: [ shift pushesOut: rows last number ]) ifTrue: [
+		self refuse: ('the last row of the sheet, {1}, would leave it' format: { rows last number }) ]
+]
+
+{ #category : 'planning' }
+XLSXShiftPlan >> checkWorkbook [
+
+	self
+		checkParts;
+		checkRelations
 ]
 
 { #category : 'planning' }
@@ -61,10 +114,32 @@ XLSXShiftPlan >> edit: aDocument with: aBlock [
 	(edits at: aDocument ifAbsentPut: [ OrderedCollection new ]) add: aBlock
 ]
 
+{ #category : 'initialization' }
+XLSXShiftPlan >> forgetEdits [
+
+	edits := IdentityDictionary new.
+	actions := OrderedCollection new.
+	lastActions := OrderedCollection new.
+	touched := IdentitySet new
+]
+
+{ #category : 'testing' }
+XLSXShiftPlan >> isPossible [
+
+	^ self refusal isNil
+]
+
 { #category : 'planning' }
 XLSXShiftPlan >> nameElements [
 
 	^ workbook document root elementsAt: #definedNames named: #definedName
+]
+
+{ #category : 'private' }
+XLSXShiftPlan >> namesOfPartsToChange [
+	"Those that change even when nothing else names a cell of the sheet."
+
+	^ { shift sheet part name }
 ]
 
 { #category : 'planning' }
@@ -77,13 +152,26 @@ XLSXShiftPlan >> oldDrawingOf: aPart [
 		  self refuse: ('the comments or the controls of the sheet have drawings that cannot be read in {1}' format: { aPart name }) ]
 ]
 
+{ #category : 'accessing' }
+XLSXShiftPlan >> partNames [
+	"The parts that the edit writes again so that all that names a cell follows. A sheet that only loses results is not in the list. An error is signaled when the edit is not possible."
+
+	| names |
+	self plan.
+	names := edits keys collect: [ :each | each source ] as: Set.
+	names
+		addAll: (touched collect: [ :each | each part name ]);
+		addAll: self namesOfPartsToChange.
+	^ names sorted
+]
+
 { #category : 'planning' }
 XLSXShiftPlan >> partsWithType: aString do: aBlock [
 
 	(workbook package partsWithType: aString) do: aBlock
 ]
 
-{ #category : 'editing' }
+{ #category : 'running' }
 XLSXShiftPlan >> perform [
 
 	workbook updateResults.
@@ -91,17 +179,56 @@ XLSXShiftPlan >> perform [
 	touched do: [ :each | each beChanged ].
 	edits keysAndValuesDo: [ :document :blocks | document edit: [ blocks do: [ :each | each value ] ] ].
 	actions do: [ :each | each value ].
-	shift sheet shiftRows: shift.
-	workbook
-		forgetDependencies;
-		removeCalculationChain.
+	self performShift.
+	lastActions do: [ :each | each value ].
 	shift applyAfter: workbook
 ]
 
 { #category : 'planning' }
-XLSXShiftPlan >> performLater: aBlock [
+XLSXShiftPlan >> performLast: aBlock [
+	"Evaluate the block when the cells are at their new places."
 
-	actions add: aBlock
+	lastActions add: aBlock
+]
+
+{ #category : 'running' }
+XLSXShiftPlan >> performShift [
+
+	shift moveCells.
+	workbook
+		forgetDependencies;
+		removeCalculationChain
+]
+
+{ #category : 'private' }
+XLSXShiftPlan >> pivotSourceFrom: anArea [
+
+	| area |
+	area := shift area: anArea.
+	(area isNil or: [ area numberOfColumns < anArea numberOfColumns ]) ifTrue: [
+		self refuse: ('a pivot table counts the cells {1}' format: { anArea }) ].
+	^ area
+]
+
+{ #category : 'accessing' }
+XLSXShiftPlan >> placeOf: anObject [
+	"Where a cell or an area of the sheet goes, such as 'B2' or 'A1:C9', or nil when nothing stays of it."
+
+	^ shift area: (XLSXArea from: anObject)
+]
+
+{ #category : 'planning' }
+XLSXShiftPlan >> plan [
+	"Look at everything and note the edits. Nothing changes."
+
+	self
+		forgetEdits;
+		checkWorkbook;
+		checkRoom;
+		planSheets;
+		planNames;
+		planRelatedParts;
+		planAllParts
 ]
 
 { #category : 'planning' }
@@ -147,6 +274,12 @@ XLSXShiftPlan >> planChart: aPart [
 ]
 
 { #category : 'planning' }
+XLSXShiftPlan >> planColumnsOfTable: aTable [
+
+	(XLSXTableShift plan: self table: aTable) run
+]
+
+{ #category : 'planning' }
 XLSXShiftPlan >> planFormula: anElement of: aPlace in: aDocument [
 	"The element holds a formula that names its sheets."
 
@@ -185,11 +318,12 @@ XLSXShiftPlan >> planName: anElement [
 	self planFormula: anElement of: ('the name {1}' format: { name printString }) in: workbook document.
 	((name beginsWith: '_xlnm.') or: [ (shift formula: anElement text in: nil) = anElement text ]) ifTrue: [ ^ self ].
 	(XLSXFormulaScanner tokensOf: anElement text)
-		select: [ :each | each isReference and: [ each hasRelativeRow and: [ shift moves: each in: nil ] ] ]
+		select: [ :each | each isReference and: [ shift dependsOnItsUser: each ] ]
 		thenDo: [ :each |
-				self refuse: ('the name {1} means {2}. Without a dollar sign before the row, its cells depend on where it is used' format: {
+				self refuse: ('the name {1} means {2}. Without a dollar sign before the {3}, its cells depend on where it is used' format: {
 							 name printString.
-							 each text }) ]
+							 each text.
+							 shift axis noun }) ]
 ]
 
 { #category : 'planning' }
@@ -212,37 +346,37 @@ XLSXShiftPlan >> planOldFormulasOf: aPart [
 
 { #category : 'planning' }
 XLSXShiftPlan >> planPivotCache: aDocument [
-	"The cells that a pivot table counts."
+	"The cells that a pivot table counts. Each column of its source has a name in the pivot table."
 
 	aDocument root withAllElementsDo: [ :each |
-			| area |
 			((#( worksheetSource rangeSet ) includes: each name) and: [
-				 (each prefixedAttributeAt: #id) isNil and: [ (each attributeAt: #sheet ifAbsent: [ '' ]) sameAs: shift sheet name ] ])
-				ifTrue: [
-						area := XLSXArea from: (each attributeAt: #ref ifAbsent: [ '' ]) ifInvalid: [ nil ].
-						area ifNotNil: [
-								area := (shift area: area) ifNil: [ self refuse: ('a pivot table counts the cells {1}' format: { area }) ].
-								self
-									set: #ref
-									of: each
-									to: area
-									in: aDocument ] ] ]
+				 (each prefixedAttributeAt: #id) isNil and: [ shift sheet isNamed: (each attributeAt: #sheet ifAbsent: [ '' ]) ] ]) ifTrue: [
+					(XLSXArea from: (each attributeAt: #ref ifAbsent: [ '' ]) ifInvalid: [ nil ]) ifNotNil: [ :area |
+							self
+								set: #ref
+								of: each
+								to: (self pivotSourceFrom: area)
+								in: aDocument ].
+					self
+						set: #sheet
+						of: each
+						to: (shift nameOfSheet: (each attributeAt: #sheet))
+						in: aDocument ] ]
 ]
 
 { #category : 'planning' }
 XLSXShiftPlan >> planPivotTable: aDocument [
-	"The report cannot grow or shrink, because only Excel computes it. The filters of the page are above its area."
+	"The report cannot grow or shrink, because only Excel computes it."
 
-	| location area pages whole |
+	| location area whole |
 	location := aDocument root elementNamed: #location.
 	location ifNil: [ ^ self ].
 	area := XLSXArea from: (location attributeAt: #ref ifAbsent: [ '' ]) ifInvalid: [ ^ self ].
-	pages := location integerAt: #rowPageCount ifAbsent: [ 0 ].
-	whole := pages = 0
-		         ifTrue: [ area ]
-		         ifFalse: [ area withRowsFrom: (area firstRow - pages - 1 max: 1) to: area lastRow ].
+	whole := shift axis wholeOfReport: location area: area.
 	((shift splits: whole) or: [ (shift area: whole) isNil ]) ifTrue: [
-		self refuse: ('the rows cross the pivot table at {1}' format: { whole }) ].
+			self refuse: ('the {1} cross the pivot table at {2}' format: {
+						 shift axis nouns.
+						 whole }) ].
 	self
 		set: #ref
 		of: location
@@ -266,6 +400,29 @@ XLSXShiftPlan >> planRelatedParts [
 ]
 
 { #category : 'planning' }
+XLSXShiftPlan >> planRowsOfTable: aTable [
+	"The headers and the totals stay, with one row of data at least."
+
+	| area first last |
+	area := aTable area.
+	first := area firstRow + (aTable hasHeaders
+		          ifTrue: [ 1 ]
+		          ifFalse: [ 0 ]).
+	last := area lastRow - (aTable hasTotals
+		         ifTrue: [ 1 ]
+		         ifFalse: [ 0 ]).
+	{
+		(area firstRow -> first).
+		(last + 1 -> (area lastRow + 1)) } do: [ :each |
+			(each key < each value and: [ (shift placeOf: each key) isNil ]) ifTrue: [
+					self refuse: ('the row {1} holds the headers or the totals of the table {2}' format: {
+								 each key.
+								 aTable name printString }) ] ].
+	(first <= last and: [ (shift placesFrom: first to: last) isNil ]) ifTrue: [
+		self refuse: ('the table {1} would have no rows left' format: { aTable name printString }) ]
+]
+
+{ #category : 'planning' }
 XLSXShiftPlan >> planSheets [
 
 	self sheets do: [ :each |
@@ -281,24 +438,19 @@ XLSXShiftPlan >> planSheets [
 { #category : 'planning' }
 XLSXShiftPlan >> planTable: aTable [
 
-	| area first last |
-	area := aTable area.
-	first := area firstRow + (aTable hasHeaders
-		          ifTrue: [ 1 ]
-		          ifFalse: [ 0 ]).
-	last := area lastRow - (aTable hasTotals
-		         ifTrue: [ 1 ]
-		         ifFalse: [ 0 ]).
-	{
-		(area firstRow -> first).
-		(last + 1 -> (area lastRow + 1)) } do: [ :each |
-			(each key < each value and: [ (shift row: each key) isNil ]) ifTrue: [
-					self refuse: ('the row {1} holds the headers or the totals of the table {2}' format: {
-								 each key.
-								 aTable name printString }) ] ].
-	(first <= last and: [ (shift rowsFrom: first to: last) isNil ]) ifTrue: [
-		self refuse: ('the table {1} would have no rows left' format: { aTable name printString }) ].
+	shift axis planTable: aTable in: self.
 	(XLSXMarkupShift plan: self document: aTable part document sheet: shift sheet) planPart
+]
+
+{ #category : 'accessing' }
+XLSXShiftPlan >> refusal [
+	"The message of the error that the edit would end with, or nil when it is possible."
+
+	^ [
+		  self plan.
+		  nil ]
+		  on: XLSXError
+		  do: [ :error | error return: error messageText ]
 ]
 
 { #category : 'errors' }
@@ -312,9 +464,7 @@ XLSXShiftPlan >> refuse: aReason [
 { #category : 'errors' }
 XLSXShiftPlan >> refuseFormula: aString of: aPlace [
 
-	self refuse: ('the formula {1} of {2} cannot follow, because cells that it uses are lost or do not move together' format: {
-				 (aString truncateWithElipsisTo: 80) printString.
-				 aPlace })
+	shift refuseFormula: (aString truncateWithElipsisTo: 80) printString of: aPlace in: self
 ]
 
 { #category : 'planning' }
@@ -323,15 +473,12 @@ XLSXShiftPlan >> relatedPartsOfType: aString do: aBlock [
 	(shift sheet part relationships ofType: aString) do: [ :each | each part ifNotNil: [ :part | aBlock value: part ] ]
 ]
 
-{ #category : 'editing' }
+{ #category : 'running' }
 XLSXShiftPlan >> run [
+	"Make the edit. An error is signaled, and nothing changes, when something cannot follow."
 
 	self
-		checkParts;
-		planSheets;
-		planNames;
-		planRelatedParts;
-		planAllParts;
+		plan;
 		perform
 ]
 
@@ -348,9 +495,7 @@ XLSXShiftPlan >> setShift: aShift [
 
 	shift := aShift.
 	workbook := shift sheet workbook.
-	edits := IdentityDictionary new.
-	actions := OrderedCollection new.
-	touched := OrderedCollection new
+	self forgetEdits
 ]
 
 { #category : 'planning' }

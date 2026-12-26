@@ -97,6 +97,13 @@ XLSXTable >> hasTotals [
 ]
 
 { #category : 'testing' }
+XLSXTable >> isFilledByExcel [
+	"Whether the cells come from a database, a file or an XML map, which knows the columns too."
+
+	^ (self root attributeAt: #tableType ifAbsent: [ 'worksheet' ]) ~= 'worksheet'
+]
+
+{ #category : 'testing' }
 XLSXTable >> isHeaderAt: aReference [
 
 	^ self hasHeaders and: [

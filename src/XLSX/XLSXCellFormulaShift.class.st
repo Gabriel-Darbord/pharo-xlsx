@@ -59,15 +59,16 @@ XLSXCellFormulaShift >> isConcerned [
 { #category : 'testing' }
 XLSXCellFormulaShift >> isMoved [
 
-	^ sheet == shift sheet
+	^ shift movesCellsOf: sheet
 ]
 
-{ #category : 'private' }
+{ #category : 'accessing' }
 XLSXCellFormulaShift >> placeOf: aCell [
 	"Where the cell goes, or nil when it is lost."
 
-	self isMoved ifFalse: [ ^ aCell reference ].
-	^ (shift row: aCell row number) ifNotNil: [ :row | XLSXReference row: row column: aCell column ]
+	^ self isMoved
+		  ifTrue: [ shift placeOfCell: aCell reference ]
+		  ifFalse: [ aCell reference ]
 ]
 
 { #category : 'planning' }
@@ -79,15 +80,17 @@ XLSXCellFormulaShift >> planArrayOf: aCell [
 	self isMoved ifFalse: [
 			formula isDataTable ifTrue: [ ^ self ].
 			text := self textOf: aCell.
-			text = aCell formula ifFalse: [ plan performLater: [ aCell takeFormula: (formula withText: text area: formula area) ] ].
+			text = aCell formula ifFalse: [ self take: (formula withText: text area: formula area) in: aCell ].
 			^ self ].
 	formula isDataTable ifTrue: [
 		plan refuse: ('the cell {1} holds a data table, which this library does not move' format: { aCell reference }) ].
-	(shift splits: formula area) ifTrue: [ plan refuse: ('the rows cross the array formula of {1}' format: { formula area }) ].
+	(shift splits: formula area) ifTrue: [
+			plan refuse: ('the {1} cross the array formula of {2}' format: {
+						 shift axis nouns.
+						 formula area }) ].
 	area := (shift area: formula area) ifNil: [ ^ self ].
 	text := self textOf: aCell.
-	(text = aCell formula and: [ area = formula area ]) ifFalse: [
-		plan performLater: [ aCell takeFormula: (formula withText: text area: area) ] ]
+	(text = aCell formula and: [ area = formula area ]) ifFalse: [ self take: (formula withText: text area: area) in: aCell ]
 ]
 
 { #category : 'planning' }
@@ -99,7 +102,7 @@ XLSXCellFormulaShift >> planCell: aCell [
 	formula isShared ifTrue: [ ^ self addToItsGroup: aCell ].
 	(self placeOf: aCell) ifNil: [ ^ self ].
 	text := self textOf: aCell.
-	text = aCell formula ifFalse: [ plan performLater: [ aCell takeFormula: (formula withText: text area: nil) ] ]
+	text = aCell formula ifFalse: [ self take: (formula withText: text area: nil) in: aCell ]
 ]
 
 { #category : 'planning' }
@@ -108,7 +111,7 @@ XLSXCellFormulaShift >> planCells: cells sharing: aFormula [
 
 	| kept first texts text |
 	kept := cells select: [ :each | (self placeOf: each) isNotNil ].
-	kept ifEmpty: [ ^ plan performLater: [ sheet sharedFormulas remove: aFormula ] ].
+	kept ifEmpty: [ ^ plan changeSheet: sheet with: [ sheet sharedFormulas remove: aFormula ] ].
 	first := kept detect: [ :each | each formulaObject == aFormula ] ifNone: [ kept first ].
 	texts := kept collect: [ :each | self textOf: each ].
 	(kept size = cells size and: [
@@ -127,7 +130,7 @@ XLSXCellFormulaShift >> planCells: cells sharing: aFormula [
 					first: first
 					text: text ]
 		ifFalse: [
-				plan performLater: [
+				plan changeSheet: sheet with: [
 						kept with: texts do: [ :cell :each | cell takeFormula: (XLSXFormula text: each) ].
 						sheet sharedFormulas remove: aFormula ] ]
 ]
@@ -160,10 +163,17 @@ XLSXCellFormulaShift >> shareAgain: aFormula by: cells first: aCell text: aStrin
 	formula
 		setCell: (self placeOf: aCell);
 		setExtent: area.
-	plan performLater: [
+	plan changeSheet: sheet with: [
 			aCell takeFormula: formula.
 			sheet sharedFormulas replace: aFormula with: formula.
 			cells do: [ :each | each == aCell ifFalse: [ each formulaObject setMaster: formula ] ] ]
+]
+
+{ #category : 'planning' }
+XLSXCellFormulaShift >> take: aFormula in: aCell [
+	"The cell changes only when all is planned."
+
+	plan changeSheet: sheet with: [ aCell takeFormula: aFormula ]
 ]
 
 { #category : 'private' }

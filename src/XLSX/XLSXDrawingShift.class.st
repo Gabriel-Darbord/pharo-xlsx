@@ -1,5 +1,7 @@
 "
-I plan the new places of the pictures, charts, shapes and comments that lie over the cells. A drawing moves and grows with its cells as the file says. A drawing whose rows are all removed keeps its size and goes to the row that comes in their place.
+I plan the new places of the pictures, charts, shapes and comments that lie over the cells. A drawing moves and grows with its cells as the file says. A drawing whose rows or columns are all removed keeps its size and goes to the place of what comes after them.
+
+	(XLSXDrawingShift plan: plan document: part document) planDrawing
 "
 Class {
 	#name : 'XLSXDrawingShift',
@@ -7,7 +9,8 @@ Class {
 	#instVars : [
 		'plan',
 		'shift',
-		'document'
+		'document',
+		'axis'
 	],
 	#category : 'XLSX-Editing',
 	#package : 'XLSX',
@@ -20,10 +23,10 @@ XLSXDrawingShift class >> plan: aPlan document: aDocument [
 	^ self new setPlan: aPlan document: aDocument
 ]
 
-{ #category : 'private' }
+{ #category : 'planning' }
 XLSXDrawingShift >> clearOffsetOf: anElement [
 
-	(anElement elementNamed: #rowOff) ifNotNil: [ :offset | plan setText: '0' of: offset in: document ]
+	(anElement elementNamed: axis drawingOffsetName) ifNotNil: [ :offset | plan setText: '0' of: offset in: document ]
 ]
 
 { #category : 'private' }
@@ -41,46 +44,94 @@ XLSXDrawingShift >> isFixed: anElement [
 	^ (anElement attributeAt: #editAs) = 'absolute'
 ]
 
-{ #category : 'private' }
+{ #category : 'testing' }
 XLSXDrawingShift >> isLost: anElement [
 	"Whether the data is the one of a comment whose cell is lost."
 
 	^ (anElement attributeAt: #ObjectType) = 'Note' and: [
-		  (anElement elementNamed: #Row) isNotNil and: [ (shift row: (self oldRowOf: anElement)) isNil ] ]
+		  (anElement elementNamed: axis oldNumberName) isNotNil and: [ (shift placeOf: (self oldNumberOf: anElement)) isNil ] ]
 ]
 
 { #category : 'private' }
+XLSXDrawingShift >> move: numbers by: aNumber [
+	"The drawing stays in the sheet, even when it is larger than what is left there."
+
+	| distance |
+	distance := aNumber min: axis maximum - 1 - (numbers at: axis oldAnchorIndexes last).
+	axis oldAnchorIndexes do: [ :each | numbers at: each put: ((numbers at: each) + distance max: 0) ]
+]
+
+{ #category : 'accessing' }
+XLSXDrawingShift >> numberOf: anElement [
+	"The row or the column from 1."
+
+	| number |
+	number := anElement elementNamed: axis drawingNumberName.
+	^ (number ifNil: [ 0 ] ifNotNil: [ number text trimBoth asInteger ifNil: [ 0 ] ]) + 1
+]
+
+{ #category : 'accessing' }
 XLSXDrawingShift >> offsetOf: anElement [
 
-	^ (anElement elementNamed: #rowOff) ifNil: [ 0 ] ifNotNil: [ :offset | offset text trimBoth asInteger ifNil: [ 0 ] ]
+	^ (anElement elementNamed: axis drawingOffsetName)
+		  ifNil: [ 0 ]
+		  ifNotNil: [ :offset | offset text trimBoth asInteger ifNil: [ 0 ] ]
+]
+
+{ #category : 'accessing' }
+XLSXDrawingShift >> oldNumberOf: anElement [
+
+	^ ((anElement elementNamed: axis oldNumberName) text trimBoth asInteger ifNil: [ 0 ]) + 1
 ]
 
 { #category : 'private' }
-XLSXDrawingShift >> oldRowOf: anElement [
+XLSXDrawingShift >> placesOf: ends endingInside: aBoolean [
+	"A drawing that ends at the start of a row or a column covers only what is before it."
 
-	^ ((anElement elementNamed: #Row) text trimBoth asInteger ifNil: [ 0 ]) + 1
+	| last moved |
+	last := aBoolean
+		        ifTrue: [ ends second ]
+		        ifFalse: [ ends second - 1 max: ends first ].
+	moved := (shift placesFrom: ends first to: last) ifNil: [ ^ self placesWithSameSize: ends ].
+	^ {
+		  moved first.
+		  (moved second + ends second - last + (aBoolean & (shift placeOf: last) isNil
+			    ifTrue: [ 1 ]
+			    ifFalse: [ 0 ])) }
+]
+
+{ #category : 'private' }
+XLSXDrawingShift >> placesWithSameSize: ends [
+	"What is lost gives its place to what comes after."
+
+	| start |
+	start := (shift placeOf: ends first) ifNil: [ shift first ].
+	^ {
+		  start.
+		  (start + ends second - ends first) }
 ]
 
 { #category : 'planning' }
 XLSXDrawingShift >> planAnchor: anElement [
-	"The rows of an anchor count from 0, and its offsets go down from the top of the row."
+	"The rows and the columns of an anchor count from 0, and its offsets go from their start."
 
-	| from to rows new |
+	| from to ends new |
 	(self isFixed: anElement) ifTrue: [ ^ self ].
 	from := anElement elementNamed: #from.
 	from ifNil: [ ^ self ].
 	to := anElement elementNamed: #to.
-	rows := {
-		        (self rowOf: from).
-		        (self rowOf: (to ifNil: [ from ])) }.
+	ends := {
+		        (self numberOf: from).
+		        (self numberOf: (to ifNil: [ from ])) }.
 	new := (to isNil or: [ self hasFixedSize: anElement ])
-		       ifTrue: [ self rowsWithSameSize: rows ]
-		       ifFalse: [ self rows: rows endingInside: (self offsetOf: to) > 0 ].
-	self setRow: new first of: from.
-	(shift row: rows first) ifNil: [ self clearOffsetOf: from ].
+		       ifTrue: [ self placesWithSameSize: ends ]
+		       ifFalse: [ self placesOf: ends endingInside: (self offsetOf: to) > 0 ].
+	self setNumber: new first of: from.
+	(shift placeOf: ends first) ifNil: [ self clearOffsetOf: from ].
 	to ifNil: [ ^ self ].
-	self setRow: new second of: to.
-	(new second - new first < (rows second - rows first) and: [ (shift row: rows second) isNil ]) ifTrue: [ self clearOffsetOf: to ]
+	self setNumber: new second of: to.
+	(new second - new first < (ends second - ends first) and: [ (shift placeOf: ends second) isNil ]) ifTrue: [
+		self clearOffsetOf: to ]
 ]
 
 { #category : 'planning' }
@@ -94,19 +145,19 @@ XLSXDrawingShift >> planDrawing [
 XLSXDrawingShift >> planOldAnchorOf: anElement [
 	"The anchor lists the column, its offset, the row and its offset, for the start and for the end. A comment goes with its cell."
 
-	| row anchor numbers start distance |
+	| number anchor numbers start distance |
 	anchor := anElement elementNamed: #Anchor.
 	numbers := anchor ifNil: [ #(  ) ] ifNotNil: [ (anchor text splitOn: $,) collect: [ :each | each trimBoth asInteger ] ].
 	(numbers size = 8 and: [ (numbers includes: nil) not ]) ifFalse: [ numbers := nil ].
-	row := anElement elementNamed: #Row.
-	start := row ifNil: [ numbers ifNil: [ ^ self ] ifNotNil: [ (numbers at: 3) + 1 ] ] ifNotNil: [ self oldRowOf: anElement ].
-	distance := ((shift row: start) ifNil: [ shift first ]) - start.
+	number := anElement elementNamed: axis oldNumberName.
+	start := number
+		         ifNil: [ numbers ifNil: [ ^ self ] ifNotNil: [ (numbers at: axis oldAnchorIndexes first) + 1 ] ]
+		         ifNotNil: [ self oldNumberOf: anElement ].
+	distance := ((shift placeOf: start) ifNil: [ shift first ]) - start.
 	distance = 0 ifTrue: [ ^ self ].
-	row ifNotNil: [ plan setText: (start + distance - 1) printString of: row in: document ].
+	number ifNotNil: [ plan setText: (start + distance - 1) printString of: number in: document ].
 	numbers ifNil: [ ^ self ].
-	numbers
-		at: 3 put: ((numbers at: 3) + distance max: 0);
-		at: 7 put: ((numbers at: 7) + distance max: 0).
+	self move: numbers by: distance.
 	plan setText: (', ' join: (numbers collect: [ :each | each printString ])) of: anchor in: document
 ]
 
@@ -131,40 +182,14 @@ XLSXDrawingShift >> planOldFormulasIn: anElement [
 				plan planFormula: each of: 'a control' in: document ] ]
 ]
 
-{ #category : 'private' }
-XLSXDrawingShift >> rowOf: anElement [
-	"The row from 1."
+{ #category : 'planning' }
+XLSXDrawingShift >> setNumber: aNumber of: anElement [
 
-	| row |
-	row := anElement elementNamed: #row.
-	^ (row ifNil: [ 0 ] ifNotNil: [ row text trimBoth asInteger ifNil: [ 0 ] ]) + 1
-]
-
-{ #category : 'moving' }
-XLSXDrawingShift >> rows: rows endingInside: aBoolean [
-	"A drawing that ends at the top of a row covers only the rows before it."
-
-	| last moved |
-	last := aBoolean
-		        ifTrue: [ rows second ]
-		        ifFalse: [ rows second - 1 max: rows first ].
-	moved := (shift rowsFrom: rows first to: last) ifNil: [ ^ self rowsWithSameSize: rows ].
-	^ {
-		  moved first.
-		  (moved second + rows second - last + (aBoolean & (shift row: last) isNil
-			    ifTrue: [ 1 ]
-			    ifFalse: [ 0 ])) }
-]
-
-{ #category : 'moving' }
-XLSXDrawingShift >> rowsWithSameSize: rows [
-	"A lost row gives its place to the row that comes after."
-
-	| start |
-	start := (shift row: rows first) ifNil: [ shift first ].
-	^ {
-		  start.
-		  (start + rows second - rows first) }
+	| element |
+	aNumber > axis maximum ifTrue: [ plan refuse: 'a drawing would leave the sheet' ].
+	element := anElement elementNamed: axis drawingNumberName.
+	(element isNil or: [ aNumber = (self numberOf: anElement) ]) ifTrue: [ ^ self ].
+	plan setText: (aNumber - 1) printString of: element in: document
 ]
 
 { #category : 'initialization' }
@@ -172,13 +197,6 @@ XLSXDrawingShift >> setPlan: aPlan document: aDocument [
 
 	plan := aPlan.
 	shift := plan shift.
+	axis := shift axis.
 	document := aDocument
-]
-
-{ #category : 'private' }
-XLSXDrawingShift >> setRow: aRow of: anElement [
-
-	aRow > XLSXReference maximumRow ifTrue: [ plan refuse: 'a drawing would leave the sheet' ].
-	(aRow = (self rowOf: anElement) or: [ (anElement elementNamed: #row) isNil ]) ifTrue: [ ^ self ].
-	plan setText: (aRow - 1) printString of: (anElement elementNamed: #row) in: document
 ]

@@ -159,6 +159,13 @@ XLSXWorkbook >> checkExtensionOf: aFileReference [
 ]
 
 { #category : 'private' }
+XLSXWorkbook >> checkHasSheet: aSheet [
+
+	(sheets includes: aSheet) ifFalse: [
+		XLSXValueError signal: ('The sheet {1} is not in the workbook.' format: { aSheet name printString }) ]
+]
+
+{ #category : 'private' }
 XLSXWorkbook >> checkSheetName: aString [
 	"The rules of Excel, which repairs a workbook that breaks them."
 
@@ -288,7 +295,7 @@ XLSXWorkbook >> initialize [
 XLSXWorkbook >> nameAt: aString [
 	"The name that all sheets may use, or nil."
 
-	^ self names detect: [ :each | (each name sameAs: aString) and: [ each sheet isNil ] ] ifNone: [ nil ]
+	^ self names detect: [ :each | (each name isSameXLSXNameAs: aString) and: [ each sheet isNil ] ] ifNone: [ nil ]
 ]
 
 { #category : 'accessing' }
@@ -331,6 +338,14 @@ XLSXWorkbook >> placesMoved [
 	formulasMoved := true
 ]
 
+{ #category : 'editing' }
+XLSXWorkbook >> planToRemoveSheet: aSheet [
+	"The same edit, which says why it is not possible or which parts it changes, and is made only when it runs."
+
+	self checkHasSheet: aSheet.
+	^ XLSXSheetRemovalPlan for: (XLSXSheetRemoval of: aSheet)
+]
+
 { #category : 'printing' }
 XLSXWorkbook >> printOn: aStream [
 
@@ -370,9 +385,7 @@ XLSXWorkbook >> removeCalculationChain [
 XLSXWorkbook >> removeSheet: aSheet [
 	"Remove the sheet with its comments, its drawings and its own names. An error is signaled, and nothing changes, when a formula, a name or a chart of another sheet needs it."
 
-	(sheets includes: aSheet) ifFalse: [
-		XLSXValueError signal: ('The sheet {1} is not in the workbook.' format: { aSheet name printString }) ].
-	(XLSXSheetRemovalPlan for: (XLSXSheetRemoval of: aSheet)) run
+	(self planToRemoveSheet: aSheet) run
 ]
 
 { #category : 'private' }
@@ -448,7 +461,7 @@ XLSXWorkbook >> sheetNamed: aString [
 XLSXWorkbook >> sheetNamed: aString ifAbsent: aBlock [
 	"Upper and lower case are the same in the names of sheets."
 
-	^ sheets detect: [ :each | each name sameAs: aString ] ifNone: aBlock
+	^ sheets detect: [ :each | each isNamed: aString ] ifNone: aBlock
 ]
 
 { #category : 'accessing' }

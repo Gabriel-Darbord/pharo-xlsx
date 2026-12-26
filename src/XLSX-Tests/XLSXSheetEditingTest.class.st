@@ -10,19 +10,6 @@ Class {
 }
 
 { #category : 'support' }
-XLSXSheetEditingTest >> assertRefused: aBlock in: aWorkbook because: aString [
-
-	| before |
-	before := aWorkbook bytes.
-	self
-		should: aBlock
-		raise: XLSXEditError
-		whoseDescriptionIncludes: aString
-		description: 'The reason of the refusal'.
-	self assert: aWorkbook bytes equals: before
-]
-
-{ #category : 'support' }
 XLSXSheetEditingTest >> fixture [
 
 	^ XLSXBookFixture new
