@@ -70,7 +70,9 @@ XLSXTable >> checkContent: aContent at: aReference [
 
 	| index names |
 	self checkIsNoTotalAt: aReference.
-	(self isHeaderAt: aReference) ifFalse: [ ^ self ].
+	(self isHeaderAt: aReference) ifFalse: [
+			aContent isEmpty ifFalse: [ self dataPutAt: aReference ].
+			^ self ].
 	(aContent type == #inlineStr and: [ aContent text isNotEmpty ]) ifFalse: [
 		self signalBadHeaderAt: aReference because: 'it has to be a string' ].
 	index := aReference column - self area firstColumn + 1.
@@ -86,7 +88,8 @@ XLSXTable >> checkContent: aContent at: aReference [
 XLSXTable >> checkFormulaAt: aReference [
 
 	(self isHeaderAt: aReference) ifTrue: [ self signalBadHeaderAt: aReference because: 'it cannot be a formula' ].
-	self checkIsNoTotalAt: aReference
+	self checkIsNoTotalAt: aReference.
+	self dataPutAt: aReference
 ]
 
 { #category : 'checking' }
@@ -123,6 +126,20 @@ XLSXTable >> dataArea [
 	^ area withRowsFrom: first to: last
 ]
 
+{ #category : 'editing' }
+XLSXTable >> dataPutAt: aReference [
+	"The cell, which is no header and no total, gets a value or a formula."
+
+	(self showsBlankRow and: [ self area includesRow: aReference row column: aReference column ]) ifTrue: [ self forgetBlankRow ]
+]
+
+{ #category : 'editing' }
+XLSXTable >> forgetBlankRow [
+	"From here on the row is one as the others."
+
+	#( insertRow insertRowShift ) do: [ :each | part document removeAttribute: each of: self root ]
+]
+
 { #category : 'private' }
 XLSXTable >> formulaElements [
 	"The formulas that Excel writes in the new rows of the table and in its totals."
@@ -135,6 +152,18 @@ XLSXTable >> formulaElements [
 XLSXTable >> hasHeaders [
 
 	^ (self root integerAt: #headerRowCount ifAbsent: [ 1 ]) > 0
+]
+
+{ #category : 'testing' }
+XLSXTable >> hasNoData [
+	"Whether the blank row that Excel shows is still blank."
+
+	| area |
+	self showsBlankRow ifFalse: [ ^ false ].
+	area := self dataArea.
+	area numberOfRows = 1 ifFalse: [ ^ false ].
+	sheet cellsIn: area do: [ :each | each isEmpty ifFalse: [ ^ false ] ].
+	^ true
 ]
 
 { #category : 'testing' }
@@ -229,6 +258,13 @@ XLSXTable >> setSheet: aSheet part: aPart [
 XLSXTable >> sheet [
 
 	^ sheet
+]
+
+{ #category : 'testing' }
+XLSXTable >> showsBlankRow [
+	"Whether the file says that the table has no data. A table has one row at least, so Excel shows a blank one, which is the place of the first record."
+
+	^ self root booleanAt: #insertRow
 ]
 
 { #category : 'signalling' }

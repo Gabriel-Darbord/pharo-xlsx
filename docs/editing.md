@@ -140,6 +140,8 @@ A table does not grow when you write below it. `addRow:`, `addRows:` and `addDic
   the last row.
 - A reference such as `Stock[Count]` needs no change. A formula, a chart or a rule that uses all the rows of a
   column takes the new ones.
+- The formula of a total follows when rows come or go, in its cell and in the table.
+- Excel shows one blank row in a table that has no data. The first record goes to this row.
 - To add many rows, `addRows:` is much faster than `addRow:` for each.
 
 ## When an edit is refused

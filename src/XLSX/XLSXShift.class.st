@@ -117,6 +117,13 @@ XLSXShift >> formula: aString in: aSheet [
 	^ self textOf: (XLSXFormulaScanner tokensOf: aString) in: aSheet
 ]
 
+{ #category : 'formulas' }
+XLSXShift >> formula: aString ofTotalsIn: aSheet [
+	"The formula of the totals of a table on this sheet. It is the one of a single cell, which is below the data."
+
+	^ self formula: aString in: aSheet
+]
+
 { #category : 'accessing' }
 XLSXShift >> last [
 

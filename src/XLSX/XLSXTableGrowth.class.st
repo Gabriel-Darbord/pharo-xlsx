@@ -35,7 +35,9 @@ XLSXTableGrowth class >> table: aTable count: aNumber needsRoom: aBoolean [
 
 { #category : 'results' }
 XLSXTableGrowth >> applyAfter: aWorkbook [
+	"No row comes when the only record goes to the blank row of the table."
 
+	count = 0 ifTrue: [ ^ self ].
 	needsRoom
 		ifTrue: [ super applyAfter: aWorkbook ]
 		ifFalse: [ aWorkbook changed: self changedArea in: sheet ]
@@ -63,6 +65,13 @@ XLSXTableGrowth >> covers: anArea [
 XLSXTableGrowth >> dependsOnItsUser: aReference [
 
 	^ needsRoom and: [ super dependsOnItsUser: aReference ]
+]
+
+{ #category : 'formulas' }
+XLSXTableGrowth >> formula: aString ofTotalsIn: aSheet [
+	"The totals are below the data, so all that they sum up grows, with dollar signs or without."
+
+	^ self textOf: (XLSXFormulaScanner tokensOf: aString) with: [ :each | self wordOutsideData: each in: aSheet ]
 ]
 
 { #category : 'places' }
@@ -164,7 +173,15 @@ XLSXTableGrowth >> splits: anArea [
 { #category : 'formulas' }
 XLSXTableGrowth >> word: aToken ofCell: aCell [
 
-	^ ((self grows: aToken in: aCell sheet) and: [ (self isInData: aCell) not ])
+	^ (self isInData: aCell)
+		  ifTrue: [ super word: aToken ofCell: aCell ]
+		  ifFalse: [ self wordOutsideData: aToken in: aCell sheet ]
+]
+
+{ #category : 'formulas' }
+XLSXTableGrowth >> wordOutsideData: aToken in: aSheet [
+
+	^ (self grows: aToken in: aSheet)
 		  ifTrue: [ self grownReference: aToken ]
-		  ifFalse: [ super word: aToken ofCell: aCell ]
+		  ifFalse: [ aToken shiftedBy: self in: aSheet ]
 ]

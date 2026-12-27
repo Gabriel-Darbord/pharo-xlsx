@@ -29,7 +29,8 @@ part holds nothing that this edit can make wrong.
 | Conditional formats and validations, those of newer versions of Excel too | yes | yes | - |
 | Merged cells, protected areas, breaks of pages, ignored errors | yes | - | - |
 | Widths, hidden columns, groups, styles of rows and columns | yes | - | - |
-| Frozen panes, the selection and the filter of the sheet | yes | - | - |
+| Frozen panes and the filter of the sheet | yes | - | - |
+| Selected cells | no: the selection stays at its address, as in Excel | - | - |
 | Links to a place | the cell that holds the link | yes | - |
 | Comments and their boxes | yes | - | - |
 | Controls with a formula, such as a list | yes | yes | - |

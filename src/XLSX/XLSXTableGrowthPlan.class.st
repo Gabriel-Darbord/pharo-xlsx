@@ -47,8 +47,7 @@ XLSXTableGrowthPlan >> checkTable [
 
 	table isFilledByExcel ifTrue: [ self refuse: 'Excel fills it from another source' ].
 	table area isOneCell ifTrue: [ self refuse: 'it has only one cell' ].
-	table dataArea lastRow + records size > XLSXReference maximumRow ifTrue: [
-		self refuse: ('a sheet has only {1} rows' format: { XLSXReference maximumRow }) ].
+	shift last > XLSXReference maximumRow ifTrue: [ self refuse: ('a sheet has only {1} rows' format: { XLSXReference maximumRow }) ].
 	self checkColumnFormulas
 ]
 
@@ -69,6 +68,12 @@ XLSXTableGrowthPlan >> formulas [
 	^ table columnElements collect: [ :each |
 			  (each elementNamed: #calculatedColumnFormula) ifNotNil: [ :element |
 				  element text ifNotEmpty: [ :text | XLSXFormulaScanner tokensOf: text ] ] ]
+]
+
+{ #category : 'testing' }
+XLSXTableGrowthPlan >> givesDataTo: aTable [
+
+	^ aTable name = table name or: [ super givesDataTo: aTable ]
 ]
 
 { #category : 'testing' }
@@ -95,10 +100,12 @@ XLSXTableGrowthPlan >> plan [
 
 { #category : 'planning' }
 XLSXTableGrowthPlan >> planCells [
+	"The first record goes to the blank row of a table without data."
 
-	| area |
+	| area start |
 	area := table dataArea.
-	self performLast: [ self writeCellsAfter: area ]
+	start := area lastRow + shift count - records size.
+	self performLast: [ self writeCellsFrom: start + 1 like: area ]
 ]
 
 { #category : 'initialization' }
@@ -123,10 +130,14 @@ XLSXTableGrowthPlan >> setTable: aTable rows: aCollection [
 XLSXTableGrowthPlan >> takeShift [
 	"A row of totals always moves. Without one, the sheet needs new rows only when the cells below the table are not free."
 
-	| area below |
+	| area count needsRoom |
 	area := table dataArea.
-	below := area withRowsFrom: area lastRow + 1 to: area lastRow + records size.
-	self setShift: (XLSXTableGrowth table: table count: records size needsRoom: (table hasTotals or: [ (self isFree: below) not ]))
+	count := table hasNoData
+		         ifTrue: [ records size - 1 ]
+		         ifFalse: [ records size ].
+	needsRoom := count > 0 and: [
+		             table hasTotals or: [ (self isFree: (area withRowsFrom: area lastRow + 1 to: area lastRow + count)) not ] ].
+	self setShift: (XLSXTableGrowth table: table count: count needsRoom: needsRoom)
 ]
 
 { #category : 'private' }
@@ -142,7 +153,7 @@ XLSXTableGrowthPlan >> writeCellAt: aReference content: aContent formula: tokens
 ]
 
 { #category : 'running' }
-XLSXTableGrowthPlan >> writeCellsAfter: anArea [
+XLSXTableGrowthPlan >> writeCellsFrom: aRow like: anArea [
 	"The area holds the rows that the table had. A value takes the place of the formula of its column."
 
 	| formulas styles empty |
@@ -152,7 +163,7 @@ XLSXTableGrowthPlan >> writeCellsAfter: anArea [
 		          (table sheet cellAt: (XLSXReference row: anArea lastRow column: column)) ifNotNil: [ :cell | cell style ] ].
 	records withIndexDo: [ :record :index |
 			| row |
-			row := anArea lastRow + index.
+			row := aRow + index - 1.
 			styles withIndexDo: [ :style :position |
 					self
 						writeCellAt: (XLSXReference row: row column: anArea firstColumn + position - 1)

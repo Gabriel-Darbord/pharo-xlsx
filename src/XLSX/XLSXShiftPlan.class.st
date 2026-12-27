@@ -173,6 +173,13 @@ XLSXShiftPlan >> forgetEdits [
 ]
 
 { #category : 'testing' }
+XLSXShiftPlan >> givesDataTo: aTable [
+	"Whether the table gets rows. With one more, its blank row is no longer the only place for the first record."
+
+	^ shift splits: aTable area
+]
+
+{ #category : 'testing' }
 XLSXShiftPlan >> isPossible [
 
 	^ self refusal isNil
@@ -504,7 +511,9 @@ XLSXShiftPlan >> planRowsOfTable: aTable [
 								 each key.
 								 aTable name printString }) ] ].
 	(first <= last and: [ (shift placesFrom: first to: last) isNil ]) ifTrue: [
-		self refuse: ('the table {1} would have no rows left' format: { aTable name printString }) ]
+		self refuse: ('the table {1} would have no rows left' format: { aTable name printString }) ].
+	(aTable showsBlankRow and: [ self givesDataTo: aTable ]) ifTrue: [
+		self edit: aTable part document with: [ aTable forgetBlankRow ] ]
 ]
 
 { #category : 'planning' }

@@ -88,6 +88,19 @@ XLSXMarkupShift >> checkUnknown: anElement [
 										 old }) ] ] ]
 ]
 
+{ #category : 'private' }
+XLSXMarkupShift >> dataRowsOf: anArea [
+	"The area of the table without its headers and its totals. The formula of a column is for these rows only."
+
+	| root first last |
+	root := document root.
+	first := anArea firstRow + (root integerAt: #headerRowCount ifAbsent: [ 1 ]).
+	last := anArea lastRow - (root integerAt: #totalsRowCount ifAbsent: [ 0 ]).
+	^ first <= last
+		  ifTrue: [ anArea withRowsFrom: first to: last ]
+		  ifFalse: [ anArea ]
+]
+
 { #category : 'testing' }
 XLSXMarkupShift >> isMoved [
 	"Whether the cells of my sheet move, and not only cells that its formulas use."
@@ -198,7 +211,8 @@ XLSXMarkupShift >> visit: anElement [
 	(#( conditionalFormatting dataValidation ) includes: name) ifTrue: [ ^ self visitRule: anElement ].
 	name == #sparkline ifTrue: [ ^ self visitSparkline: anElement ].
 	name == #tableColumns ifTrue: [ ^ self visitTableColumns: anElement ].
-	(#( calculatedColumnFormula totalsRowFormula ) includes: name) ifTrue: [ ^ self visitTableFormula: anElement ].
+	name == #calculatedColumnFormula ifTrue: [ ^ self visitColumnFormula: anElement ].
+	name == #totalsRowFormula ifTrue: [ ^ self visitTotalsFormula: anElement ].
 	(#( control controlPr ) includes: name) ifTrue: [ self visitControl: anElement ].
 	name == #hyperlink ifTrue: [ self visitLink: anElement ].
 	name == #dataRef ifTrue: [ ^ self visitConsolidated: anElement ].
@@ -255,6 +269,19 @@ XLSXMarkupShift >> visitChildrenOf: anElement [
 	(gone size = anElement elements size and: [ self class listNames includes: anElement name ]) ifTrue: [ ^ true ].
 	(anElement name == #sparklineGroup and: [ gone anySatisfy: [ :each | each name == #sparklines ] ]) ifTrue: [ ^ true ].
 	self removeElements: gone from: anElement.
+	^ false
+]
+
+{ #category : 'visiting' }
+XLSXMarkupShift >> visitColumnFormula: anElement [
+	"The formula that Excel writes in the new rows of a table. It is written for the first row of data."
+
+	anElement text ifEmpty: [ ^ false ].
+	plan
+		setText: (((XLSXRelativeFormula text: anElement text sheet: sheet areas: { formulaArea }) shiftedBy: shift) ifNil: [
+				 shift refuseFormula: anElement text of: 'a table' in: plan ])
+		of: anElement
+		in: document.
 	^ false
 ]
 
@@ -391,6 +418,7 @@ XLSXMarkupShift >> visitTableColumns: anElement [
 
 	| area gone |
 	area := XLSXArea from: (document root attributeAt: #ref ifAbsent: [ '' ]) ifInvalid: [ ^ false ].
+	area := self dataRowsOf: area.
 	gone := OrderedCollection new.
 	anElement elements withIndexDo: [ :each :index |
 			formulaArea := area withColumnsFrom: area firstColumn + index - 1 to: area firstColumn + index - 1.
@@ -402,16 +430,13 @@ XLSXMarkupShift >> visitTableColumns: anElement [
 ]
 
 { #category : 'visiting' }
-XLSXMarkupShift >> visitTableFormula: anElement [
-	"The formula that Excel writes in the new rows of a table, or below its columns."
+XLSXMarkupShift >> visitTotalsFormula: anElement [
+	"The formula of the cell below the column, which says the same."
 
-	| area |
 	anElement text ifEmpty: [ ^ false ].
-	area := formulaArea.
-	area numberOfRows > 1 ifTrue: [ area := area withRowsFrom: area firstRow + 1 to: area lastRow ].
 	plan
-		setText: (((XLSXRelativeFormula text: anElement text sheet: sheet areas: { area }) shiftedBy: shift) ifNil: [
-				 shift refuseFormula: anElement text of: 'a table' in: plan ])
+		setText: ((shift formula: anElement text ofTotalsIn: sheet) ifNil: [
+				 shift refuseFormula: anElement text of: 'the totals of a table' in: plan ])
 		of: anElement
 		in: document.
 	^ false

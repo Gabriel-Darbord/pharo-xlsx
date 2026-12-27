@@ -10,6 +10,19 @@ Class {
 }
 
 { #category : 'support' }
+XLSXTableGrowthTest >> blankTableWith: aString [
+	"A table A1:B2 as Excel saves it when it has no data. The string has more attributes. A formula counts the rows."
+
+	^ self
+		  bookWithTable:
+			  ('ref="A1:B2" insertRow="1" insertRowShift="1"{1}><autoFilter ref="A1:B2"/><tableColumns count="2"><tableColumn id="1" name="a"/><tableColumn id="2" name="b"><calculatedColumnFormula>A2*2</calculatedColumnFormula></tableColumn></tableColumns>'
+				   format: { aString })
+		  rows:
+		  '<row r="1"><c r="A1" t="str"><v>a</v></c><c r="B1" t="str"><v>b</v></c><c r="D1"><f>COUNTBLANK(Sales[a])</f><v>1</v></c></row><row r="2"><c r="A2"/></row>'
+		  more: ''
+]
+
+{ #category : 'support' }
 XLSXTableGrowthTest >> bookWithTable: aTable rows: rows more: aString [
 	"The table is in the file of the only sheet, Data."
 
@@ -27,6 +40,20 @@ XLSXTableGrowthTest >> bookWithTable: aTable rows: rows more: aString [
 ]
 
 { #category : 'support' }
+XLSXTableGrowthTest >> bookWithTotalsFormula: aString [
+	"The data is A2:C3, and the cell C4 has the formula of the totals. The column B sums up as it goes down."
+
+	^ self
+		  bookWithTable:
+			  ('ref="A1:C4" totalsRowCount="1"><tableColumns count="3"><tableColumn id="1" name="a"/><tableColumn id="2" name="b"><calculatedColumnFormula>N(B1)+A2</calculatedColumnFormula></tableColumn><tableColumn id="3" name="c" totalsRowFunction="custom"><totalsRowFormula>{1}</totalsRowFormula></tableColumn></tableColumns>'
+				   format: { aString })
+		  rows:
+			  ('<row r="1"><c r="A1" t="str"><v>a</v></c><c r="B1" t="str"><v>b</v></c><c r="C1" t="str"><v>c</v></c></row><row r="2"><c r="A2"><v>1</v></c><c r="B2"><f>N(B1)+A2</f></c><c r="C2"><v>1</v></c></row><row r="3"><c r="A3"><v>1</v></c><c r="B3"><f>N(B2)+A3</f></c><c r="C3"><v>1</v></c></row><row r="4"><c r="C4"><f>{1}</f></c></row>'
+				   format: { aString })
+		  more: ''
+]
+
+{ #category : 'support' }
 XLSXTableGrowthTest >> plainSheet [
 	"A table A1:C3 with nothing below it."
 
@@ -35,6 +62,16 @@ XLSXTableGrowthTest >> plainSheet [
 	sheet addRows: #( #( 'Item' 'May' 'June' ) #( 'Tea' 1 2 ) #( 'Milk' 3 4 ) ).
 	sheet addTableNamed: 'Sales' area: 'A1:C3'.
 	^ sheet
+]
+
+{ #category : 'support' }
+XLSXTableGrowthTest >> setNoColumnFormulaIn: aSheet [
+	"A formula that uses the row above cannot follow when a row comes between."
+
+	| document table |
+	table := aSheet tables first.
+	document := table part document.
+	document removeElement: (table columnElements second elementNamed: #calculatedColumnFormula)
 ]
 
 { #category : 'tests' }
@@ -109,6 +146,33 @@ XLSXTableGrowthTest >> testBadValues [
 ]
 
 { #category : 'tests' }
+XLSXTableGrowthTest >> testBlankRowGetsAValue [
+	"Any cell in it makes it a row as the others. A second blank row does too."
+
+	{
+		[ :sheet | sheet at: 'A2' put: 5 ].
+		[ :sheet | sheet at: 'B2' putFormula: '1+1' ].
+		[ :sheet | sheet insertRows: 1 before: 2 ] } do: [ :each |
+			| book table |
+			book := self blankTableWith: ''.
+			each value: book sheets first.
+			self deny: ((self textOf: 'xl/tables/table1.xml' in: book) includesSubstring: 'insertRow').
+			table := book sheets first tables first.
+			self assert: table dataArea lastRow equals: table area lastRow.
+			table addRow: #( 6 ).
+			self assert: (book sheets first at: 1 @ table area lastRow) equals: 6.
+			self deny: table area lastRow equals: 2 ].
+	{
+		[ :sheet | sheet at: 'A2' put: nil ].
+		[ :sheet | sheet at: 'E2' put: 5 ].
+		[ :sheet | sheet insertRows: 1 before: 1 ] } do: [ :each |
+			| book |
+			book := self blankTableWith: ''.
+			each value: book sheets first.
+			self assert: ((self textOf: 'xl/tables/table1.xml' in: book) includesSubstring: 'insertRow="1"') ]
+]
+
+{ #category : 'tests' }
 XLSXTableGrowthTest >> testCalculatedColumnsAndTotals [
 
 	| book sheet |
@@ -132,6 +196,70 @@ XLSXTableGrowthTest >> testCalculatedColumnsAndTotals [
 ]
 
 { #category : 'tests' }
+XLSXTableGrowthTest >> testColumnFormulaOfTheRowAbove [
+	"The formula of a column is for the rows of data, and not for the totals, which move away."
+
+	| book |
+	book := self bookWithTotalsFormula: 'SUM(C2:C3)'.
+	book sheets first tables first addRow: #( 5 ).
+	book := self reread: book.
+	self assert: (book sheets first formulaAt: 'B4') equals: 'N(B3)+A4'.
+	self assert:
+		((self textOf: 'xl/tables/table1.xml' in: book) includesSubstring: '<calculatedColumnFormula>N(B1)+A2</calculatedColumnFormula>')
+]
+
+{ #category : 'tests' }
+XLSXTableGrowthTest >> testFirstRecordOfABlankTable [
+	"Excel shows a blank row in a table without data. It is the place of the first record."
+
+	| book sheet text |
+	book := self blankTableWith: ''.
+	book sheets first tables first addRow: #( 5 ).
+	book := self reread: book.
+	sheet := book sheets first.
+	self assert: sheet tables first area asString equals: 'A1:B2'.
+	self assert: (sheet at: 'A2') equals: 5.
+	self assert: (sheet formulaAt: 'B2') equals: 'A2*2'.
+	self assert: (sheet at: 'D1') equals: nil.
+	text := self textOf: 'xl/tables/table1.xml' in: book.
+	self deny: (text includesSubstring: 'insertRow').
+	self assert: (text includesSubstring: '<autoFilter ref="A1:B2"/>').
+	sheet tables first addRow: #( 6 ).
+	self assert: (self reread: book) sheets first tables first area asString equals: 'A1:B3'
+]
+
+{ #category : 'tests' }
+XLSXTableGrowthTest >> testFormulaOfTheTotals [
+	"The table and the cell say the same after each edit."
+
+	#( #( 'SUM(C2:C3)' 'SUM(C2:C5)' 'SUM(C2:C4)' 'SUM(C2:C2)' 'SUM(D2:D3)' )
+	   #( 'B4*2+C$3' 'B6*2+C$3' 'B5*2+C$4' 'B3*2+C$2' 'C4*2+D$3' ) #( '$A$2:$C$3' '$A$2:$C$5' '$A$2:$C$4' '$A$2:$C$2' '$A$2:$D$3' ) )
+		do: [ :texts |
+				{
+					[ :sheet | sheet tables first addRows: #( #( 1 ) #( 2 ) ) ].
+					[ :sheet |
+						sheet at: 'B2' put: 1.
+						sheet at: 'B3' put: 1.
+						self setNoColumnFormulaIn: sheet.
+						sheet insertRows: 1 before: 3 ].
+					[ :sheet |
+						sheet at: 'B3' put: 1.
+						self setNoColumnFormulaIn: sheet.
+						sheet removeRow: 2 ].
+					[ :sheet | sheet insertColumns: 1 before: 2 ] } with: texts allButFirst do: [ :edit :expected |
+						| book sheet |
+						book := self bookWithTotalsFormula: texts first.
+						edit value: book sheets first.
+						book := self reread: book.
+						sheet := book sheets first.
+						self
+							assert: (sheet formulaAt: (XLSXReference row: sheet tables first area lastRow column: sheet tables first area lastColumn))
+							equals: expected.
+						self assert: ((self textOf: 'xl/tables/table1.xml' in: book) includesSubstring:
+								 ('<totalsRowFormula>{1}</totalsRowFormula>' format: { expected })) ] ]
+]
+
+{ #category : 'tests' }
 XLSXTableGrowthTest >> testFormulasThatUseAllRows [
 	"Only a reference to all the rows grows. In the table itself, it needs dollar signs."
 
@@ -151,6 +279,22 @@ XLSXTableGrowthTest >> testFormulasThatUseAllRows [
 		equals:
 		'A1=SUM(Data!B2:B4)+SUM(Data!$A$1:$C$4)+SUM(Data!B4:B2) A2=SUM(Data!B2:B2)+SUM(Data!B3:B3)+SUM(Data!B2:D3)+Data!B3+SUM(B2:B3)+SUM(Data!B:B) A3=SUM(Data!B1:B4)+SUM([1]Data!B2:B3)'.
 	self assert: (self formulasOf: (self rereadSheet: sheet)) equals: 'C2=SUM(B$2:B3)+SUM(B$2:B$4) E2=SUM(B$2:B4)'
+]
+
+{ #category : 'tests' }
+XLSXTableGrowthTest >> testManyRecordsOfABlankTable [
+	"The other records get rows below, or whole rows when something is below."
+
+	| book sheet |
+	book := self blankTableWith: ''.
+	book sheets first at: 'A3' put: 'below'.
+	book sheets first tables first addRows: #( #( 5 ) #( 6 7 ) #( 8 ) ).
+	book := self reread: book.
+	sheet := book sheets first.
+	self assert: sheet tables first area asString equals: 'A1:B4'.
+	self assert: ((1 to: 5) collect: [ :row | sheet at: 1 @ row ]) asArray equals: #( 'a' 5 6 8 'below' ).
+	self assert: (self formulasOf: sheet) equals: 'D1=COUNTBLANK(Sales[a]) B2=A2*2 B4=A4*2'.
+	self deny: ((self textOf: 'xl/tables/table1.xml' in: book) includesSubstring: 'insertRow')
 ]
 
 { #category : 'tests' }
