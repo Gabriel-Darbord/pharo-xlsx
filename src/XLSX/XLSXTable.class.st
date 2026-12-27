@@ -18,6 +18,40 @@ Class {
 	#tag : 'Model'
 }
 
+{ #category : 'editing' }
+XLSXTable >> addDictionaries: aCollection [
+	"Add a row for each dictionary, whose keys are names of columns. A column without a key stays empty, or gets its formula. See #addRows:."
+
+	| names |
+	names := self columnNames.
+	self addRows: (aCollection collect: [ :each |
+				 | row |
+				 row := Array new: names size.
+				 each keysAndValuesDo: [ :key :value |
+						 row
+							 at: (names indexOf: key asString ifAbsent: [
+										  XLSXValueError signal: ('The table {1} has no column with the name {2}.' format: {
+													   self name printString.
+													   key printString }) ])
+							 put: value ].
+				 row ])
+]
+
+{ #category : 'editing' }
+XLSXTable >> addRow: values [
+	"See #addRows:. To add many rows, that message is much faster than this one for each."
+
+	self addRows: { values }
+]
+
+{ #category : 'editing' }
+XLSXTable >> addRows: aCollection [
+	"Add a row at the end of the data for each collection of values, from the first column of the table. A nil leaves a cell empty, or gives it the formula of its column. The new cells have the styles of the last row. A chart, a rule or a formula that uses all the rows of the table uses the new ones too. An error is signaled, and nothing changes, when something cannot follow."
+
+	aCollection ifEmpty: [ ^ self ].
+	(self planToAddRows: aCollection) run
+]
+
 { #category : 'accessing' }
 XLSXTable >> area [
 	"The cells of the table, with its headers and its totals."
@@ -43,7 +77,7 @@ XLSXTable >> checkContent: aContent at: aReference [
 	names := self columnElements collect: [ :each | each attributeAt: #name ifAbsent: [ '' ] ].
 	(names at: index ifAbsent: [ ^ self ]) = aContent text ifTrue: [ ^ self ].
 	names withIndexDo: [ :each :position |
-			(position ~= index and: [ each sameAs: aContent text ]) ifTrue: [
+			(position ~= index and: [ each isSameXLSXNameAs: aContent text ]) ifTrue: [
 				self signalBadHeaderAt: aReference because: 'another column of the table has this name' ] ].
 	self renameColumn: index to: aContent text
 ]
@@ -74,6 +108,19 @@ XLSXTable >> columnElements [
 XLSXTable >> columnNames [
 
 	^ self columnElements collect: [ :each | XLSXEscapes decode: (each attributeAt: #name ifAbsent: [ '' ]) ] as: Array
+]
+
+{ #category : 'accessing' }
+XLSXTable >> dataArea [
+	"The cells without the headers and the totals."
+
+	| area first last |
+	area := self area.
+	first := area firstRow + (self root integerAt: #headerRowCount ifAbsent: [ 1 ]).
+	last := area lastRow - (self root integerAt: #totalsRowCount ifAbsent: [ 0 ]).
+	first <= last ifFalse: [
+		XLSXFormatError signal: ('{1}: the table has no rows between its headers and its totals.' format: { part name }) ].
+	^ area withRowsFrom: first to: last
 ]
 
 { #category : 'private' }
@@ -128,6 +175,14 @@ XLSXTable >> name [
 XLSXTable >> part [
 
 	^ part
+]
+
+{ #category : 'editing' }
+XLSXTable >> planToAddRows: aCollection [
+	"The same edit as #addRows:, which says why it is not possible or which parts it changes, and is made only when it runs."
+
+	aCollection ifEmpty: [ XLSXValueError signal: 'The number of rows to add must be 1 or more.' ].
+	^ XLSXTableGrowthPlan for: self rows: aCollection
 ]
 
 { #category : 'printing' }

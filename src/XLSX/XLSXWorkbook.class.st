@@ -532,12 +532,15 @@ XLSXWorkbook >> takeOrder: aCollection [
 XLSXWorkbook >> updateResults [
 	"Remove the results of the formulas that depend on the cells that changed since the last time. This library does not compute formulas, and an old result is worse than none."
 
-	| areas |
+	| areas stale |
 	(changedAreas isNil and: [ formulasMoved not ]) ifTrue: [ ^ self ].
 	areas := changedAreas ifNil: [ #(  ) ].
 	changedAreas := nil.
 	orderChanged ifTrue: [ self dependencies noteNewOrder ].
-	(self dependencies dependentsOf: areas placesMoved: formulasMoved) do: [ :each | each sheet dropResultsIn: each resultArea ].
+	stale := OrderedDictionary new.
+	(self dependencies dependentsOf: areas placesMoved: formulasMoved) do: [ :each |
+		(stale at: each sheet ifAbsentPut: [ OrderedCollection new ]) add: each resultArea ].
+	stale keysAndValuesDo: [ :sheet :found | sheet dropResultsInEach: found ].
 	formulasMoved := orderChanged := false
 ]
 

@@ -50,11 +50,3 @@ XLSXAreaIndex >> row: aRow column: aColumn do: aBlock [
 	columns at: aColumn ifPresent: [ :intervals | intervals at: aRow do: aBlock ].
 	wide at: aRow do: [ :each | (each first includesRow: aRow column: aColumn) ifTrue: [ aBlock value: each last ] ]
 ]
-
-{ #category : 'accessing' }
-XLSXAreaIndex >> valueAtRow: aRow column: aColumn [
-	"The value of one area that holds the cell, or nil."
-
-	self row: aRow column: aColumn do: [ :each | ^ each ].
-	^ nil
-]

@@ -316,6 +316,18 @@ XLSXColumnMoveTest >> testSharedFormula [
 ]
 
 { #category : 'tests' }
+XLSXColumnMoveTest >> testStylesOfColumns [
+	"A column keeps its style, its width and its group when it moves. A new column has none of them, unless it comes between two columns that share them."
+
+	| xml |
+	xml := '<cols><col min="2" max="2" width="9" style="1" customWidth="1"/><col min="3" max="3" width="4" collapsed="1"/><col min="16384" max="16384" width="2"/></cols><sheetData/>'.
+	self
+		assert: (self frameAfter: [ :sheet | sheet insertColumns: 2 before: 'C' ] in: xml)
+		equals:
+		'<cols><col min="2" max="2" width="9" style="1" customWidth="1"/><col min="5" max="5" width="4" collapsed="1"/></cols><sheetData/></worksheet>'
+]
+
+{ #category : 'tests' }
 XLSXColumnMoveTest >> testTableGetsAColumn [
 
 	| sheet table |
@@ -334,6 +346,28 @@ XLSXColumnMoveTest >> testTableGetsAColumn [
 	sheet removeColumn: 'C'.
 	self assert: (self rereadSheet: sheet) tables first columnNames equals: #( 'Item' 'May' 'Column1' ).
 	self assertRefused: [ sheet removeColumnsFrom: 'A' to: 'C' ] in: sheet workbook because: 'Sales'
+]
+
+{ #category : 'tests' }
+XLSXColumnMoveTest >> testTableOutOfTheSheet [
+	"The table has no cells here. It is refused before its new columns get names."
+
+	| book sheet |
+	book := XLSXBookFixture new
+		        sheet: 'Data' with: '<sheetData/><tableParts count="1"><tablePart r:id="rId1"/></tableParts>';
+		        relationshipsOfSheet: 1 are: { ('table' -> '../tables/table1.xml') };
+		        part: 'xl/tables/table1.xml'
+		        type: 'openxmlformats-officedocument.spreadsheetml.table+xml'
+		        contents:
+			        '<table xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" id="1" name="T" displayName="T" ref="A1:B9"><tableColumns count="2"><tableColumn id="1" name="a"/><tableColumn id="2" name="b"/></tableColumns></table>';
+		        workbook.
+	sheet := book sheets first.
+	self
+		assertRefused: [ sheet insertColumns: (10 raisedTo: 9) before: 'B' ]
+		in: book
+		because: 'the table ''T'' would leave the sheet'.
+	self assertRefused: [ sheet insertColumns: 16383 before: 'B' ] in: book because: 'the table ''T'' would leave the sheet'.
+	self assert: (sheet planToInsertColumns: 3 before: 'B') isPossible
 ]
 
 { #category : 'tests' }

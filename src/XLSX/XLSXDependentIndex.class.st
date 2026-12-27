@@ -9,59 +9,11 @@ I cut an area in blocks of columns, and the size of a block is a power of two. S
 "
 Class {
 	#name : 'XLSXDependentIndex',
-	#superclass : 'Object',
-	#instVars : [
-		'blocks'
-	],
+	#superclass : 'XLSXColumnBlocks',
 	#category : 'XLSX-Editing',
 	#package : 'XLSX',
 	#tag : 'Editing'
 }
-
-{ #category : 'adding' }
-XLSXDependentIndex >> add: anArea value: anObject [
-	"Answer how many blocks of columns the area needs."
-
-	| count |
-	count := 0.
-	self blocksFrom: anArea firstColumn - 1 to: anArea lastColumn do: [ :key |
-			count := count + 1.
-			(blocks at: key ifAbsentPut: [ XLSXDependentRows new ]) from: anArea firstRow to: anArea lastRow put: anObject ].
-	^ count
-]
-
-{ #category : 'private' }
-XLSXDependentIndex >> blocksFrom: start to: stop do: aBlock [
-	"The fewest blocks that make these columns, which count from zero, without the last one. A block with an odd number at one of the ends cannot be half of a larger one."
-
-	| low high level |
-	low := start.
-	high := stop.
-	level := 0.
-	[ low < high ] whileTrue: [
-			low odd ifTrue: [
-					aBlock value: (self keyOf: low at: level).
-					low := low + 1 ].
-			high odd ifTrue: [
-					high := high - 1.
-					aBlock value: (self keyOf: high at: level) ].
-			low := low // 2.
-			high := high // 2.
-			level := level + 1 ]
-]
-
-{ #category : 'initialization' }
-XLSXDependentIndex >> initialize [
-
-	super initialize.
-	blocks := Dictionary new
-]
-
-{ #category : 'private' }
-XLSXDependentIndex >> keyOf: aBlockNumber at: aLevel [
-
-	^ aBlockNumber * 16 + aLevel
-]
 
 { #category : 'private' }
 XLSXDependentIndex >> keysIntersecting: anArea [
@@ -82,6 +34,12 @@ XLSXDependentIndex >> keysIntersecting: anArea [
 					key := self keyOf: block at: level.
 					(blocks includesKey: key) ifTrue: [ keys add: key ] ] ].
 	^ keys
+]
+
+{ #category : 'private' }
+XLSXDependentIndex >> newBlock [
+
+	^ XLSXDependentRows new
 ]
 
 { #category : 'removing' }

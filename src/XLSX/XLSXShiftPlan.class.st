@@ -101,11 +101,14 @@ XLSXShiftPlan >> checkRoom [
 
 { #category : 'planning' }
 XLSXShiftPlan >> checkRoomForColumns [
-	"An empty cell counts when it has a style, as in Excel."
+	"An empty cell counts when it has a style, as in Excel. A table counts even without cells, since each of its columns gets a name."
 
 	shift sheet rows do: [ :row |
 			(shift pushesOut: row lastColumn) ifTrue: [
-				self refuse: ('the cell {1} would leave the sheet' format: { (XLSXReference row: row number column: row lastColumn) }) ] ]
+				self refuse: ('the cell {1} would leave the sheet' format: { (XLSXReference row: row number column: row lastColumn) }) ] ].
+	shift sheet tables do: [ :each |
+			(shift pushesOut: each area lastColumn) ifTrue: [
+				self refuse: ('the table {1} would leave the sheet' format: { each name printString }) ] ]
 ]
 
 { #category : 'planning' }

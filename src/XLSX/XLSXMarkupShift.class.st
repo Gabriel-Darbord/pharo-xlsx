@@ -332,7 +332,7 @@ XLSXMarkupShift >> visitRule: anElement [
 	old := list ifNil: [ anElement attributeAt: #sqref ifAbsent: [ '' ] ] ifNotNil: [ list text ].
 	areas := XLSXArea listFrom: old.
 	new := self isMoved
-		       ifTrue: [ shift areasIn: old ]
+		       ifTrue: [ shift ruleAreasIn: old ]
 		       ifFalse: [ old ].
 	(new isEmpty and: [ areas isNotEmpty ]) ifTrue: [ ^ true ].
 	anElement withAllElementsDo: [ :each |

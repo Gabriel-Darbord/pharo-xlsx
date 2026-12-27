@@ -109,9 +109,17 @@ XLSXSheet >> arrayAreaAtRow: aRow column: aColumn [
 
 	arrayAreas ifNil: [ ^ nil ].
 	arrayIndex ifNil: [
-			arrayIndex := XLSXAreaIndex new.
+			arrayIndex := XLSXCoverIndex new.
 			arrayAreas do: [ :each | arrayIndex add: each value: each ] ].
 	^ arrayIndex valueAtRow: aRow column: aColumn
+]
+
+{ #category : 'accessing' }
+XLSXSheet >> arrayAreas [
+	"The areas that one array formula or data table fills. I know them once I keep my rows."
+
+	self rows.
+	^ arrayAreas ifNil: [ #(  ) ]
 ]
 
 { #category : 'collections' }
@@ -306,16 +314,39 @@ XLSXSheet >> copyStyleFrom: anAddress to: anArea [
 	area firstColumn to: area lastColumn do: [ :column | self styleAt: (XLSXReference row: row column: column) put: style ] ]
 ]
 
-{ #category : 'editing' }
+{ #category : 'private' }
 XLSXSheet >> dropResultsIn: anArea [
-	"The formula at the start of the area may have another result now. When it is no longer there, the area keeps its values."
 
-	| cell |
-	cell := self cellAt: anArea first.
-	(cell isNotNil and: [ cell hasFormula and: [ cell resultArea = anArea ] ]) ifFalse: [ ^ self ].
-	anArea isOneCell ifTrue: [ ^ cell dropResult ].
 	(self rowsIn: anArea) do: [ :row |
 		row cells select: [ :each | each column between: anArea firstColumn and: anArea lastColumn ] thenDo: [ :each | each dropResult ] ]
+]
+
+{ #category : 'private' }
+XLSXSheet >> dropResultsInCrossing: someAreas [
+	"Look at each cell once, because areas that cross each other could make me look at the same cells many times."
+
+	| index |
+	index := XLSXCoverIndex new.
+	someAreas do: [ :each | index add: each value: each ].
+	self rows do: [ :row |
+		row cells select: [ :each | (index valueAtRow: row number column: each column) isNotNil ] thenDo: [ :each | each dropResult ] ]
+]
+
+{ #category : 'private' }
+XLSXSheet >> dropResultsInEach: someAreas [
+	"The formula at the start of each area may have another result now. When it is no longer there, the area keeps its values."
+
+	| areas numberOfRows |
+	areas := OrderedCollection new.
+	numberOfRows := 0.
+	someAreas select: [ :each | self isResultArea: each ] thenDo: [ :each |
+			each isOneCell
+				ifTrue: [ (self cellAt: each first) dropResult ]
+				ifFalse: [
+						areas add: each.
+						numberOfRows := numberOfRows + (each numberOfRows min: self rows size) ] ].
+	numberOfRows <= self rows size ifTrue: [ ^ areas do: [ :each | self dropResultsIn: each ] ].
+	self dropResultsInCrossing: areas
 ]
 
 { #category : 'private' }
@@ -499,6 +530,15 @@ XLSXSheet >> isNamed: aString [
 	^ name isSameXLSXNameAs: aString
 ]
 
+{ #category : 'private' }
+XLSXSheet >> isResultArea: anArea [
+	"Whether the formula that fills the area is still there."
+
+	| cell |
+	cell := self cellAt: anArea first.
+	^ cell isNotNil and: [ cell hasFormula and: [ cell resultArea = anArea ] ]
+]
+
 { #category : 'testing' }
 XLSXSheet >> isVeryHidden [
 
@@ -585,7 +625,7 @@ XLSXSheet >> mergedAreas [
 XLSXSheet >> mergedIndex [
 
 	mergedIndex ifNil: [
-			mergedIndex := XLSXAreaIndex new.
+			mergedIndex := XLSXCoverIndex new.
 			self mergedAreas do: [ :each | mergedIndex add: each value: each ] ].
 	^ mergedIndex
 ]

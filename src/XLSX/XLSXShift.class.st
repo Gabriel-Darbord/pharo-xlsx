@@ -62,11 +62,18 @@ XLSXShift >> area: anArea [
 XLSXShift >> areasIn: aString [
 	"Where the areas of a list with spaces go, such as 'A1:B2 D4'. The answer is empty when nothing stays. What is no area stays as it is."
 
+	^ self areasIn: aString collect: [ :each | self area: each ]
+]
+
+{ #category : 'places' }
+XLSXShift >> areasIn: aString collect: aBlock [
+	"The list with the areas that the block gives, without those where it gives nil."
+
 	| kept |
 	kept := OrderedCollection new.
 	aString substrings do: [ :each |
 			(XLSXArea from: each ifInvalid: [ nil ]) ifNil: [ kept add: each ] ifNotNil: [ :area |
-					(self area: area) ifNotNil: [ :moved |
+					(aBlock value: area) ifNotNil: [ :moved |
 							kept add: (moved = area
 									 ifTrue: [ each ]
 									 ifFalse: [ moved asString ]) ] ] ].
@@ -251,6 +258,13 @@ XLSXShift >> refuseFormula: aString of: aPlace in: aPlan [
 				 aPlace })
 ]
 
+{ #category : 'places' }
+XLSXShift >> ruleAreasIn: aString [
+	"The same for the cells of a conditional format or a data validation."
+
+	^ self areasIn: aString
+]
+
 { #category : 'initialization' }
 XLSXShift >> setSheet: aSheet axis: anAxis first: aNumber count: anInteger [
 
@@ -275,8 +289,20 @@ XLSXShift >> splits: anArea [
 { #category : 'formulas' }
 XLSXShift >> textOf: tokens in: aSheet [
 
-	^ String streamContents: [ :stream |
-		  tokens do: [ :each | stream nextPutAll: ((each shiftedBy: self in: aSheet) ifNil: [ ^ nil ]) text ] ]
+	^ self textOf: tokens with: [ :each | each shiftedBy: self in: aSheet ]
+]
+
+{ #category : 'formulas' }
+XLSXShift >> textOf: tokens ofCell: aCell [
+	"The text of the formula of the cell afterwards, or nil when it uses cells that are lost."
+
+	^ self textOf: tokens with: [ :each | self word: each ofCell: aCell ]
+]
+
+{ #category : 'formulas' }
+XLSXShift >> textOf: tokens with: aBlock [
+
+	^ String streamContents: [ :stream | tokens do: [ :each | stream nextPutAll: ((aBlock value: each) ifNil: [ ^ nil ]) text ] ]
 ]
 
 { #category : 'formulas' }
@@ -284,4 +310,11 @@ XLSXShift >> word: aToken in: aSheet [
 	"A word of a formula that is no reference, such as a name or a table. The cells of a table move, but not its name."
 
 	^ aToken
+]
+
+{ #category : 'formulas' }
+XLSXShift >> word: aToken ofCell: aCell [
+	"The word as the formula of the cell needs it afterwards."
+
+	^ aToken shiftedBy: self in: aCell sheet
 ]

@@ -52,7 +52,7 @@ XLSXCellFormulaShift >> isConcerned [
 
 	self isMoved ifTrue: [ ^ true ].
 	sheet formulaCellsDo: [ :cell |
-		(cell formulaObject tokensAt: cell reference) do: [ :each | (each shiftedBy: shift in: sheet) == each ifFalse: [ ^ true ] ] ].
+		(cell formulaObject tokensAt: cell reference) do: [ :each | (shift word: each ofCell: cell) == each ifFalse: [ ^ true ] ] ].
 	^ false
 ]
 
@@ -188,7 +188,7 @@ XLSXCellFormulaShift >> textOf: aCell [
 
 	| old new |
 	old := aCell formulaObject tokensAt: aCell reference.
-	new := (shift textOf: old in: sheet) ifNil: [
+	new := (shift textOf: old ofCell: aCell) ifNil: [
 			       plan refuseFormula: aCell formula of: ('the cell {1} of the sheet {2}' format: {
 						        aCell reference.
 						        sheet name printString }) ].
