@@ -1,15 +1,19 @@
 """Make workbooks and edits at random, with the model of workbook_model.py.
 
-    python -I random_edits.py FOLDER NUMBER [SEED]
+    python -I random_edits.py FOLDER NUMBER [SEED [--simple]]
 
 This writes the workbooks 1.xlsx to NUMBER.xlsx (or .xlsm, when they have macros), and beside each a
 file such as 1.json with ten edits. XLSXSequenceCheck makes the edits, and compare_sequences.py
 compares what comes out with the model. The same seed gives the same workbooks and edits.
+
+With --simple, the workbooks have only what Apache POI can move too, and one edit each. The file edits.tsv
+has the edits for PoiEdit.java, and compare_poi.py compares the two.
 """
 
 import json
 import sys
 import zipfile
+from copy import deepcopy
 from pathlib import Path
 from random import Random
 from xml.sax.saxutils import escape, quoteattr
@@ -26,6 +30,7 @@ NAMES = [
 BAD_NAMES = ["'May", "a/b", "[1]", "ab" * 16, ""]
 FORMATS = ["General", "0.00", "#,##0", "0%", "yyyy\\-mm\\-dd"]
 NUMBER_OF_EDITS = 10
+SIMPLE_EDITS = ("insertRows", "removeRows", "insertColumns", "removeColumns", "renameSheet", "moveSheet", "removeSheet")
 SPREADSHEET = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 RELATIONS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 DRAWING = "http://schemas.openxmlformats.org/drawingml/2006"
@@ -624,10 +629,47 @@ def sequence(seed, number, path=None):
     return book, edits, results
 
 
+def free_a_sheet(sheet, book):
+    """Most sheets have a formula that needs them. Take the formulas that need this one away."""
+
+    def needs_it(formula):
+        return any(each.is_on(sheet, book) for each in formula.references())
+
+    book.names = [name for name in book.names if name.sheet is sheet or not needs_it(name.formula)]
+    for home, key, cell in list(book.cell_formulas()):
+        if home is not sheet and (needs_it(cell.formula) or list(cell.formula.names())):
+            home.cells[key] = Cell(7.5)
+
+
+def write_simple(folder, count, seed):
+    """One edit of the rows, the columns or the sheets for each workbook."""
+    lines = []
+    for number in range(1, count + 1):
+        maker = Maker(Random(f"{seed}/simple/{number}"), is_simple=True)
+        book = maker.make()
+        kind, edit = SIMPLE_EDITS[number % len(SIMPLE_EDITS)], {}
+        if kind == "removeSheet":
+            free_a_sheet(maker.random.choice(book.sheets), book)
+        Writer(book).save(folder / f"{number}.xlsx")
+        # An edit that has to be refused gets a few more tries.
+        for _ in range(4):
+            edit = {}
+            while edit.get("op") != kind or edit.get("name") in BAD_NAMES:
+                edit = maker.edit()
+            if deepcopy(book).apply(edit) is None:
+                break
+        (folder / f"{number}.json").write_text(json.dumps([edit], ensure_ascii=False), encoding="utf-8")
+        lines.append("\t".join([f"{number}.xlsx", *(str(edit.get(key, "")) for key in ("op", "sheet", "place", "count", "name"))]))
+    (folder / "edits.tsv").write_text("\n".join(lines), encoding="utf-8")
+    print(f"{count} simple workbooks with one edit each")
+
+
 def main():
     folder, count = Path(sys.argv[1]), int(sys.argv[2])
     seed = int(sys.argv[3]) if len(sys.argv) > 3 else 1
     folder.mkdir(parents=True, exist_ok=True)
+    if "--simple" in sys.argv:
+        return write_simple(folder, count, seed)
     for number in range(1, count + 1):
         path = folder / f"{number}.xlsx"
         book, edits, _ = sequence(seed, number, path)

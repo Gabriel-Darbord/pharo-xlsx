@@ -32,6 +32,28 @@ XLSXCellFormulaShift >> addToItsGroup: aCell [
 	(groups at: formula ifAbsentPut: [ OrderedCollection new ]) add: aCell
 ]
 
+{ #category : 'planning' }
+XLSXCellFormulaShift >> checkAreaOf: aCell [
+	"Without the area I cannot tell which cells the formula fills. A damaged file can give one that no sheet has."
+
+	aCell formulaObject area ifNil: [
+			plan refuse: ('the array formula of the cell {1} of the sheet {2} has no area that a sheet can have' format: {
+						 aCell reference.
+						 sheet name printString }) ]
+]
+
+{ #category : 'planning' }
+XLSXCellFormulaShift >> checkArrayOf: aCell movesTo: anArea [
+	"An area that goes to the end of the sheet goes there afterwards too. So an array would get a cell more or lose one."
+
+	| area |
+	area := aCell formulaObject area.
+	(area numberOfRows = anArea numberOfRows and: [
+			 area numberOfColumns = anArea numberOfColumns and: [
+				 (anArea firstRow = area firstRow and: [ anArea firstColumn = area firstColumn ]) = ((self placeOf: aCell) = aCell reference) ] ])
+		ifFalse: [ plan refuse: ('the array formula of {1} goes to the end of the sheet, and cannot move' format: { area }) ]
+]
+
 { #category : 'private' }
 XLSXCellFormulaShift >> is: aString of: aCell rightFor: cells texts: texts [
 	"Whether copying the formula of the cell to the others gives them the texts that they need."
@@ -80,15 +102,18 @@ XLSXCellFormulaShift >> planArrayOf: aCell [
 	self isMoved ifFalse: [
 			formula isDataTable ifTrue: [ ^ self ].
 			text := self textOf: aCell.
-			text = aCell formula ifFalse: [ self take: (formula withText: text area: formula area) in: aCell ].
-			^ self ].
+			text = aCell formula ifTrue: [ ^ self ].
+			self checkAreaOf: aCell.
+			^ self take: (formula withText: text area: formula area) in: aCell ].
 	formula isDataTable ifTrue: [
 		plan refuse: ('the cell {1} holds a data table, which this library does not move' format: { aCell reference }) ].
+	self checkAreaOf: aCell.
 	(shift splits: formula area) ifTrue: [
 			plan refuse: ('the {1} cross the array formula of {2}' format: {
 						 shift axis nouns.
 						 formula area }) ].
 	area := (shift area: formula area) ifNil: [ ^ self ].
+	self checkArrayOf: aCell movesTo: area.
 	text := self textOf: aCell.
 	(text = aCell formula and: [ area = formula area ]) ifFalse: [ self take: (formula withText: text area: area) in: aCell ]
 ]
@@ -98,7 +123,7 @@ XLSXCellFormulaShift >> planCell: aCell [
 
 	| formula text |
 	formula := aCell formulaObject.
-	(formula isDataTable or: [ formula isArray and: [ formula area isNotNil ] ]) ifTrue: [ ^ self planArrayOf: aCell ].
+	(formula isDataTable or: [ formula isArray ]) ifTrue: [ ^ self planArrayOf: aCell ].
 	formula isShared ifTrue: [ ^ self addToItsGroup: aCell ].
 	(self placeOf: aCell) ifNil: [ ^ self ].
 	text := self textOf: aCell.

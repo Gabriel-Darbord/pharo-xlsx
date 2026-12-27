@@ -1,0 +1,1414 @@
+# workbook	operation	what happens	sheet	reason
+0-www-crossref-org.lib.rivier.edu_education-files_suffix-generator.xlsm	columnsRemoved	REFUSED	Form	The columns A to B of the sheet 'Form' were not removed: the formula 'Form!$B$5' of the name 'noofdois' cannot follow, because cells that it uses are lost or do not move together.
+0-www-crossref-org.lib.rivier.edu_education-files_suffix-generator.xlsm	sheetRemoved	REFUSED	Form	The sheet 'Form' was not removed: a workbook needs one sheet that is not hidden.
+0-www-crossref-org.lib.rivier.edu_education-files_suffix-generator.xlsm	sheetRemoved	REFUSED	Data_sheet	The sheet 'Data_sheet' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+0-www-crossref-org.lib.rivier.edu_education-files_suffix-generator.xlsm	sheetRemoved	REFUSED	workings	The sheet 'workings' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+0-www-crossref-org.lib.rivier.edu_education-files_suffix-generator.xlsm	tableGrown	NOTHING		
+123233_charts.xlsx	sheetRemoved	REFUSED	Page1_1	The sheet 'Page1_1' was not removed: a workbook needs one sheet that is not hidden.
+123233_charts.xlsx	sheetRemoved	REFUSED	data_Page1_1_1	The sheet 'data_Page1_1_1' was not removed: the formula 'data_Page1_1_1!B1' of a chart uses it.
+123233_charts.xlsx	sheetRemoved	REFUSED	data_Page1_1_2	The sheet 'data_Page1_1_2' was not removed: the formula 'data_Page1_1_2!B1' of a chart uses it.
+123233_charts.xlsx	sheetRemoved	REFUSED	data_Page1_1_3	The sheet 'data_Page1_1_3' was not removed: the formula 'data_Page1_1_3!B1' of a chart uses it.
+123233_charts.xlsx	sheetRemoved	REFUSED	data_Page1_1_4	The sheet 'data_Page1_1_4' was not removed: the formula 'data_Page1_1_4!B1' of a chart uses it.
+123233_charts.xlsx	tableGrown	NOTHING		
+1_NoIden.xlsx	sheetMoved	NOTHING		
+1_NoIden.xlsx	sheetRemoved	REFUSED	시트_테스트(1)	The sheet '시트_테스트(1)' was not removed: a workbook needs one sheet that is not hidden.
+1_NoIden.xlsx	tableGrown	NOTHING		
+45430.xlsx	columnsAdded	NOTHING		
+45430.xlsx	columnsRemoved	NOTHING		
+45430.xlsx	rowsAdded	NOTHING		
+45430.xlsx	rowsRemoved	NOTHING		
+45430.xlsx	sheetRemoved	REFUSED	SheetA	The sheet 'SheetA' was not removed: the formula 'SheetA!$A$1' of the name 'SheetAA1' uses it.
+45430.xlsx	sheetRemoved	REFUSED	SheetB	The sheet 'SheetB' was not removed: the formula 'SheetB!$A$1' of the name 'SheetBA1' uses it.
+45430.xlsx	sheetRemoved	REFUSED	SheetC	The sheet 'SheetC' was not removed: the formula 'SheetC!$A$1' of the name 'SheetCA1' uses it.
+45430.xlsx	tableGrown	NOTHING		
+45431.xlsm	columnsAdded	NOTHING		
+45431.xlsm	columnsRemoved	NOTHING		
+45431.xlsm	rowsAdded	NOTHING		
+45431.xlsm	rowsRemoved	NOTHING		
+45431.xlsm	sheetRemoved	REFUSED	SheetA	The sheet 'SheetA' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+45431.xlsm	sheetRemoved	REFUSED	SheetB	The sheet 'SheetB' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+45431.xlsm	sheetRemoved	REFUSED	SheetC	The sheet 'SheetC' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+45431.xlsm	tableGrown	NOTHING		
+45540_classic_Footer.xlsx	tableGrown	NOTHING		
+45540_classic_Header.xlsx	tableGrown	NOTHING		
+45540_form_Footer.xlsx	sheetMoved	NOTHING		
+45540_form_Footer.xlsx	sheetRemoved	REFUSED	Application Form (CEP)	The sheet 'Application Form (CEP)' was not removed: a workbook needs one sheet that is not hidden.
+45540_form_Footer.xlsx	tableGrown	NOTHING		
+45540_form_Header.xlsx	sheetMoved	NOTHING		
+45540_form_Header.xlsx	sheetRemoved	REFUSED	Application Form (CEP)	The sheet 'Application Form (CEP)' was not removed: a workbook needs one sheet that is not hidden.
+45540_form_Header.xlsx	tableGrown	NOTHING		
+45544.xlsx	tableGrown	NOTHING		
+46535.xlsx	tableGrown	NOTHING		
+46536.xlsx	columnsRemoved	REFUSED	Test	The columns A to B of the sheet 'Test' were not removed: the formula 'B1+C1+D1' of the cell E1 of the sheet 'Test' cannot follow, because cells that it uses are lost or do not move together.
+46536.xlsx	columnsRemoved	REFUSED	Test	The columns C to D of the sheet 'Test' were not removed: the formula 'B1+C1+D1' of the cell E1 of the sheet 'Test' cannot follow, because cells that it uses are lost or do not move together.
+46536.xlsx	columnsRemoved	REFUSED	Test	The columns B to C of the sheet 'Test' were not removed: the formula 'B1+C1+D1' of the cell E1 of the sheet 'Test' cannot follow, because cells that it uses are lost or do not move together.
+46536.xlsx	columnsRemoved	OK	Test	
+46536.xlsx	tableGrown	NOTHING		
+47026.xlsm	tableGrown	NOTHING		
+47089.xlsm	columnsAdded	NOTHING		
+47089.xlsm	columnsRemoved	NOTHING		
+47089.xlsm	tableGrown	NOTHING		
+47090.xlsx	columnsAdded	NOTHING		
+47090.xlsx	columnsRemoved	NOTHING		
+47090.xlsx	tableGrown	NOTHING		
+47504.xlsx	columnsAdded	NOTHING		
+47504.xlsx	columnsRemoved	NOTHING		
+47504.xlsx	rowsAdded	NOTHING		
+47504.xlsx	rowsRemoved	NOTHING		
+47504.xlsx	sheetMoved	NOTHING		
+47504.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+47504.xlsx	tableGrown	NOTHING		
+47668.xlsx	columnsAdded	NOTHING		
+47668.xlsx	columnsRemoved	NOTHING		
+47668.xlsx	rowsAdded	NOTHING		
+47668.xlsx	rowsRemoved	NOTHING		
+47668.xlsx	tableGrown	NOTHING		
+47737.xlsx	tableGrown	NOTHING		
+47804.xlsx	sheetMoved	NOTHING		
+47804.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+47804.xlsx	tableGrown	NOTHING		
+47813.xlsx	columnsRemoved	REFUSED	Numbers	The columns A to B of the sheet 'Numbers' were not removed: the formula 'COS(RADIANS(A2))' of the cell C2 of the sheet 'Numbers' cannot follow, because cells that it uses are lost or do not move together.
+47813.xlsx	columnsRemoved	REFUSED	Numbers	The columns B to C of the sheet 'Numbers' were not removed: the formula 'Numbers!$B$1' of a chart cannot follow, because cells that it uses are lost or do not move together.
+47813.xlsx	sheetRemoved	REFUSED	Numbers	The sheet 'Numbers' was not removed: the formula 'Numbers!$B$1' of a chart uses it.
+47813.xlsx	sheetRemoved	OK	Chart	
+47813.xlsx	tableGrown	NOTHING		
+47862.xlsx	tableGrown	NOTHING		
+47889.xlsx	tableGrown	NOTHING		
+48495.xlsx	sheetMoved	NOTHING		
+48495.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+48495.xlsx	tableGrown	NOTHING		
+48539.xlsx	columnsRemoved	REFUSED	Instance1	The columns B to C of the sheet 'Instance1' were not removed: the formula 'B3+B4' of the cell E3 of the sheet 'Instance1' cannot follow, because cells that it uses are lost or do not move together.
+48539.xlsx	columnsRemoved	OK	Instance1	
+48539.xlsx	tableGrown	NOTHING		
+48703.xlsx	columnsAdded	REFUSED	Sheet1	No column was added before the column A of the sheet 'Sheet1': the formula 'SUM(Sheet1:Sheet4!C1)' of the cell B2 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+48703.xlsx	columnsAdded	REFUSED	Sheet1	No column was added before the column B of the sheet 'Sheet1': the formula 'SUM(Sheet1:Sheet4!C1)' of the cell B2 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+48703.xlsx	rowsAdded	REFUSED	Sheet1	No row was added before the row 1 of the sheet 'Sheet1': the formula 'SUM(Sheet1:Sheet4!C1)' of the cell B2 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+48703.xlsx	rowsAdded	OK	Sheet1	
+48703.xlsx	sheetMoved	REFUSED	Sheet1	The sheet 'Sheet1' was not moved: the formula 'SUM(Sheet1:Sheet4!C1)' of the cell B2 of the sheet 'Sheet1' uses all the sheets between two others, and they would not be the same ones.
+48703.xlsx	sheetMoved	REFUSED	Sheet4	The sheet 'Sheet4' was not moved: the formula 'SUM(Sheet1:Sheet4!C1)' of the cell B2 of the sheet 'Sheet1' uses all the sheets between two others, and they would not be the same ones.
+48703.xlsx	tableGrown	NOTHING		
+48779.xlsx	tableGrown	NOTHING		
+48923.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$B$1' of the name 'NameB1' cannot follow, because cells that it uses are lost or do not move together.
+48923.xlsx	columnsRemoved	REFUSED	Sheet1	The columns B to C of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$B$1' of the name 'NameB1' cannot follow, because cells that it uses are lost or do not move together.
+48923.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 1 to 2 of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$B$1' of the name 'NameB1' cannot follow, because cells that it uses are lost or do not move together.
+48923.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: the formula 'Sheet1!$B$1' of the name 'NameB1' uses it.
+48923.xlsx	sheetRemoved	REFUSED	Sheet2	The sheet 'Sheet2' was not removed: the formula 'Sheet2!$B$2' of the name 'NameSheet2' uses it.
+48923.xlsx	sheetRemoved	OK	Sheet3	
+48923.xlsx	tableGrown	NOTHING		
+48962.xlsx	sheetMoved	NOTHING		
+48962.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+48962.xlsx	tableGrown	NOTHING		
+49156.xlsx	columnsRemoved	REFUSED	1	The columns E to F of the sheet '1' were not removed: the formula 'SUM(E29:E36)' of the cell EF37 of the sheet '1' cannot follow, because cells that it uses are lost or do not move together.
+49156.xlsx	columnsRemoved	OK	1	
+49156.xlsx	sheetMoved	NOTHING		
+49156.xlsx	sheetRemoved	REFUSED	1	The sheet '1' was not removed: a workbook needs one sheet that is not hidden.
+49156.xlsx	tableGrown	NOTHING		
+49273.xlsx	tableGrown	NOTHING		
+49325.xlsx	sheetMoved	NOTHING		
+49325.xlsx	sheetRemoved	REFUSED	Home State	The sheet 'Home State' was not removed: a workbook needs one sheet that is not hidden.
+49325.xlsx	tableGrown	NOTHING		
+49609.xlsx	tableGrown	NOTHING		
+49783.xlsx	tableGrown	NOTHING		
+49872.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 1 to 2 of the sheet 'Sheet1' were not removed: the formula 'A1+A2' of the cell A3 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+49872.xlsx	rowsRemoved	OK	Sheet1	
+49872.xlsx	tableGrown	NOTHING		
+49928.xlsx	tableGrown	NOTHING		
+49966.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the formula 'SUM(A1:B1)' of the cell C1 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+49966.xlsx	columnsRemoved	OK	Sheet1	
+49966.xlsx	tableGrown	NOTHING		
+50096.xlsx	tableGrown	NOTHING		
+50299.xlsx	tableGrown	NOTHING		
+50755_workday_formula_example.xlsx	sheetMoved	NOTHING		
+50755_workday_formula_example.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+50755_workday_formula_example.xlsx	tableGrown	NOTHING		
+50784-font_theme_colours.xlsx	tableGrown	NOTHING		
+50786-indexed_colours.xlsx	sheetMoved	NOTHING		
+50786-indexed_colours.xlsx	sheetRemoved	REFUSED	1	The sheet '1' was not removed: a workbook needs one sheet that is not hidden.
+50786-indexed_colours.xlsx	tableGrown	NOTHING		
+50795.xlsx	tableGrown	NOTHING		
+50846-border_colours.xlsx	tableGrown	NOTHING		
+50867_with_table.xlsx	rowsRemoved	REFUSED	Foglio1	The rows 1 to 2 of the sheet 'Foglio1' were not removed: the row 1 holds the headers or the totals of the table 'Tabella1'.
+50867_with_table.xlsx	rowsRemoved	REFUSED	Foglio1	The rows 2 to 3 of the sheet 'Foglio1' were not removed: the table 'Tabella1' would have no rows left.
+51222.xlsx	tableGrown	NOTHING		
+51470.xlsx	columnsAdded	NOTHING		
+51470.xlsx	columnsRemoved	NOTHING		
+51470.xlsx	rowsAdded	NOTHING		
+51470.xlsx	rowsRemoved	NOTHING		
+51470.xlsx	sheetMoved	NOTHING		
+51470.xlsx	sheetRemoved	REFUSED	Pricing Details	The sheet 'Pricing Details' was not removed: a workbook needs one sheet that is not hidden.
+51470.xlsx	tableGrown	NOTHING		
+51519.xlsx	tableGrown	NOTHING		
+51585.xlsx	tableGrown	NOTHING		
+51626.xlsx	tableGrown	NOTHING		
+51626_contact.xlsx	tableGrown	NOTHING		
+51710.xlsx	sheetMoved	NOTHING		
+51710.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+51710.xlsx	tableGrown	NOTHING		
+51850.xlsx	tableGrown	NOTHING		
+51963.xlsx	columnsRemoved	REFUSED	Abc,1	The columns A to B of the sheet 'Abc,1' were not removed: the formula '''Abc,1''!$A$1:$A$2' of the name 'Intekon.ProdCodes' cannot follow, because cells that it uses are lost or do not move together.
+51963.xlsx	rowsRemoved	REFUSED	Abc,1	The rows 1 to 2 of the sheet 'Abc,1' were not removed: the formula '''Abc,1''!$A$1:$A$2' of the name 'Intekon.ProdCodes' cannot follow, because cells that it uses are lost or do not move together.
+51963.xlsx	sheetMoved	NOTHING		
+51963.xlsx	sheetRemoved	REFUSED	Abc,1	The sheet 'Abc,1' was not removed: a workbook needs one sheet that is not hidden.
+51963.xlsx	tableGrown	NOTHING		
+51998.xlsx	tableGrown	NOTHING		
+52348.xlsx	sheetMoved	NOTHING		
+52348.xlsx	sheetRemoved	REFUSED	balance	The sheet 'balance' was not removed: a workbook needs one sheet that is not hidden.
+52348.xlsx	tableGrown	NOTHING		
+52425.xlsx	columnsAdded	NOTHING		
+52425.xlsx	columnsRemoved	NOTHING		
+52425.xlsx	sheetMoved	NOTHING		
+52425.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+52425.xlsx	tableGrown	NOTHING		
+52575_main.xlsx	sheetMoved	NOTHING		
+52575_main.xlsx	sheetRemoved	REFUSED	Tabelle1	The sheet 'Tabelle1' was not removed: a workbook needs one sheet that is not hidden.
+52575_main.xlsx	tableGrown	NOTHING		
+52716.xlsx	tableGrown	NOTHING		
+53101.xlsx	tableGrown	NOTHING		
+53105.xlsx	columnsAdded	REFUSED	Sheet1	No column was added before the column HBA of the sheet 'Sheet1': the cell XFD1 would leave the sheet.
+53105.xlsx	columnsAdded	REFUSED	Sheet1	No column was added before the column PDB of the sheet 'Sheet1': the cell XFD1 would leave the sheet.
+53105.xlsx	columnsAdded	REFUSED	Sheet1	No column was added before the column CZZ of the sheet 'Sheet1': the cell XFD1 would leave the sheet.
+53105.xlsx	columnsAdded	REFUSED	Sheet1	No column was added before the column LCB of the sheet 'Sheet1': the cell XFD1 would leave the sheet.
+53105.xlsx	columnsAdded	REFUSED	Sheet1	No column was added before the column TEC of the sheet 'Sheet1': the cell XFD1 would leave the sheet.
+53105.xlsx	tableGrown	NOTHING		
+53282.xlsx	tableGrown	NOTHING		
+53282b.xlsx	tableGrown	NOTHING		
+53568.xlsx	columnsAdded	NOTHING		
+53568.xlsx	columnsRemoved	NOTHING		
+53568.xlsx	rowsAdded	NOTHING		
+53568.xlsx	rowsRemoved	NOTHING		
+53568.xlsx	tableGrown	NOTHING		
+53734.xlsx	tableGrown	NOTHING		
+53798.xlsx	sheetMoved	NOTHING		
+53798.xlsx	sheetRemoved	REFUSED	test	The sheet 'test' was not removed: a workbook needs one sheet that is not hidden.
+53798.xlsx	tableGrown	NOTHING		
+53798_shiftNegative_TMPL.xlsx	sheetMoved	NOTHING		
+53798_shiftNegative_TMPL.xlsx	sheetRemoved	REFUSED	test	The sheet 'test' was not removed: a workbook needs one sheet that is not hidden.
+53798_shiftNegative_TMPL.xlsx	tableGrown	NOTHING		
+54034.xlsx	sheetMoved	NOTHING		
+54034.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+54034.xlsx	tableGrown	NOTHING		
+54071.xlsx	sheetMoved	NOTHING		
+54071.xlsx	sheetRemoved	REFUSED	双11商品导入定制打标时间模板	The sheet '双11商品导入定制打标时间模板' was not removed: a workbook needs one sheet that is not hidden.
+54071.xlsx	tableGrown	NOTHING		
+54084 - Greek - beyond BMP.xlsx	tableGrown	NOTHING		
+54206.xlsx	sheetMoved	NOTHING		
+54206.xlsx	sheetRemoved	REFUSED	QuadroDB	The sheet 'QuadroDB' was not removed: a workbook needs one sheet that is not hidden.
+54206.xlsx	tableGrown	NOTHING		
+54288-ref.xlsx	tableGrown	NOTHING		
+54288.xlsx	tableGrown	NOTHING		
+54399.xlsx	sheetMoved	NOTHING		
+54399.xlsx	sheetRemoved	REFUSED	Sheet3	The sheet 'Sheet3' was not removed: a workbook needs one sheet that is not hidden.
+54399.xlsx	tableGrown	NOTHING		
+54436.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the columns cross the pivot table at A8:B11.
+54436.xlsx	columnsRemoved	REFUSED	Sheet1	The columns B to C of the sheet 'Sheet1' were not removed: the columns cross the pivot table at A8:B11.
+54436.xlsx	sheetMoved	NOTHING		
+54436.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+54436.xlsx	tableGrown	NOTHING		
+54524.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 2 to 3 of the sheet 'Sheet1' were not removed: the formula 'SUM(A2:A3)' of the cell A4 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+54524.xlsx	rowsRemoved	OK	Sheet1	
+54524.xlsx	sheetMoved	NOTHING		
+54524.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+54524.xlsx	tableGrown	NOTHING		
+54607.xlsx	tableGrown	NOTHING		
+54764-2.xlsx	columnsAdded	UNREADABLE		The XML of [Content_Types].xml declares a document type, which may define entities. The library refuses it.
+54764-2.xlsx	columnsRemoved	UNREADABLE		The XML of [Content_Types].xml declares a document type, which may define entities. The library refuses it.
+54764-2.xlsx	rowsAdded	UNREADABLE		The XML of [Content_Types].xml declares a document type, which may define entities. The library refuses it.
+54764-2.xlsx	rowsRemoved	UNREADABLE		The XML of [Content_Types].xml declares a document type, which may define entities. The library refuses it.
+54764-2.xlsx	sheetAdded	UNREADABLE		The XML of [Content_Types].xml declares a document type, which may define entities. The library refuses it.
+54764-2.xlsx	sheetMoved	UNREADABLE		The XML of [Content_Types].xml declares a document type, which may define entities. The library refuses it.
+54764-2.xlsx	sheetRemoved	UNREADABLE		The XML of [Content_Types].xml declares a document type, which may define entities. The library refuses it.
+54764-2.xlsx	sheetRenamed	UNREADABLE		The XML of [Content_Types].xml declares a document type, which may define entities. The library refuses it.
+54764-2.xlsx	tableGrown	UNREADABLE		The XML of [Content_Types].xml declares a document type, which may define entities. The library refuses it.
+54764.xlsx	tableGrown	NOTHING		
+55406_Conditional_formatting_sample.xlsx	sheetMoved	NOTHING		
+55406_Conditional_formatting_sample.xlsx	sheetRemoved	REFUSED	Summary	The sheet 'Summary' was not removed: a workbook needs one sheet that is not hidden.
+55406_Conditional_formatting_sample.xlsx	tableGrown	NOTHING		
+55640.xlsx	tableGrown	NOTHING		
+55745.xlsx	columnsRemoved	REFUSED	Sheet2	The columns E to F of the sheet 'Sheet2' were not removed: the table '表23' would have no columns left.
+55745.xlsx	rowsRemoved	REFUSED	Sheet2	The rows 9 to 10 of the sheet 'Sheet2' were not removed: the row 9 holds the headers or the totals of the table '表27'.
+55745.xlsx	rowsRemoved	REFUSED	Sheet2	The rows 16 to 17 of the sheet 'Sheet2' were not removed: the row 16 holds the headers or the totals of the table '表29'.
+55745.xlsx	rowsRemoved	REFUSED	Sheet2	The rows 5 to 6 of the sheet 'Sheet2' were not removed: the row 5 holds the headers or the totals of the table '表23'.
+55745.xlsx	rowsRemoved	REFUSED	Sheet2	The rows 13 to 14 of the sheet 'Sheet2' were not removed: the row 13 holds the headers or the totals of the table '表28'.
+55745.xlsx	rowsRemoved	REFUSED	Sheet2	The rows 17 to 18 of the sheet 'Sheet2' were not removed: the table '表29' would have no rows left.
+55814.xlsx	sheetMoved	NOTHING		
+55814.xlsx	sheetRemoved	REFUSED	example	The sheet 'example' was not removed: a workbook needs one sheet that is not hidden.
+55814.xlsx	tableGrown	NOTHING		
+55850.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the element singleXmlCell of the sheet 'Sheet1' needs the cells A2.
+55850.xlsx	columnsRemoved	REFUSED	Sheet1	The columns C to D of the sheet 'Sheet1' were not removed: the element singleXmlCell of the sheet 'Sheet1' needs the cells C2.
+55850.xlsx	columnsRemoved	REFUSED	Sheet1	The columns B to C of the sheet 'Sheet1' were not removed: the element singleXmlCell of the sheet 'Sheet1' needs the cells B2.
+55850.xlsx	columnsRemoved	REFUSED	Sheet1	The columns E to F of the sheet 'Sheet1' were not removed: the element singleXmlCell of the sheet 'Sheet1' needs the cells E2.
+55850.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 2 to 3 of the sheet 'Sheet1' were not removed: the element singleXmlCell of the sheet 'Sheet1' needs the cells A2.
+55850.xlsx	tableGrown	NOTHING		
+55864.xlsx	columnsRemoved	REFUSED	Tabelle1	The columns A to B of the sheet 'Tabelle1' were not removed: the element singleXmlCell of the sheet 'Tabelle1' needs the cells A2.
+55864.xlsx	columnsRemoved	REFUSED	Tabelle1	The columns B to C of the sheet 'Tabelle1' were not removed: the element singleXmlCell of the sheet 'Tabelle1' needs the cells B2.
+55864.xlsx	columnsRemoved	REFUSED	Tabelle1	The columns C to D of the sheet 'Tabelle1' were not removed: the element singleXmlCell of the sheet 'Tabelle1' needs the cells C2.
+55864.xlsx	rowsRemoved	REFUSED	Tabelle1	The rows 1 to 2 of the sheet 'Tabelle1' were not removed: the element singleXmlCell of the sheet 'Tabelle1' needs the cells A2.
+55864.xlsx	tableGrown	NOTHING		
+55906-MultiSheetRefs.xlsx	columnsAdded	REFUSED	Sheet1	No column was added before the column B of the sheet 'Sheet1': the formula 'COUNTA(Sheet1:Sheet3!C1)' of the cell C3 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+55906-MultiSheetRefs.xlsx	columnsAdded	REFUSED	Sheet1	No column was added before the column D of the sheet 'Sheet1': the formula 'COUNTA(Sheet1:Sheet3!D1)' of the cell D3 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+55906-MultiSheetRefs.xlsx	columnsAdded	REFUSED	Sheet1	No column was added before the column A of the sheet 'Sheet1': the formula 'SUM(Sheet1:Sheet3!A1)' of the cell A3 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+55906-MultiSheetRefs.xlsx	columnsAdded	REFUSED	Sheet1	No column was added before the column C of the sheet 'Sheet1': the formula 'COUNTA(Sheet1:Sheet3!C1)' of the cell C3 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+55906-MultiSheetRefs.xlsx	columnsAdded	REFUSED	Sheet1	No column was added before the column E of the sheet 'Sheet1': the formula 'COUNTA(Sheet1:Sheet3!E1)' of the cell E3 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+55906-MultiSheetRefs.xlsx	columnsRemoved	REFUSED	Sheet1	The columns B to C of the sheet 'Sheet1' were not removed: the formula 'COUNTA(Sheet1:Sheet3!D1)' of the cell D3 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+55906-MultiSheetRefs.xlsx	columnsRemoved	OK	Sheet1	
+55906-MultiSheetRefs.xlsx	rowsAdded	REFUSED	Sheet1	No row was added before the row 1 of the sheet 'Sheet1': the formula 'SUM(Sheet1:Sheet3!A1)' of the cell A3 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+55906-MultiSheetRefs.xlsx	rowsAdded	OK	Sheet1	
+55906-MultiSheetRefs.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 1 to 2 of the sheet 'Sheet1' were not removed: the formula 'SUM(Sheet1:Sheet3!A1)' of the cell A3 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+55906-MultiSheetRefs.xlsx	rowsRemoved	OK	Sheet1	
+55906-MultiSheetRefs.xlsx	sheetMoved	REFUSED	Sheet1	The sheet 'Sheet1' was not moved: the formula 'SUM(Sheet1:Sheet3!A1)' of the cell A3 of the sheet 'Sheet1' uses all the sheets between two others, and they would not be the same ones.
+55906-MultiSheetRefs.xlsx	sheetMoved	REFUSED	Sheet3	The sheet 'Sheet3' was not moved: the formula 'SUM(Sheet1:Sheet3!A1)' of the cell A3 of the sheet 'Sheet1' uses all the sheets between two others, and they would not be the same ones.
+55906-MultiSheetRefs.xlsx	tableGrown	NOTHING		
+55923.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the element singleXmlCell of the sheet 'Sheet1' needs the cells A3.
+55923.xlsx	columnsRemoved	REFUSED	Sheet1	The columns B to C of the sheet 'Sheet1' were not removed: the element singleXmlCell of the sheet 'Sheet1' needs the cells B3.
+55923.xlsx	columnsRemoved	REFUSED	Sheet1	The columns D to E of the sheet 'Sheet1' were not removed: the element singleXmlCell of the sheet 'Sheet1' needs the cells D3.
+55923.xlsx	tableGrown	NOTHING		
+55924.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the element singleXmlCell of the sheet 'Sheet1' needs the cells A1.
+55924.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 1 to 2 of the sheet 'Sheet1' were not removed: the element singleXmlCell of the sheet 'Sheet1' needs the cells A1.
+55924.xlsx	tableGrown	NOTHING		
+55926.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the element singleXmlCell of the sheet 'Sheet1' needs the cells A2.
+55926.xlsx	columnsRemoved	REFUSED	Sheet1	The columns B to C of the sheet 'Sheet1' were not removed: the element singleXmlCell of the sheet 'Sheet1' needs the cells B2.
+55926.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 1 to 2 of the sheet 'Sheet1' were not removed: the element singleXmlCell of the sheet 'Sheet1' needs the cells A2.
+55926.xlsx	tableGrown	NOTHING		
+55927.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the element singleXmlCell of the sheet 'Sheet1' needs the cells A1.
+55927.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 1 to 2 of the sheet 'Sheet1' were not removed: the element singleXmlCell of the sheet 'Sheet1' needs the cells A1.
+55927.xlsx	tableGrown	NOTHING		
+56011.xlsx	sheetMoved	NOTHING		
+56011.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+56011.xlsx	tableGrown	NOTHING		
+56017.xlsx	columnsAdded	NOTHING		
+56017.xlsx	columnsRemoved	NOTHING		
+56017.xlsx	tableGrown	NOTHING		
+56169.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the element singleXmlCell of the sheet 'Sheet1' needs the cells A3.
+56169.xlsx	columnsRemoved	REFUSED	Sheet1	The columns B to C of the sheet 'Sheet1' were not removed: the element singleXmlCell of the sheet 'Sheet1' needs the cells B3.
+56169.xlsx	columnsRemoved	REFUSED	Sheet1	The columns D to E of the sheet 'Sheet1' were not removed: the element singleXmlCell of the sheet 'Sheet1' needs the cells D3.
+56169.xlsx	tableGrown	NOTHING		
+56170.xlsx	rowsRemoved	REFUSED	Tabelle1	The rows 1 to 2 of the sheet 'Tabelle1' were not removed: the table 'Tabelle1' would have no rows left.
+56170.xlsx	rowsRemoved	OK	Tabelle1	
+56170.xlsx	sheetMoved	NOTHING		
+56170.xlsx	sheetRemoved	REFUSED	Tabelle1	The sheet 'Tabelle1' was not removed: a workbook needs one sheet that is not hidden.
+56274.xlsx	rowsRemoved	REFUSED	Worksheet	The rows 1 to 2 of the sheet 'Worksheet' were not removed: the row 1 holds the headers or the totals of the table 'Data_Unique_Shoppers'.
+56274.xlsx	sheetMoved	NOTHING		
+56274.xlsx	sheetRemoved	REFUSED	Worksheet	The sheet 'Worksheet' was not removed: a workbook needs one sheet that is not hidden.
+56278.xlsx	tableGrown	NOTHING		
+56295.xlsx	sheetMoved	NOTHING		
+56295.xlsx	sheetRemoved	REFUSED	pets	The sheet 'pets' was not removed: a workbook needs one sheet that is not hidden.
+56295.xlsx	tableGrown	NOTHING		
+56315.xlsx	sheetMoved	NOTHING		
+56315.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+56315.xlsx	tableGrown	NOTHING		
+56420.xlsx	columnsRemoved	REFUSED	Feuil1	The columns A to B of the sheet 'Feuil1' were not removed: the formula 'SUMIF($A$1:$A$4,A3,$B$1:$B$4)' of the cell C3 of the sheet 'Feuil1' cannot follow, because cells that it uses are lost or do not move together.
+56420.xlsx	columnsRemoved	OK	Feuil1	
+56420.xlsx	tableGrown	NOTHING		
+56502.xlsx	tableGrown	NOTHING		
+56511.xlsx	tableGrown	NOTHING		
+56514.xlsx	columnsAdded	NOTHING		
+56514.xlsx	columnsRemoved	NOTHING		
+56514.xlsx	rowsAdded	NOTHING		
+56514.xlsx	rowsRemoved	NOTHING		
+56514.xlsx	tableGrown	NOTHING		
+56557.xlsx	columnsAdded	NOTHING		
+56557.xlsx	columnsRemoved	NOTHING		
+56557.xlsx	rowsAdded	NOTHING		
+56557.xlsx	rowsRemoved	NOTHING		
+56557.xlsx	tableGrown	NOTHING		
+56574.xlsx	columnsRemoved	REFUSED	Func	The columns B to C of the sheet 'Func' were not removed: the formula 'LEN(B10)' of the cell A10 of the sheet 'Func' cannot follow, because cells that it uses are lost or do not move together.
+56574.xlsx	columnsRemoved	REFUSED	Func	The columns D to E of the sheet 'Func' were not removed: the formula 'LEN(D10)' of the cell C10 of the sheet 'Func' cannot follow, because cells that it uses are lost or do not move together.
+56574.xlsx	columnsRemoved	OK	Func	
+56574.xlsx	tableGrown	NOTHING		
+56644.xlsx	tableGrown	NOTHING		
+56688_1.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 2 to 3 of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$A$2' of the name 'DATE_CELL' cannot follow, because cells that it uses are lost or do not move together.
+56688_1.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: the formula 'Sheet1!$A$2' of the name 'DATE_CELL' uses it.
+56688_1.xlsx	sheetRemoved	OK	Sheet2	
+56688_1.xlsx	tableGrown	NOTHING		
+56688_2.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$A$2' of the name 'DATE_CELL' cannot follow, because cells that it uses are lost or do not move together.
+56688_2.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 2 to 3 of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$A$2' of the name 'DATE_CELL' cannot follow, because cells that it uses are lost or do not move together.
+56688_2.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: the formula 'Sheet1!$A$2' of the name 'DATE_CELL' uses it.
+56688_2.xlsx	sheetRemoved	OK	Sheet2	
+56688_2.xlsx	tableGrown	NOTHING		
+56688_3.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$A$2' of the name 'DATE_CELL' cannot follow, because cells that it uses are lost or do not move together.
+56688_3.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 2 to 3 of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$A$2' of the name 'DATE_CELL' cannot follow, because cells that it uses are lost or do not move together.
+56688_3.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: the formula 'Sheet1!$A$2' of the name 'DATE_CELL' uses it.
+56688_3.xlsx	sheetRemoved	OK	Sheet2	
+56688_3.xlsx	tableGrown	NOTHING		
+56688_4.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$A$2' of the name 'DATE_CELL' cannot follow, because cells that it uses are lost or do not move together.
+56688_4.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 2 to 3 of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$A$2' of the name 'DATE_CELL' cannot follow, because cells that it uses are lost or do not move together.
+56688_4.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: the formula 'Sheet1!$A$2' of the name 'DATE_CELL' uses it.
+56688_4.xlsx	sheetRemoved	OK	Sheet2	
+56688_4.xlsx	tableGrown	NOTHING		
+56702.xlsx	sheetMoved	NOTHING		
+56702.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+56702.xlsx	tableGrown	NOTHING		
+56730.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the element singleXmlCell of the sheet 'Sheet1' needs the cells A1.
+56730.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 1 to 2 of the sheet 'Sheet1' were not removed: the element singleXmlCell of the sheet 'Sheet1' needs the cells A1.
+56730.xlsx	tableGrown	NOTHING		
+56737.xlsx	columnsRemoved	REFUSED	Uses	The columns A to B of the sheet 'Uses' were not removed: the formula 'A1' of the cell C1 of the sheet 'Uses' cannot follow, because cells that it uses are lost or do not move together.
+56737.xlsx	columnsRemoved	OK	Uses	
+56737.xlsx	tableGrown	NOTHING		
+56822-Countifs.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the formula 'COUNTIFS(A3:A8,"a",B3:B8,1)' of the cell D1 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+56822-Countifs.xlsx	columnsRemoved	REFUSED	Sheet1	The columns B to C of the sheet 'Sheet1' were not removed: the formula 'COUNTIFS(A3:A8,"a",B3:B8,1)' of the cell D1 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+56822-Countifs.xlsx	columnsRemoved	OK	Sheet1	
+56822-Countifs.xlsx	sheetMoved	NOTHING		
+56822-Countifs.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+56822-Countifs.xlsx	tableGrown	NOTHING		
+56957.xlsx	tableGrown	NOTHING		
+57171_57163_57165.xlsx	tableGrown	NOTHING		
+57176.xlsx	sheetMoved	NOTHING		
+57176.xlsx	sheetRemoved	REFUSED	TestDefinedName	The sheet 'TestDefinedName' was not removed: a workbook needs one sheet that is not hidden.
+57176.xlsx	tableGrown	NOTHING		
+57181.xlsm	sheetRemoved	REFUSED	CCSInfo	The sheet 'CCSInfo' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+57181.xlsm	sheetRemoved	REFUSED	General	The sheet 'General' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+57181.xlsm	sheetRemoved	REFUSED	Detailed_report	The sheet 'Detailed_report' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+57181.xlsm	sheetRemoved	REFUSED	Summary_report	The sheet 'Summary_report' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+57181.xlsm	sheetRemoved	REFUSED	Detailed_graph	The sheet 'Detailed_graph' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+57181.xlsm	sheetRemoved	REFUSED	Summary_graph	The sheet 'Summary_graph' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+57181.xlsm	sheetRemoved	REFUSED	Tabelle1	The sheet 'Tabelle1' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+57181.xlsm	sheetRemoved	REFUSED	Tabelle2	The sheet 'Tabelle2' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+57181.xlsm	sheetRemoved	REFUSED	Tabelle3	The sheet 'Tabelle3' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+57181.xlsm	tableGrown	NOTHING		
+57196.xlsx	tableGrown	NOTHING		
+57236.xlsx	tableGrown	NOTHING		
+57362.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$A$1:$B$1' of a chart cannot follow, because cells that it uses are lost or do not move together.
+57362.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 1 to 2 of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$A$1:$B$1' of a chart cannot follow, because cells that it uses are lost or do not move together.
+57362.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 2 to 3 of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$A$2:$B$2' of a chart cannot follow, because cells that it uses are lost or do not move together.
+57362.xlsx	sheetMoved	NOTHING		
+57362.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+57362.xlsx	tableGrown	NOTHING		
+57423.xlsx	sheetMoved	NOTHING		
+57423.xlsx	sheetRemoved	REFUSED	test	The sheet 'test' was not removed: a workbook needs one sheet that is not hidden.
+57423.xlsx	tableGrown	NOTHING		
+57482-OnlyNumeric.xlsx	tableGrown	NOTHING		
+57523.xlsx	tableGrown	NOTHING		
+57535.xlsx	tableGrown	NOTHING		
+57798.xlsx	tableGrown	NOTHING		
+57826.xlsx	columnsAdded	NOTHING		
+57826.xlsx	columnsRemoved	NOTHING		
+57826.xlsx	rowsAdded	NOTHING		
+57826.xlsx	rowsRemoved	NOTHING		
+57826.xlsx	sheetMoved	NOTHING		
+57826.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+57826.xlsx	tableGrown	NOTHING		
+57828.xlsx	sheetMoved	NOTHING		
+57828.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+57828.xlsx	tableGrown	NOTHING		
+57838.xlsx	sheetMoved	NOTHING		
+57838.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+57838.xlsx	tableGrown	NOTHING		
+57890.xlsx	columnsRemoved	REFUSED	Tabelle1	The columns A to B of the sheet 'Tabelle1' were not removed: the element singleXmlCell of the sheet 'Tabelle1' needs the cells A2.
+57890.xlsx	columnsRemoved	REFUSED	Tabelle1	The columns B to C of the sheet 'Tabelle1' were not removed: the element singleXmlCell of the sheet 'Tabelle1' needs the cells B2.
+57890.xlsx	columnsRemoved	REFUSED	Tabelle1	The columns C to D of the sheet 'Tabelle1' were not removed: the element singleXmlCell of the sheet 'Tabelle1' needs the cells D2.
+57890.xlsx	rowsRemoved	REFUSED	Tabelle1	The rows 1 to 2 of the sheet 'Tabelle1' were not removed: the element singleXmlCell of the sheet 'Tabelle1' needs the cells A2.
+57890.xlsx	tableGrown	NOTHING		
+57893-many-merges.xlsx	sheetMoved	NOTHING		
+57893-many-merges.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+57893-many-merges.xlsx	tableGrown	NOTHING		
+57914.xlsx	sheetMoved	NOTHING		
+57914.xlsx	sheetRemoved	REFUSED	test_excel_2013	The sheet 'test_excel_2013' was not removed: a workbook needs one sheet that is not hidden.
+57914.xlsx	tableGrown	NOTHING		
+58106.xlsx	tableGrown	NOTHING		
+58315.xlsx	sheetMoved	NOTHING		
+58315.xlsx	sheetRemoved	REFUSED	test	The sheet 'test' was not removed: a workbook needs one sheet that is not hidden.
+58315.xlsx	tableGrown	NOTHING		
+58325_db.xlsx	tableGrown	NOTHING		
+58325_lt.xlsx	sheetMoved	NOTHING		
+58325_lt.xlsx	sheetRemoved	REFUSED	MetasNM001	The sheet 'MetasNM001' was not removed: a workbook needs one sheet that is not hidden.
+58325_lt.xlsx	tableGrown	NOTHING		
+58616.xlsx	columnsAdded	UNREADABLE		The workbook is protected by a password, and this library does not decrypt it.
+58616.xlsx	columnsRemoved	UNREADABLE		The workbook is protected by a password, and this library does not decrypt it.
+58616.xlsx	rowsAdded	UNREADABLE		The workbook is protected by a password, and this library does not decrypt it.
+58616.xlsx	rowsRemoved	UNREADABLE		The workbook is protected by a password, and this library does not decrypt it.
+58616.xlsx	sheetAdded	UNREADABLE		The workbook is protected by a password, and this library does not decrypt it.
+58616.xlsx	sheetMoved	UNREADABLE		The workbook is protected by a password, and this library does not decrypt it.
+58616.xlsx	sheetRemoved	UNREADABLE		The workbook is protected by a password, and this library does not decrypt it.
+58616.xlsx	sheetRenamed	UNREADABLE		The workbook is protected by a password, and this library does not decrypt it.
+58616.xlsx	tableGrown	UNREADABLE		The workbook is protected by a password, and this library does not decrypt it.
+58648.xlsx	columnsRemoved	REFUSED	my-sheet	The columns A to B of the sheet 'my-sheet' were not removed: the formula '(VLOOKUP("item1", A2:B3, 2, FALSE) - VLOOKUP("item2", A2:B3, 2, FALSE) )' of the cell E2 of the sheet 'my-sheet' cannot follow, because cells that it uses are lost or do not move together.
+58648.xlsx	columnsRemoved	OK	my-sheet	
+58648.xlsx	sheetMoved	NOTHING		
+58648.xlsx	sheetRemoved	REFUSED	my-sheet	The sheet 'my-sheet' was not removed: a workbook needs one sheet that is not hidden.
+58648.xlsx	tableGrown	NOTHING		
+58731.xlsx	tableGrown	NOTHING		
+58747.xlsx	sheetMoved	NOTHING		
+58747.xlsx	sheetRemoved	REFUSED	Orders	The sheet 'Orders' was not removed: a workbook needs one sheet that is not hidden.
+58747.xlsx	tableGrown	NOTHING		
+58760.xlsx	columnsAdded	NOTHING		
+58760.xlsx	columnsRemoved	NOTHING		
+58760.xlsx	rowsAdded	NOTHING		
+58760.xlsx	rowsRemoved	NOTHING		
+58760.xlsx	sheetMoved	NOTHING		
+58760.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+58760.xlsx	tableGrown	NOTHING		
+58896.xlsx	sheetMoved	NOTHING		
+58896.xlsx	sheetRemoved	REFUSED	Sheet0	The sheet 'Sheet0' was not removed: a workbook needs one sheet that is not hidden.
+58896.xlsx	tableGrown	NOTHING		
+59021.xlsx	sheetMoved	NOTHING		
+59021.xlsx	sheetRemoved	REFUSED	ERIS Rates & Codes	The sheet 'ERIS Rates & Codes' was not removed: a workbook needs one sheet that is not hidden.
+59021.xlsx	tableGrown	NOTHING		
+59026.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the element singleXmlCell of the sheet 'Sheet1' needs the cells A1.
+59026.xlsx	columnsRemoved	REFUSED	Sheet1	The columns B to C of the sheet 'Sheet1' were not removed: the element singleXmlCell of the sheet 'Sheet1' needs the cells B1.
+59026.xlsx	sheetMoved	NOTHING		
+59026.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+59026.xlsx	tableGrown	REFUSED	Sheet1	The table 'Table4' did not get new rows: Excel fills it from another source.
+59106.xlsx	tableGrown	NOTHING		
+59132.xlsx	sheetMoved	NOTHING		
+59132.xlsx	sheetRemoved	REFUSED	sheet1	The sheet 'sheet1' was not removed: a workbook needs one sheet that is not hidden.
+59132.xlsx	tableGrown	NOTHING		
+59264.xlsx	sheetMoved	NOTHING		
+59264.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+59264.xlsx	tableGrown	NOTHING		
+59388.xlsx	tableGrown	NOTHING		
+59687.xlsx	sheetMoved	NOTHING		
+59687.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+59687.xlsx	tableGrown	NOTHING		
+59736.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 1 to 2 of the sheet 'Sheet1' were not removed: the formula 'SUBTOTAL(9,A1,A2)' of the cell A3 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+59736.xlsx	rowsRemoved	OK	Sheet1	
+59736.xlsx	tableGrown	NOTHING		
+59746_NoRowNums.xlsx	sheetMoved	NOTHING		
+59746_NoRowNums.xlsx	sheetRemoved	REFUSED	Features	The sheet 'Features' was not removed: a workbook needs one sheet that is not hidden.
+59746_NoRowNums.xlsx	tableGrown	NOTHING		
+59775.xlsx	sheetMoved	NOTHING		
+59775.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+59775.xlsx	tableGrown	NOTHING		
+60255_extra_drawingparts.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$A$1' of a chart cannot follow, because cells that it uses are lost or do not move together.
+60255_extra_drawingparts.xlsx	columnsRemoved	OK	Sheet1	
+60255_extra_drawingparts.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 1 to 2 of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$A$1' of a chart cannot follow, because cells that it uses are lost or do not move together.
+60255_extra_drawingparts.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: the formula 'Sheet1!$A$1' of a chart uses it.
+60255_extra_drawingparts.xlsx	sheetRemoved	OK	Sheet2	
+60255_extra_drawingparts.xlsx	tableGrown	NOTHING		
+60289.xlsx	columnsRemoved	REFUSED	TABLE	The columns A to B of the sheet 'TABLE' were not removed: the formula '''TABLE''!$A$1:$B$2' of the name 'TABLE' cannot follow, because cells that it uses are lost or do not move together.
+60289.xlsx	rowsRemoved	REFUSED	TABLE	The rows 1 to 2 of the sheet 'TABLE' were not removed: the formula '''TABLE''!$A$1:$B$2' of the name 'TABLE' cannot follow, because cells that it uses are lost or do not move together.
+60289.xlsx	sheetMoved	NOTHING		
+60289.xlsx	sheetRemoved	REFUSED	TABLE	The sheet 'TABLE' was not removed: a workbook needs one sheet that is not hidden.
+60289.xlsx	tableGrown	NOTHING		
+60384.xlsx	rowsAdded	REFUSED	Tarif	No row was added before the row 16 of the sheet 'Tarif': the last row of the sheet, 1048576, would leave it.
+60384.xlsx	rowsAdded	REFUSED	Tarif	No row was added before the row 1048561 of the sheet 'Tarif': the last row of the sheet, 1048576, would leave it.
+60384.xlsx	rowsAdded	REFUSED	Tarif	No row was added before the row 7 of the sheet 'Tarif': the last row of the sheet, 1048576, would leave it.
+60384.xlsx	rowsAdded	REFUSED	Tarif	No row was added before the row 23 of the sheet 'Tarif': the last row of the sheet, 1048576, would leave it.
+60384.xlsx	rowsAdded	REFUSED	Tarif	No row was added before the row 1048568 of the sheet 'Tarif': the last row of the sheet, 1048576, would leave it.
+60384.xlsx	sheetMoved	NOTHING		
+60384.xlsx	sheetRemoved	REFUSED	Tarif	The sheet 'Tarif' was not removed: a workbook needs one sheet that is not hidden.
+60384.xlsx	tableGrown	NOTHING		
+60509.xlsx	columnsRemoved	REFUSED	Sheet1	The columns D to E of the sheet 'Sheet1' were not removed: the formula 'E3*1.12' of the cell F3 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+60509.xlsx	columnsRemoved	REFUSED	Sheet1	The columns G to H of the sheet 'Sheet1' were not removed: the formula 'H3*1.12' of the cell I3 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+60509.xlsx	columnsRemoved	REFUSED	Sheet1	The columns B to C of the sheet 'Sheet1' were not removed: the formula 'C3*1.12' of the cell D3 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+60509.xlsx	columnsRemoved	REFUSED	Sheet1	The columns E to F of the sheet 'Sheet1' were not removed: the formula 'F3*1.12' of the cell G3 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+60509.xlsx	columnsRemoved	REFUSED	Sheet1	The columns H to I of the sheet 'Sheet1' were not removed: the formula 'I3*1.12' of the cell J3 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+60509.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 2 to 3 of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$B$3' of a chart cannot follow, because cells that it uses are lost or do not move together.
+60509.xlsx	tableGrown	NOTHING		
+60512.xlsm	columnsRemoved	REFUSED	Distribution Rome	The columns J to K of the sheet 'Distribution Rome' were not removed: the formula 'J9+M9*J9' of the cell N9 of the sheet 'Distribution Rome' cannot follow, because cells that it uses are lost or do not move together.
+60512.xlsm	columnsRemoved	REFUSED	Distribution Rome	The columns S to T of the sheet 'Distribution Rome' were not removed: the formula 'T9+U9' of the cell V9 of the sheet 'Distribution Rome' cannot follow, because cells that it uses are lost or do not move together.
+60512.xlsm	columnsRemoved	REFUSED	Distribution Rome	The columns E to F of the sheet 'Distribution Rome' were not removed: the formula 'E9+G9*E9' of the cell H9 of the sheet 'Distribution Rome' cannot follow, because cells that it uses are lost or do not move together.
+60512.xlsm	columnsRemoved	REFUSED	Distribution Rome	The columns O to P of the sheet 'Distribution Rome' were not removed: the formula 'P9+S9*P9' of the cell T9 of the sheet 'Distribution Rome' cannot follow, because cells that it uses are lost or do not move together.
+60512.xlsm	columnsRemoved	OK	Distribution Rome	
+60512.xlsm	sheetMoved	NOTHING		
+60512.xlsm	sheetRemoved	REFUSED	Distribution Rome	The sheet 'Distribution Rome' was not removed: a workbook needs one sheet that is not hidden.
+60512.xlsm	tableGrown	NOTHING		
+60709.xlsx	sheetMoved	NOTHING		
+60709.xlsx	sheetRemoved	REFUSED	Feuil1	The sheet 'Feuil1' was not removed: a workbook needs one sheet that is not hidden.
+60709.xlsx	tableGrown	NOTHING		
+60825.xlsx	columnsAdded	NOTHING		
+60825.xlsx	columnsRemoved	NOTHING		
+60825.xlsx	rowsAdded	NOTHING		
+60825.xlsx	rowsRemoved	NOTHING		
+60825.xlsx	sheetRemoved	UNREADABLE		The workbook names the sheet 'Module', but the file has no part for it.
+60825.xlsx	tableGrown	NOTHING		
+61034.xlsx	tableGrown	NOTHING		
+61060-conditional-number-formatting.xlsx	sheetMoved	NOTHING		
+61060-conditional-number-formatting.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+61060-conditional-number-formatting.xlsx	tableGrown	NOTHING		
+61063.xlsx	rowsRemoved	REFUSED	Tabelle1	The rows 1 to 2 of the sheet 'Tabelle1' were not removed: the formula 'RANK(A1,(B1,B2,B3),1)' of the cell A4 of the sheet 'Tabelle1' cannot follow, because cells that it uses are lost or do not move together.
+61063.xlsx	rowsRemoved	REFUSED	Tabelle1	The rows 2 to 3 of the sheet 'Tabelle1' were not removed: the formula 'RANK(A1,(B1,B2,B3),1)' of the cell A4 of the sheet 'Tabelle1' cannot follow, because cells that it uses are lost or do not move together.
+61063.xlsx	rowsRemoved	OK	Tabelle1	
+61063.xlsx	tableGrown	NOTHING		
+61281.xlsx	columnsRemoved	REFUSED	Sheet1	The columns C to D of the sheet 'Sheet1' were not removed: Excel fills the table 'Table1' from another source, which has the same columns.
+61281.xlsx	columnsRemoved	REFUSED	Sheet1	The columns D to E of the sheet 'Sheet1' were not removed: Excel fills the table 'Table1' from another source, which has the same columns.
+61281.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 9 to 10 of the sheet 'Sheet1' were not removed: the row 9 holds the headers or the totals of the table 'Table1'.
+61281.xlsx	sheetMoved	NOTHING		
+61281.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+61281.xlsx	tableGrown	REFUSED	Sheet1	The table 'Table1' did not get new rows: Excel fills it from another source.
+61495-test.xlsm	sheetMoved	NOTHING		
+61495-test.xlsm	sheetRemoved	REFUSED	TEST	The sheet 'TEST' was not removed: a workbook needs one sheet that is not hidden.
+61495-test.xlsm	tableGrown	NOTHING		
+61605.xlsx	sheetMoved	NOTHING		
+61605.xlsx	sheetRemoved	REFUSED	Лист1	The sheet 'Лист1' was not removed: a workbook needs one sheet that is not hidden.
+61605.xlsx	tableGrown	NOTHING		
+61652.xlsx	sheetRemoved	REFUSED	IRPPCalc	The sheet 'IRPPCalc' was not removed: the formula 'IRPPCalc!D6' of the cell A1 of the sheet 'Model' uses it.
+61652.xlsx	sheetRemoved	REFUSED	Model	The sheet 'Model' was not removed: the formula 'Model!A5' of the cell A1 of the sheet 'IRPPCalc' uses it.
+61652.xlsx	tableGrown	NOTHING		
+61869.xlsx	columnsRemoved	REFUSED	Foglio1	The columns A to B of the sheet 'Foglio1' were not removed: the formula 'SUM(A1,B1)' of the cell C1 of the sheet 'Foglio1' cannot follow, because cells that it uses are lost or do not move together.
+61869.xlsx	columnsRemoved	OK	Foglio1	
+61869.xlsx	tableGrown	NOTHING		
+62272.xlsx	sheetMoved	NOTHING		
+62272.xlsx	sheetRemoved	REFUSED	Tabelle1	The sheet 'Tabelle1' was not removed: a workbook needs one sheet that is not hidden.
+62272.xlsx	tableGrown	NOTHING		
+62629_target.xlsm	rowsRemoved	REFUSED	Report	The rows 1 to 2 of the sheet 'Report' were not removed: the formula 'Report!$A$1' of the name '_xlnm.Print_Area' cannot follow, because cells that it uses are lost or do not move together.
+62629_target.xlsm	sheetRemoved	REFUSED	IT	The sheet 'IT' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+62629_target.xlsm	sheetRemoved	REFUSED	Report	The sheet 'Report' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+62629_target.xlsm	sheetRemoved	REFUSED	Shipment data	The sheet 'Shipment data' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+62629_target.xlsm	sheetRemoved	REFUSED	Inspection data	The sheet 'Inspection data' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+62629_target.xlsm	sheetRemoved	REFUSED	Points to check data	The sheet 'Points to check data' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+62629_target.xlsm	tableGrown	NOTHING		
+62629_toMerge.xlsx	sheetMoved	NOTHING		
+62629_toMerge.xlsx	sheetRemoved	REFUSED	5P_CM	The sheet '5P_CM' was not removed: a workbook needs one sheet that is not hidden.
+62629_toMerge.xlsx	tableGrown	NOTHING		
+62834.xlsx	rowsRemoved	REFUSED	problem	The rows 1 to 2 of the sheet 'problem' were not removed: the formula 'A2' of the cell A3 of the sheet 'problem' cannot follow, because cells that it uses are lost or do not move together.
+62834.xlsx	rowsRemoved	REFUSED	problem	The rows 3 to 4 of the sheet 'problem' were not removed: the formula 'A4' of the cell A5 of the sheet 'problem' cannot follow, because cells that it uses are lost or do not move together.
+62834.xlsx	rowsRemoved	OK	problem	
+62834.xlsx	sheetMoved	NOTHING		
+62834.xlsx	sheetRemoved	REFUSED	problem	The sheet 'problem' was not removed: a workbook needs one sheet that is not hidden.
+62834.xlsx	tableGrown	NOTHING		
+63934.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the table 'Member_Data' would have no columns left.
+63934.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 1 to 2 of the sheet 'Sheet1' were not removed: the row 1 holds the headers or the totals of the table 'Member_Data'.
+64420.xlsm	columnsAdded	REFUSED	Sheet A	No column was added before the column A of the sheet 'Sheet A': the workbook holds a sheet of old macros, which this library cannot change.
+64420.xlsm	columnsRemoved	REFUSED	Sheet A	The columns A to B of the sheet 'Sheet A' were not removed: the workbook holds a sheet of old macros, which this library cannot change.
+64420.xlsm	rowsAdded	REFUSED	Sheet A	No row was added before the row 1 of the sheet 'Sheet A': the workbook holds a sheet of old macros, which this library cannot change.
+64420.xlsm	rowsRemoved	REFUSED	Sheet A	The rows 1 to 2 of the sheet 'Sheet A' were not removed: the workbook holds a sheet of old macros, which this library cannot change.
+64420.xlsm	sheetMoved	REFUSED	Sheet A	The sheet 'Sheet A' was not moved: the workbook holds a sheet of old macros, which this library cannot change.
+64420.xlsm	sheetMoved	REFUSED	Macro Sheet	The sheet 'Macro Sheet' was not moved: the workbook holds a sheet of old macros, which this library cannot change.
+64420.xlsm	sheetRenamed	REFUSED	Sheet A	The sheet 'Sheet A' was not renamed: the workbook holds a sheet of old macros, which this library cannot change.
+64420.xlsm	sheetRenamed	REFUSED	Sheet B	The sheet 'Sheet B' was not renamed: the workbook holds a sheet of old macros, which this library cannot change.
+64420.xlsm	sheetRenamed	REFUSED	Macro Sheet	The sheet 'Macro Sheet' was not renamed: the workbook holds a sheet of old macros, which this library cannot change.
+64420.xlsm	tableGrown	NOTHING		
+64450.xlsx	columnsRemoved	REFUSED	Hoja 1	The columns B to C of the sheet 'Hoja 1' were not removed: the formula '''Hoja 1''!$B$1' of a chart cannot follow, because cells that it uses are lost or do not move together.
+64450.xlsx	columnsRemoved	REFUSED	Hoja 1	The columns E to F of the sheet 'Hoja 1' were not removed: the formula '''Hoja 1''!$E$1' of a chart cannot follow, because cells that it uses are lost or do not move together.
+64450.xlsx	columnsRemoved	REFUSED	Hoja 1	The columns A to B of the sheet 'Hoja 1' were not removed: the formula '''Hoja 1''!$A$1' of a chart cannot follow, because cells that it uses are lost or do not move together.
+64450.xlsx	columnsRemoved	REFUSED	Hoja 1	The columns D to E of the sheet 'Hoja 1' were not removed: the formula '''Hoja 1''!$D$1' of a chart cannot follow, because cells that it uses are lost or do not move together.
+64450.xlsx	columnsRemoved	REFUSED	Hoja 1	The columns F to G of the sheet 'Hoja 1' were not removed: the formula '''Hoja 1''!$F$1' of a chart cannot follow, because cells that it uses are lost or do not move together.
+64450.xlsx	rowsRemoved	REFUSED	Hoja 1	The rows 1 to 2 of the sheet 'Hoja 1' were not removed: the formula '''Hoja 1''!$A$1' of a chart cannot follow, because cells that it uses are lost or do not move together.
+64450.xlsx	sheetRemoved	REFUSED	Hoja 1	The sheet 'Hoja 1' was not removed: the formula '''Hoja 1''!$A$1' of a chart uses it.
+64450.xlsx	sheetRemoved	OK	Hoja 2	
+64450.xlsx	tableGrown	NOTHING		
+64508.xlsx	sheetMoved	NOTHING		
+64508.xlsx	sheetRemoved	REFUSED	sheet1	The sheet 'sheet1' was not removed: a workbook needs one sheet that is not hidden.
+64508.xlsx	tableGrown	NOTHING		
+64667.xlsx	sheetMoved	NOTHING		
+64667.xlsx	sheetRemoved	REFUSED	sheet1	The sheet 'sheet1' was not removed: a workbook needs one sheet that is not hidden.
+64667.xlsx	tableGrown	NOTHING		
+64750.xlsx	tableGrown	NOTHING		
+64759.xlsx	sheetMoved	NOTHING		
+64759.xlsx	sheetRemoved	REFUSED	File	The sheet 'File' was not removed: a workbook needs one sheet that is not hidden.
+64759.xlsx	tableGrown	NOTHING		
+65016.xlsx	tableGrown	NOTHING		
+66365.xlsx	sheetMoved	NOTHING		
+66365.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+66365.xlsx	tableGrown	NOTHING		
+69864.xlsx	sheetMoved	NOTHING		
+69864.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+69864.xlsx	tableGrown	NOTHING		
+70005-countifs.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 1 to 2 of the sheet 'Sheet1' were not removed: the formula 'SUM(COUNTIFS(A1:F1, {"bar","baz"}))' of the cell A3 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+70005-countifs.xlsx	rowsRemoved	OK	Sheet1	
+70005-countifs.xlsx	sheetMoved	NOTHING		
+70005-countifs.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+70005-countifs.xlsx	tableGrown	NOTHING		
+AmpersandHeader.xlsx	columnsAdded	NOTHING		
+AmpersandHeader.xlsx	columnsRemoved	NOTHING		
+AmpersandHeader.xlsx	rowsAdded	NOTHING		
+AmpersandHeader.xlsx	rowsRemoved	NOTHING		
+AmpersandHeader.xlsx	tableGrown	NOTHING		
+AverageTaxRates.xlsx	tableGrown	NOTHING		
+Booleans.xlsx	tableGrown	NOTHING		
+BrNotClosed.xlsx	columnsAdded	NOTHING		
+BrNotClosed.xlsx	columnsRemoved	NOTHING		
+BrNotClosed.xlsx	rowsAdded	NOTHING		
+BrNotClosed.xlsx	rowsRemoved	NOTHING		
+BrNotClosed.xlsx	sheetMoved	REFUSED	Sheet1	The sheet 'Sheet1' was not moved: the controls of a sheet cannot be read in xl/drawings/vmlDrawing1.vml, and they have formulas.
+BrNotClosed.xlsx	sheetMoved	REFUSED	Sheet3	The sheet 'Sheet3' was not moved: the controls of a sheet cannot be read in xl/drawings/vmlDrawing1.vml, and they have formulas.
+BrNotClosed.xlsx	sheetRenamed	REFUSED	Sheet1	The sheet 'Sheet1' was not renamed: the controls of a sheet cannot be read in xl/drawings/vmlDrawing1.vml, and they have formulas.
+BrNotClosed.xlsx	sheetRenamed	REFUSED	Sheet2	The sheet 'Sheet2' was not renamed: the controls of a sheet cannot be read in xl/drawings/vmlDrawing1.vml, and they have formulas.
+BrNotClosed.xlsx	sheetRenamed	REFUSED	Sheet3	The sheet 'Sheet3' was not renamed: the controls of a sheet cannot be read in xl/drawings/vmlDrawing1.vml, and they have formulas.
+BrNotClosed.xlsx	tableGrown	NOTHING		
+CVLKRA-KYC_Download_File_Structure_V3.1.xlsx	tableGrown	NOTHING		
+CustomXMLMapping-singleattributenamespace.xlsx	columnsRemoved	REFUSED	Foglio1	The columns B to C of the sheet 'Foglio1' were not removed: the element singleXmlCell of the sheet 'Foglio1' needs the cells B29.
+CustomXMLMapping-singleattributenamespace.xlsx	columnsRemoved	REFUSED	Foglio1	The columns D to E of the sheet 'Foglio1' were not removed: the element singleXmlCell of the sheet 'Foglio1' needs the cells D19.
+CustomXMLMapping-singleattributenamespace.xlsx	columnsRemoved	REFUSED	Foglio1	The columns A to B of the sheet 'Foglio1' were not removed: the element singleXmlCell of the sheet 'Foglio1' needs the cells B29.
+CustomXMLMapping-singleattributenamespace.xlsx	columnsRemoved	REFUSED	Foglio1	The columns C to D of the sheet 'Foglio1' were not removed: the element singleXmlCell of the sheet 'Foglio1' needs the cells D19.
+CustomXMLMapping-singleattributenamespace.xlsx	columnsRemoved	REFUSED	Foglio1	The columns E to F of the sheet 'Foglio1' were not removed: the element singleXmlCell of the sheet 'Foglio1' needs the cells F12.
+CustomXMLMapping-singleattributenamespace.xlsx	tableGrown	NOTHING		
+CustomXMLMappings-complex-type.xlsx	columnsAdded	REFUSED	Foglio1	No column was added before the column H of the sheet 'Foglio1': Excel fills the table 'Tabella1' from another source, which has the same columns.
+CustomXMLMappings-complex-type.xlsx	columnsAdded	REFUSED	Foglio1	No column was added before the column M of the sheet 'Foglio1': Excel fills the table 'Tabella1' from another source, which has the same columns.
+CustomXMLMappings-complex-type.xlsx	columnsAdded	REFUSED	Foglio1	No column was added before the column F of the sheet 'Foglio1': Excel fills the table 'Tabella1' from another source, which has the same columns.
+CustomXMLMappings-complex-type.xlsx	columnsAdded	REFUSED	Foglio1	No column was added before the column K of the sheet 'Foglio1': Excel fills the table 'Tabella1' from another source, which has the same columns.
+CustomXMLMappings-complex-type.xlsx	columnsAdded	REFUSED	Foglio1	No column was added before the column O of the sheet 'Foglio1': Excel fills the table 'Tabella1' from another source, which has the same columns.
+CustomXMLMappings-complex-type.xlsx	columnsRemoved	REFUSED	Foglio1	The columns H to I of the sheet 'Foglio1' were not removed: Excel fills the table 'Tabella1' from another source, which has the same columns.
+CustomXMLMappings-complex-type.xlsx	columnsRemoved	REFUSED	Foglio1	The columns M to N of the sheet 'Foglio1' were not removed: Excel fills the table 'Tabella1' from another source, which has the same columns.
+CustomXMLMappings-complex-type.xlsx	columnsRemoved	REFUSED	Foglio1	The columns F to G of the sheet 'Foglio1' were not removed: Excel fills the table 'Tabella1' from another source, which has the same columns.
+CustomXMLMappings-complex-type.xlsx	columnsRemoved	REFUSED	Foglio1	The columns K to L of the sheet 'Foglio1' were not removed: Excel fills the table 'Tabella1' from another source, which has the same columns.
+CustomXMLMappings-complex-type.xlsx	columnsRemoved	REFUSED	Foglio1	The columns O to P of the sheet 'Foglio1' were not removed: Excel fills the table 'Tabella1' from another source, which has the same columns.
+CustomXMLMappings-complex-type.xlsx	tableGrown	REFUSED	Foglio1	The table 'Tabella1' did not get new rows: Excel fills it from another source.
+CustomXMLMappings-complex-type.xlsx	tableGrown	REFUSED	Foglio2	The table 'Tabella2' did not get new rows: Excel fills it from another source.
+CustomXMLMappings.xlsx	columnsRemoved	REFUSED	Foglio1	The columns B to C of the sheet 'Foglio1' were not removed: the element singleXmlCell of the sheet 'Foglio1' needs the cells B1.
+CustomXMLMappings.xlsx	columnsRemoved	REFUSED	Foglio1	The columns E to F of the sheet 'Foglio1' were not removed: the element singleXmlCell of the sheet 'Foglio1' needs the cells E1.
+CustomXMLMappings.xlsx	columnsRemoved	REFUSED	Foglio1	The columns A to B of the sheet 'Foglio1' were not removed: the element singleXmlCell of the sheet 'Foglio1' needs the cells A1.
+CustomXMLMappings.xlsx	columnsRemoved	REFUSED	Foglio1	The columns D to E of the sheet 'Foglio1' were not removed: the element singleXmlCell of the sheet 'Foglio1' needs the cells D1.
+CustomXMLMappings.xlsx	columnsRemoved	REFUSED	Foglio1	The columns F to G of the sheet 'Foglio1' were not removed: the element singleXmlCell of the sheet 'Foglio1' needs the cells F1.
+CustomXMLMappings.xlsx	rowsRemoved	REFUSED	Foglio1	The rows 1 to 2 of the sheet 'Foglio1' were not removed: the element singleXmlCell of the sheet 'Foglio1' needs the cells A1.
+CustomXMLMappings.xlsx	tableGrown	NOTHING		
+CustomXmlMappings-inverse-order.xlsx	columnsRemoved	REFUSED	Foglio1	The columns B to C of the sheet 'Foglio1' were not removed: the element singleXmlCell of the sheet 'Foglio1' needs the cells B1.
+CustomXmlMappings-inverse-order.xlsx	columnsRemoved	REFUSED	Foglio1	The columns E to F of the sheet 'Foglio1' were not removed: the element singleXmlCell of the sheet 'Foglio1' needs the cells E1.
+CustomXmlMappings-inverse-order.xlsx	columnsRemoved	REFUSED	Foglio1	The columns A to B of the sheet 'Foglio1' were not removed: the element singleXmlCell of the sheet 'Foglio1' needs the cells A1.
+CustomXmlMappings-inverse-order.xlsx	columnsRemoved	REFUSED	Foglio1	The columns D to E of the sheet 'Foglio1' were not removed: the element singleXmlCell of the sheet 'Foglio1' needs the cells D1.
+CustomXmlMappings-inverse-order.xlsx	columnsRemoved	REFUSED	Foglio1	The columns F to G of the sheet 'Foglio1' were not removed: the element singleXmlCell of the sheet 'Foglio1' needs the cells F1.
+CustomXmlMappings-inverse-order.xlsx	rowsRemoved	REFUSED	Foglio1	The rows 1 to 2 of the sheet 'Foglio1' were not removed: the element singleXmlCell of the sheet 'Foglio1' needs the cells A1.
+CustomXmlMappings-inverse-order.xlsx	tableGrown	NOTHING		
+DataTableCities.xlsx	columnsRemoved	REFUSED	Formula	The columns A to B of the sheet 'Formula' were not removed: the formula 'Formula!$B$5' of a chart cannot follow, because cells that it uses are lost or do not move together.
+DataTableCities.xlsx	columnsRemoved	REFUSED	Formula	The columns B to C of the sheet 'Formula' were not removed: the formula 'Formula!$B$5' of a chart cannot follow, because cells that it uses are lost or do not move together.
+DataTableCities.xlsx	rowsRemoved	REFUSED	Formula	The rows 4 to 5 of the sheet 'Formula' were not removed: the formula 'Formula!$B$5' of a chart cannot follow, because cells that it uses are lost or do not move together.
+DataTableCities.xlsx	rowsRemoved	OK	Formula	
+DataTableCities.xlsx	tableGrown	REFUSED	Table	The table 'SmallCity' did not get new rows: new rows would also cross the table 'BigCity', which is beside it.
+DataTableCities.xlsx	tableGrown	REFUSED	Table	The table 'BigCity' did not get new rows: new rows would also cross the table 'SmallCity', which is beside it.
+DataValidationEvaluations.xlsx	rowsAdded	REFUSED	Sheet1	No row was added before the row 11 of the sheet 'Sheet1': the formula I9 of a conditional format or a data validation of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+DataValidationEvaluations.xlsx	rowsAdded	OK	Sheet1	
+DataValidationEvaluations.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 11 to 12 of the sheet 'Sheet1' were not removed: the formula I9 of a conditional format or a data validation of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+DataValidationEvaluations.xlsx	rowsRemoved	OK	Sheet1	
+DataValidationEvaluations.xlsx	sheetMoved	NOTHING		
+DataValidationEvaluations.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+DataValidationListTooLong.xlsx	sheetMoved	NOTHING		
+DataValidationListTooLong.xlsx	sheetRemoved	REFUSED	Sheet0	The sheet 'Sheet0' was not removed: a workbook needs one sheet that is not hidden.
+DataValidationListTooLong.xlsx	tableGrown	NOTHING		
+DataValidations-49244.xlsx	sheetMoved	NOTHING		
+DataValidations-49244.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+DataValidations-49244.xlsx	tableGrown	NOTHING		
+DateFormatNumberTests.xlsx	tableGrown	NOTHING		
+DateFormatTests.xlsx	tableGrown	NOTHING		
+ElapsedFormatTests.xlsx	tableGrown	NOTHING		
+ExcelPivotTableSample.xlsx	columnsRemoved	REFUSED	Tabelle1	The columns B to C of the sheet 'Tabelle1' were not removed: a pivot table counts the cells A1:C4.
+ExcelPivotTableSample.xlsx	columnsRemoved	REFUSED	Tabelle1	The columns E to F of the sheet 'Tabelle1' were not removed: a pivot table counts the columns of the table 'Tabelle1'.
+ExcelPivotTableSample.xlsx	columnsRemoved	REFUSED	Tabelle1	The columns A to B of the sheet 'Tabelle1' were not removed: a pivot table counts the cells A1:C4.
+ExcelPivotTableSample.xlsx	columnsRemoved	REFUSED	Tabelle1	The columns C to D of the sheet 'Tabelle1' were not removed: a pivot table counts the cells A1:C4.
+ExcelPivotTableSample.xlsx	columnsRemoved	REFUSED	Tabelle1	The columns F to G of the sheet 'Tabelle1' were not removed: a pivot table counts the columns of the table 'Tabelle1'.
+ExcelPivotTableSample.xlsx	rowsRemoved	REFUSED	Tabelle1	The rows 1 to 2 of the sheet 'Tabelle1' were not removed: the row 1 holds the headers or the totals of the table 'Tabelle1'.
+ExcelPivotTableSample.xlsx	rowsRemoved	OK	Tabelle1	
+ExcelPivotTableSample.xlsx	sheetRemoved	REFUSED	Tabelle1	The sheet 'Tabelle1' was not removed: a pivot table counts the cells A1:C4.
+ExcelPivotTableSample.xlsx	sheetRemoved	OK	Tabelle2	
+ExcelTables.xlsx	sheetMoved	NOTHING		
+ExcelTables.xlsx	sheetRemoved	REFUSED	ExcelTable	The sheet 'ExcelTable' was not removed: a workbook needs one sheet that is not hidden.
+ExcelWithAttachments.xlsm	sheetRemoved	REFUSED	Страница 1	The sheet 'Страница 1' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+ExcelWithAttachments.xlsm	sheetRemoved	REFUSED	Page 1	The sheet 'Page 1' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+ExcelWithAttachments.xlsm	sheetRemoved	REFUSED	Бетўўў 1	The sheet 'Бетўўў 1' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+ExcelWithAttachments.xlsm	tableGrown	NOTHING		
+Excel_file_with_trash_item.xlsx	sheetMoved	NOTHING		
+Excel_file_with_trash_item.xlsx	sheetRemoved	REFUSED	Teams	The sheet 'Teams' was not removed: a workbook needs one sheet that is not hidden.
+Excel_file_with_trash_item.xlsx	tableGrown	NOTHING		
+FillWithoutColor.xlsx	tableGrown	NOTHING		
+ForShifting.xlsx	columnsRemoved	REFUSED	Sheet1	The columns B to C of the sheet 'Sheet1' were not removed: the formula '100+B1' of the cell F1 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+ForShifting.xlsx	columnsRemoved	OK	Sheet1	
+ForShifting.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: the formula '300+Sheet1!B1' of the cell A1 of the sheet 'Sheet2' uses it.
+ForShifting.xlsx	sheetRemoved	OK	Sheet2	
+ForShifting.xlsx	tableGrown	NOTHING		
+FormatChoiceTests.xlsx	tableGrown	NOTHING		
+FormatConditionTests.xlsx	tableGrown	NOTHING		
+FormatKM.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the formula 'A2' of the cell D2 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+FormatKM.xlsx	columnsRemoved	OK	Sheet1	
+FormatKM.xlsx	tableGrown	NOTHING		
+Formatting.xlsx	tableGrown	NOTHING		
+FormulaEvalTestData_Copy.xlsx	columnsRemoved	REFUSED	EverythingTests	The columns L to M of the sheet 'EverythingTests' were not removed: the formula 'I7-M9' of the cell P79 of the sheet 'EverythingTests' cannot follow, because cells that it uses are lost or do not move together.
+FormulaEvalTestData_Copy.xlsx	columnsRemoved	OK	EverythingTests	
+FormulaEvalTestData_Copy.xlsx	tableGrown	NOTHING		
+FormulaSheetRange.xlsx	tableGrown	NOTHING		
+GeneralFormatTests.xlsx	tableGrown	NOTHING		
+GroupTest.xlsx	sheetMoved	NOTHING		
+GroupTest.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+GroupTest.xlsx	tableGrown	NOTHING		
+HeaderFooterComplexFormats.xlsx	columnsAdded	NOTHING		
+HeaderFooterComplexFormats.xlsx	columnsRemoved	NOTHING		
+HeaderFooterComplexFormats.xlsx	rowsAdded	NOTHING		
+HeaderFooterComplexFormats.xlsx	rowsRemoved	NOTHING		
+HeaderFooterComplexFormats.xlsx	tableGrown	NOTHING		
+HsGetVal.xlsx	tableGrown	NOTHING		
+InlineString.xlsx	sheetMoved	NOTHING		
+InlineString.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+InlineString.xlsx	tableGrown	NOTHING		
+InlineStrings.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the formula 'A2' of the cell D2 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+InlineStrings.xlsx	columnsRemoved	OK	Sheet1	
+InlineStrings.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 2 to 3 of the sheet 'Sheet1' were not removed: the formula 'A4-A$2' of the cell D4 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+InlineStrings.xlsx	rowsRemoved	OK	Sheet1	
+InlineStrings.xlsx	tableGrown	NOTHING		
+Intersection-52111-xssf.xlsx	tableGrown	NOTHING		
+LIBRE_OFFICE-116306-0.xlsx	columnsRemoved	REFUSED	Documents Per Project	The columns AP to AQ of the sheet 'Documents Per Project' were not removed: a pivot table counts the cells A1:DV1048576.
+LIBRE_OFFICE-116306-0.xlsx	columnsRemoved	REFUSED	Documents Per Project	The columns CF to CG of the sheet 'Documents Per Project' were not removed: a pivot table counts the cells A1:DV1048576.
+LIBRE_OFFICE-116306-0.xlsx	columnsRemoved	REFUSED	Documents Per Project	The columns U to V of the sheet 'Documents Per Project' were not removed: a pivot table counts the cells A1:DV1048576.
+LIBRE_OFFICE-116306-0.xlsx	columnsRemoved	REFUSED	Documents Per Project	The columns BK to BL of the sheet 'Documents Per Project' were not removed: a pivot table counts the cells A1:DV1048576.
+LIBRE_OFFICE-116306-0.xlsx	columnsRemoved	REFUSED	Documents Per Project	The columns DA to DB of the sheet 'Documents Per Project' were not removed: a pivot table counts the cells A1:DV1048576.
+LIBRE_OFFICE-116306-0.xlsx	sheetRemoved	REFUSED	Documents Per Project	The sheet 'Documents Per Project' was not removed: a pivot table counts the cells A1:DV1048576.
+LIBRE_OFFICE-116306-0.xlsx	sheetRemoved	OK	Documents Analysis	
+LIBRE_OFFICE-116306-0.xlsx	tableGrown	NOTHING		
+LIBRE_OFFICE-128382-0.xlsx	columnsRemoved	REFUSED	Basic features	The columns B to C of the sheet 'Basic features' were not removed: a pivot table counts the columns of the table 'Таблица1'.
+LIBRE_OFFICE-128382-0.xlsx	columnsRemoved	REFUSED	Basic features	The columns E to F of the sheet 'Basic features' were not removed: a pivot table counts the columns of the table 'Таблица1'.
+LIBRE_OFFICE-128382-0.xlsx	columnsRemoved	REFUSED	Basic features	The columns A to B of the sheet 'Basic features' were not removed: a pivot table counts the columns of the table 'Таблица1'.
+LIBRE_OFFICE-128382-0.xlsx	columnsRemoved	REFUSED	Basic features	The columns D to E of the sheet 'Basic features' were not removed: a pivot table counts the columns of the table 'Таблица1'.
+LIBRE_OFFICE-128382-0.xlsx	columnsRemoved	OK	Basic features	
+MalformedSSTCount.xlsx	sheetMoved	NOTHING		
+MalformedSSTCount.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+MalformedSSTCount.xlsx	tableGrown	NOTHING		
+MatrixFormulaEvalTestData.xlsx	columnsAdded	REFUSED	Sheet1	No column was added before the column F of the sheet 'Sheet1': the columns cross the array formula of E130:F131.
+MatrixFormulaEvalTestData.xlsx	columnsAdded	OK	Sheet1	
+MatrixFormulaEvalTestData.xlsx	columnsRemoved	REFUSED	Sheet1	The columns F to G of the sheet 'Sheet1' were not removed: the columns cross the array formula of E130:F131.
+MatrixFormulaEvalTestData.xlsx	columnsRemoved	OK	Sheet1	
+MatrixFormulaEvalTestData.xlsx	rowsAdded	REFUSED	Sheet1	No row was added before the row 44 of the sheet 'Sheet1': the rows cross the array formula of H42:J44.
+MatrixFormulaEvalTestData.xlsx	rowsAdded	OK	Sheet1	
+MatrixFormulaEvalTestData.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 44 to 45 of the sheet 'Sheet1' were not removed: the rows cross the array formula of H42:J44.
+MatrixFormulaEvalTestData.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 94 to 95 of the sheet 'Sheet1' were not removed: the rows cross the array formula of H94:J96.
+MatrixFormulaEvalTestData.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 22 to 23 of the sheet 'Sheet1' were not removed: the rows cross the array formula of H22:J24.
+MatrixFormulaEvalTestData.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 68 to 69 of the sheet 'Sheet1' were not removed: the rows cross the array formula of H66:J68.
+MatrixFormulaEvalTestData.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 116 to 117 of the sheet 'Sheet1' were not removed: the rows cross the array formula of H114:J116.
+MatrixFormulaEvalTestData.xlsx	sheetMoved	NOTHING		
+MatrixFormulaEvalTestData.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+MatrixFormulaEvalTestData.xlsx	tableGrown	NOTHING		
+NewStyleConditionalFormattings.xlsx	rowsRemoved	REFUSED	CF	The rows 5 to 6 of the sheet 'CF' were not removed: the formula $T$5 of a conditional format or a data validation of the sheet 'CF' cannot follow, because cells that it uses are lost or do not move together.
+NewStyleConditionalFormattings.xlsx	rowsRemoved	OK	CF	
+NewStyleConditionalFormattings.xlsx	sheetMoved	NOTHING		
+NewStyleConditionalFormattings.xlsx	sheetRemoved	REFUSED	CF	The sheet 'CF' was not removed: a workbook needs one sheet that is not hidden.
+NewStyleConditionalFormattings.xlsx	tableGrown	NOTHING		
+NewlineInFormulas.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 3 to 4 of the sheet 'Sheet1' were not removed: the formula 'B3 +B4' of the cell B5 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+NewlineInFormulas.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 6 to 7 of the sheet 'Sheet1' were not removed: the formula 'B6 +B7' of the cell B8 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+NewlineInFormulas.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 1 to 2 of the sheet 'Sheet1' were not removed: the formula 'B1 +B2' of the cell B3 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+NewlineInFormulas.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 5 to 6 of the sheet 'Sheet1' were not removed: the formula 'B5 +B6' of the cell B7 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+NewlineInFormulas.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 8 to 9 of the sheet 'Sheet1' were not removed: the formula 'B8 +B9' of the cell B10 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+NewlineInFormulas.xlsx	tableGrown	NOTHING		
+NumberFormatApproxTests.xlsx	tableGrown	NOTHING		
+NumberFormatTests.xlsx	tableGrown	NOTHING		
+RepeatingRowsCols.xlsx	tableGrown	NOTHING		
+SampleSS.strict.xlsx	tableGrown	NOTHING		
+SampleSS.xlsx	tableGrown	NOTHING		
+SheetTabColors.xlsx	columnsAdded	NOTHING		
+SheetTabColors.xlsx	columnsRemoved	NOTHING		
+SheetTabColors.xlsx	rowsAdded	NOTHING		
+SheetTabColors.xlsx	rowsRemoved	NOTHING		
+SheetTabColors.xlsx	tableGrown	NOTHING		
+ShrinkToFit.xlsx	tableGrown	NOTHING		
+SimpleMacro.xlsm	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+SimpleMacro.xlsm	sheetRemoved	REFUSED	Sheet2	The sheet 'Sheet2' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+SimpleMacro.xlsm	sheetRemoved	REFUSED	Sheet3	The sheet 'Sheet3' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+SimpleMacro.xlsm	tableGrown	NOTHING		
+SimpleMultiCell.xlsx	tableGrown	NOTHING		
+SimpleNormal.xlsx	tableGrown	NOTHING		
+SimpleScatterChart.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$B$1' of a chart cannot follow, because cells that it uses are lost or do not move together.
+SimpleScatterChart.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 1 to 2 of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$B$1' of a chart cannot follow, because cells that it uses are lost or do not move together.
+SimpleScatterChart.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 2 to 3 of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$A$2:$A$3' of a chart cannot follow, because cells that it uses are lost or do not move together.
+SimpleScatterChart.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: the formula 'Sheet1!$B$1' of a chart uses it.
+SimpleScatterChart.xlsx	sheetRemoved	OK	Chart1	
+SimpleScatterChart.xlsx	tableGrown	NOTHING		
+SimpleStrict.xlsx	tableGrown	NOTHING		
+SimpleWithComments.xlsx	tableGrown	NOTHING		
+SingleCellTable.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the table 'Table3' would have no columns left.
+SingleCellTable.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 2 to 3 of the sheet 'Sheet1' were not removed: the table 'Table3' would have no rows left.
+SingleCellTable.xlsx	sheetMoved	NOTHING		
+SingleCellTable.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+SingleCellTable.xlsx	tableGrown	REFUSED	Sheet1	The table 'Table3' did not get new rows: it has only one cell.
+StructuredRefs-lots-with-lookups.xlsx	rowsRemoved	REFUSED	Profile	The rows 12 to 13 of the sheet 'Profile' were not removed: the formula 'IF(P11>(1.5*AVERAGE(P10,P12)),AVERAGE(P10,P12),P11)' of the cell Q11 of the sheet 'Profile' cannot follow, because cells that it uses are lost or do not move together.
+StructuredRefs-lots-with-lookups.xlsx	rowsRemoved	OK	Profile	
+StructuredRefs-lots-with-lookups.xlsx	tableGrown	REFUSED	Query	The table 'Table_Query_from_RDS24' did not get new rows: Excel fills it from another source.
+StructuredRefs-lots-with-lookups.xlsx	tableGrown	REFUSED	query2	The table 'Table_Query_from_RDS2' did not get new rows: Excel fills it from another source.
+StructuredRefs-lots-with-lookups.xlsx	tableGrown	REFUSED	query2	The table 'Table_Query_from_RDS' did not get new rows: Excel fills it from another source.
+Tables.xlsx	tableGrown	NOTHING		
+TablesWithDifferentHeaders.xlsx	columnsRemoved	REFUSED	IntHeaders	The columns A to B of the sheet 'IntHeaders' were not removed: the table 'Table1' would have no columns left.
+TablesWithDifferentHeaders.xlsx	rowsRemoved	REFUSED	IntHeaders	The rows 1 to 2 of the sheet 'IntHeaders' were not removed: the row 1 holds the headers or the totals of the table 'Table1'.
+TestShiftRowSharedFormula.xlsx	sheetMoved	NOTHING		
+TestShiftRowSharedFormula.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+TestShiftRowSharedFormula.xlsx	tableGrown	NOTHING		
+TextFormatTests.xlsx	tableGrown	NOTHING		
+Themes.xlsx	sheetMoved	NOTHING		
+Themes.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+Themes.xlsx	tableGrown	NOTHING		
+Themes2.xlsx	sheetMoved	NOTHING		
+Themes2.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+Themes2.xlsx	tableGrown	NOTHING		
+TwoSheetsNoneHidden.xlsx	tableGrown	NOTHING		
+TwoSheetsOneHidden.xlsx	tableGrown	NOTHING		
+VLookupFullColumn.xlsx	tableGrown	NOTHING		
+ValueFunctionOfBlank.xlsx	sheetMoved	NOTHING		
+ValueFunctionOfBlank.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+ValueFunctionOfBlank.xlsx	tableGrown	NOTHING		
+WidthsAndHeights.xlsx	sheetMoved	NOTHING		
+WidthsAndHeights.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+WidthsAndHeights.xlsx	tableGrown	NOTHING		
+WithChart.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$A$1:$A$6' of a chart cannot follow, because cells that it uses are lost or do not move together.
+WithChart.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: the formula 'Sheet1!$A$1:$A$6' of a chart uses it.
+WithChart.xlsx	sheetRemoved	OK	Sheet2	
+WithChart.xlsx	tableGrown	NOTHING		
+WithChartSheet.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: a pivot table counts the cells A1:D13.
+WithChartSheet.xlsx	columnsRemoved	REFUSED	Sheet1	The columns C to D of the sheet 'Sheet1' were not removed: a pivot table counts the cells A1:D13.
+WithChartSheet.xlsx	columnsRemoved	REFUSED	Sheet1	The columns B to C of the sheet 'Sheet1' were not removed: a pivot table counts the cells A1:D13.
+WithChartSheet.xlsx	columnsRemoved	REFUSED	Sheet1	The columns D to E of the sheet 'Sheet1' were not removed: a pivot table counts the cells A1:D13.
+WithChartSheet.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a pivot table counts the cells A1:D13.
+WithChartSheet.xlsx	sheetRemoved	OK	Sheet6	
+WithChartSheet.xlsx	tableGrown	NOTHING		
+WithConditionalFormatting.xlsx	tableGrown	NOTHING		
+WithDrawing.xlsx	columnsAdded	NOTHING		
+WithDrawing.xlsx	columnsRemoved	NOTHING		
+WithDrawing.xlsx	rowsAdded	NOTHING		
+WithDrawing.xlsx	rowsRemoved	NOTHING		
+WithDrawing.xlsx	tableGrown	NOTHING		
+WithEmbeded.xlsx	tableGrown	NOTHING		
+WithMoreVariousData.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$A$2:$A$7' of the name 'AllANumbers' cannot follow, because cells that it uses are lost or do not move together.
+WithMoreVariousData.xlsx	columnsRemoved	REFUSED	Sheet1	The columns B to C of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$B$2:$B$7' of the name 'AllBStrings' cannot follow, because cells that it uses are lost or do not move together.
+WithMoreVariousData.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: the formula 'Sheet1!$A$2:$A$7' of the name 'AllANumbers' uses it.
+WithMoreVariousData.xlsx	sheetRemoved	OK	Sheet2	
+WithMoreVariousData.xlsx	tableGrown	NOTHING		
+WithTable.xlsx	columnsRemoved	REFUSED	Foglio1	The columns A to B of the sheet 'Foglio1' were not removed: the table 'Tabella1' would have no columns left.
+WithTable.xlsx	rowsRemoved	REFUSED	Foglio1	The rows 1 to 2 of the sheet 'Foglio1' were not removed: the row 1 holds the headers or the totals of the table 'Tabella1'.
+WithTextBox.xlsx	columnsAdded	NOTHING		
+WithTextBox.xlsx	columnsRemoved	NOTHING		
+WithTextBox.xlsx	rowsAdded	NOTHING		
+WithTextBox.xlsx	rowsRemoved	NOTHING		
+WithTextBox.xlsx	tableGrown	NOTHING		
+WithTextBox2.xlsx	columnsAdded	NOTHING		
+WithTextBox2.xlsx	columnsRemoved	NOTHING		
+WithTextBox2.xlsx	rowsAdded	NOTHING		
+WithTextBox2.xlsx	rowsRemoved	NOTHING		
+WithTextBox2.xlsx	tableGrown	NOTHING		
+WithThreeCharts.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$A$1:$A$6' of a chart cannot follow, because cells that it uses are lost or do not move together.
+WithThreeCharts.xlsx	columnsRemoved	REFUSED	Sheet1	The columns B to C of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$B$1:$B$6' of a chart cannot follow, because cells that it uses are lost or do not move together.
+WithThreeCharts.xlsx	columnsRemoved	REFUSED	Sheet1	The columns D to E of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$D$1:$E$6' of the name 'ChartRange2' cannot follow, because cells that it uses are lost or do not move together.
+WithThreeCharts.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: the formula 'Sheet1!$D$1:$E$6' of the name 'ChartRange2' uses it.
+WithThreeCharts.xlsx	sheetRemoved	OK	Sheet2	
+WithThreeCharts.xlsx	tableGrown	NOTHING		
+WithTwoCharts.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$A$1:$A$6' of a chart cannot follow, because cells that it uses are lost or do not move together.
+WithTwoCharts.xlsx	columnsRemoved	REFUSED	Sheet1	The columns B to C of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$B$1:$B$6' of a chart cannot follow, because cells that it uses are lost or do not move together.
+WithTwoCharts.xlsx	columnsRemoved	REFUSED	Sheet1	The columns D to E of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$D$1:$E$6' of the name 'ChartRange2' cannot follow, because cells that it uses are lost or do not move together.
+WithTwoCharts.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: the formula 'Sheet1!$D$1:$E$6' of the name 'ChartRange2' uses it.
+WithTwoCharts.xlsx	sheetRemoved	OK	Sheet2	
+WithTwoCharts.xlsx	tableGrown	NOTHING		
+WithVariousData.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$A$2:$A$7' of the name 'AllANumbers' cannot follow, because cells that it uses are lost or do not move together.
+WithVariousData.xlsx	columnsRemoved	REFUSED	Sheet1	The columns B to C of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$B$2:$B$7' of the name 'AllBStrings' cannot follow, because cells that it uses are lost or do not move together.
+WithVariousData.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: the formula 'Sheet1!$A$2:$A$7' of the name 'AllANumbers' uses it.
+WithVariousData.xlsx	sheetRemoved	OK	Sheet2	
+WithVariousData.xlsx	tableGrown	NOTHING		
+XSSFSheet.copyRows.xlsx	columnsRemoved	REFUSED	Sheet1	The columns F to G of the sheet 'Sheet1' were not removed: the formula 'G2&" "&G3' of the cell L2 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+XSSFSheet.copyRows.xlsx	columnsRemoved	OK	Sheet1	
+XSSFSheet.copyRows.xlsx	sheetMoved	NOTHING		
+XSSFSheet.copyRows.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+XSSFSheet.copyRows.xlsx	tableGrown	NOTHING		
+absolute-anchor-over-empty-sheet.xlsx	columnsAdded	NOTHING		
+absolute-anchor-over-empty-sheet.xlsx	columnsRemoved	NOTHING		
+absolute-anchor-over-empty-sheet.xlsx	sheetMoved	NOTHING		
+absolute-anchor-over-empty-sheet.xlsx	sheetRemoved	REFUSED	picture	The sheet 'picture' was not removed: a workbook needs one sheet that is not hidden.
+absolute-anchor-over-empty-sheet.xlsx	tableGrown	NOTHING		
+atp.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 2 to 3 of the sheet 'Sheet1' were not removed: the formula 'IMLN(B2)' of the cell B6 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+atp.xlsx	rowsRemoved	OK	Sheet1	
+atp.xlsx	sheetMoved	NOTHING		
+atp.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+atp.xlsx	tableGrown	NOTHING		
+bug54803.xlsx	tableGrown	NOTHING		
+bug60848_sumproduct_unary_minus.xlsx	sheetMoved	NOTHING		
+bug60848_sumproduct_unary_minus.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+bug60848_sumproduct_unary_minus.xlsx	tableGrown	NOTHING		
+bug60858.xlsx	sheetMoved	NOTHING		
+bug60858.xlsx	sheetRemoved	REFUSED	Arbeitszeitcheck_2.3	The sheet 'Arbeitszeitcheck_2.3' was not removed: a workbook needs one sheet that is not hidden.
+bug60858.xlsx	tableGrown	NOTHING		
+bug62181.xlsx	sheetMoved	NOTHING		
+bug62181.xlsx	sheetRemoved	REFUSED	List 2	The sheet 'List 2' was not removed: a workbook needs one sheet that is not hidden.
+bug62181.xlsx	tableGrown	NOTHING		
+bug63189.xlsx	tableGrown	NOTHING		
+bug64512_embed.xlsx	columnsAdded	NOTHING		
+bug64512_embed.xlsx	columnsRemoved	NOTHING		
+bug64512_embed.xlsx	rowsAdded	NOTHING		
+bug64512_embed.xlsx	rowsRemoved	NOTHING		
+bug64512_embed.xlsx	sheetMoved	NOTHING		
+bug64512_embed.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+bug64512_embed.xlsx	tableGrown	NOTHING		
+bug65306.xlsx	sheetMoved	NOTHING		
+bug65306.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+bug65306.xlsx	tableGrown	NOTHING		
+bug65464.xlsx	sheetMoved	NOTHING		
+bug65464.xlsx	sheetRemoved	REFUSED	SheetWithSharedFormula	The sheet 'SheetWithSharedFormula' was not removed: a workbook needs one sheet that is not hidden.
+bug65464.xlsx	tableGrown	NOTHING		
+bug66215.xlsx	columnsRemoved	REFUSED	Tabelle2	The columns B to C of the sheet 'Tabelle2' were not removed: the formula 'Tabelle1[[#This Row],[Quantity]]*Tabelle1[[#This Row],[Amount]]' of the cell E4 of the sheet 'Tabelle2' cannot follow, because cells that it uses are lost or do not move together.
+bug66215.xlsx	columnsRemoved	REFUSED	Tabelle2	The columns D to E of the sheet 'Tabelle2' were not removed: the formula 'Tabelle1[[#This Row],[Total]]/Tabelle1[[#Totals],[Total]]' of the cell F4 of the sheet 'Tabelle2' cannot follow, because cells that it uses are lost or do not move together.
+bug66215.xlsx	columnsRemoved	REFUSED	Tabelle2	The columns C to D of the sheet 'Tabelle2' were not removed: the formula 'Tabelle1[[#This Row],[Quantity]]*Tabelle1[[#This Row],[Amount]]' of the cell E4 of the sheet 'Tabelle2' cannot follow, because cells that it uses are lost or do not move together.
+bug66215.xlsx	columnsRemoved	OK	Tabelle2	
+bug66215.xlsx	rowsRemoved	REFUSED	Tabelle2	The rows 3 to 4 of the sheet 'Tabelle2' were not removed: the row 3 holds the headers or the totals of the table 'Tabelle1'.
+bug66215.xlsx	rowsRemoved	OK	Tabelle2	
+bug66215.xlsx	sheetMoved	NOTHING		
+bug66215.xlsx	sheetRemoved	REFUSED	Tabelle2	The sheet 'Tabelle2' was not removed: a workbook needs one sheet that is not hidden.
+bug66675.xlsx	tableGrown	NOTHING		
+bug66827.xlsx	columnsRemoved	REFUSED	Main	The columns A to B of the sheet 'Main' were not removed: the formula 'Main!$A$1:$B$63635' of the name '_xlnm._FilterDatabase' cannot follow, because cells that it uses are lost or do not move together.
+bug66827.xlsx	sheetMoved	NOTHING		
+bug66827.xlsx	sheetRemoved	REFUSED	Main	The sheet 'Main' was not removed: a workbook needs one sheet that is not hidden.
+bug66827.xlsx	tableGrown	NOTHING		
+bug67784.xlsx	sheetMoved	NOTHING		
+bug67784.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+bug67784.xlsx	tableGrown	NOTHING		
+bug69769.xlsx	sheetMoved	NOTHING		
+bug69769.xlsx	sheetRemoved	REFUSED	Tabelle1	The sheet 'Tabelle1' was not removed: a workbook needs one sheet that is not hidden.
+bug69769.xlsx	tableGrown	NOTHING		
+bug69812.xlsx	sheetMoved	NOTHING		
+bug69812.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+bug69812.xlsx	tableGrown	NOTHING		
+bug70146.xlsx	sheetMoved	NOTHING		
+bug70146.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+bug70146.xlsx	tableGrown	NOTHING		
+chartTitle_noTitle.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$A$1:$A$4' of a chart cannot follow, because cells that it uses are lost or do not move together.
+chartTitle_noTitle.xlsx	sheetMoved	NOTHING		
+chartTitle_noTitle.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+chartTitle_noTitle.xlsx	tableGrown	NOTHING		
+chartTitle_withTitle.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$A$1:$A$4' of a chart cannot follow, because cells that it uses are lost or do not move together.
+chartTitle_withTitle.xlsx	sheetMoved	NOTHING		
+chartTitle_withTitle.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+chartTitle_withTitle.xlsx	tableGrown	NOTHING		
+chartTitle_withTitleFormula.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$A$1:$A$4' of a chart cannot follow, because cells that it uses are lost or do not move together.
+chartTitle_withTitleFormula.xlsx	columnsRemoved	REFUSED	Sheet1	The columns B to C of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$B$1:$B$4' of a chart cannot follow, because cells that it uses are lost or do not move together.
+chartTitle_withTitleFormula.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 1 to 2 of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$E$1' of a chart cannot follow, because cells that it uses are lost or do not move together.
+chartTitle_withTitleFormula.xlsx	rowsRemoved	OK	Sheet1	
+chartTitle_withTitleFormula.xlsx	sheetMoved	NOTHING		
+chartTitle_withTitleFormula.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+chartTitle_withTitleFormula.xlsx	tableGrown	NOTHING		
+chart_sheet.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$A$1' of a chart cannot follow, because cells that it uses are lost or do not move together.
+chart_sheet.xlsx	columnsRemoved	OK	Sheet1	
+chart_sheet.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 1 to 2 of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$A$1' of a chart cannot follow, because cells that it uses are lost or do not move together.
+chart_sheet.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: the formula 'Sheet1!$A$1' of a chart uses it.
+chart_sheet.xlsx	sheetRemoved	OK	Sheet2	
+chart_sheet.xlsx	tableGrown	NOTHING		
+clone_sheet.xlsx	columnsRemoved	REFUSED	Arkusz1	The columns G to H of the sheet 'Arkusz1' were not removed: the formula 'Arkusz1!$H$4' of a chart cannot follow, because cells that it uses are lost or do not move together.
+clone_sheet.xlsx	columnsRemoved	OK	Arkusz1	
+clone_sheet.xlsx	tableGrown	NOTHING		
+clusterfuzz-testcase-minimized-POIFuzzer-5040805309710336.xlsx	columnsAdded	UNREADABLE		The ZIP archive is damaged: the member docProps/core.xml is not where the directory says.
+clusterfuzz-testcase-minimized-POIFuzzer-5040805309710336.xlsx	columnsRemoved	UNREADABLE		The ZIP archive is damaged: the member docProps/core.xml is not where the directory says.
+clusterfuzz-testcase-minimized-POIFuzzer-5040805309710336.xlsx	rowsAdded	UNREADABLE		The ZIP archive is damaged: the member docProps/core.xml is not where the directory says.
+clusterfuzz-testcase-minimized-POIFuzzer-5040805309710336.xlsx	rowsRemoved	UNREADABLE		The ZIP archive is damaged: the member docProps/core.xml is not where the directory says.
+clusterfuzz-testcase-minimized-POIFuzzer-5040805309710336.xlsx	sheetAdded	UNREADABLE		The ZIP archive is damaged: the member docProps/core.xml is not where the directory says.
+clusterfuzz-testcase-minimized-POIFuzzer-5040805309710336.xlsx	sheetMoved	UNREADABLE		The ZIP archive is damaged: the member docProps/core.xml is not where the directory says.
+clusterfuzz-testcase-minimized-POIFuzzer-5040805309710336.xlsx	sheetRemoved	UNREADABLE		The ZIP archive is damaged: the member docProps/core.xml is not where the directory says.
+clusterfuzz-testcase-minimized-POIFuzzer-5040805309710336.xlsx	sheetRenamed	UNREADABLE		The ZIP archive is damaged: the member docProps/core.xml is not where the directory says.
+clusterfuzz-testcase-minimized-POIFuzzer-5040805309710336.xlsx	tableGrown	UNREADABLE		The ZIP archive is damaged: the member docProps/core.xml is not where the directory says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-4828727001088000.xlsx	columnsAdded	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-4828727001088000.xlsx	columnsRemoved	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-4828727001088000.xlsx	rowsAdded	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-4828727001088000.xlsx	rowsRemoved	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-4828727001088000.xlsx	sheetAdded	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-4828727001088000.xlsx	sheetMoved	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-4828727001088000.xlsx	sheetRemoved	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-4828727001088000.xlsx	sheetRenamed	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-4828727001088000.xlsx	tableGrown	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5089447305609216.xlsx	columnsAdded	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5089447305609216.xlsx	columnsRemoved	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5089447305609216.xlsx	rowsAdded	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5089447305609216.xlsx	rowsRemoved	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5089447305609216.xlsx	sheetAdded	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5089447305609216.xlsx	sheetMoved	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5089447305609216.xlsx	sheetRemoved	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5089447305609216.xlsx	sheetRenamed	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5089447305609216.xlsx	tableGrown	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5185049589579776.xlsx	columnsAdded	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5185049589579776.xlsx	columnsRemoved	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5185049589579776.xlsx	rowsAdded	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5185049589579776.xlsx	rowsRemoved	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5185049589579776.xlsx	sheetAdded	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5185049589579776.xlsx	sheetMoved	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5185049589579776.xlsx	sheetRemoved	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5185049589579776.xlsx	sheetRenamed	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5185049589579776.xlsx	tableGrown	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5265527465181184.xlsx	columnsAdded	UNREADABLE		The ZIP archive is damaged: the member xl/charts/chart1.xml is not where the directory says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5265527465181184.xlsx	columnsRemoved	UNREADABLE		The ZIP archive is damaged: the member xl/charts/chart1.xml is not where the directory says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5265527465181184.xlsx	rowsAdded	UNREADABLE		The ZIP archive is damaged: the member xl/charts/chart1.xml is not where the directory says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5265527465181184.xlsx	rowsRemoved	UNREADABLE		The ZIP archive is damaged: the member xl/charts/chart1.xml is not where the directory says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5265527465181184.xlsx	sheetAdded	UNREADABLE		The ZIP archive is damaged: the member xl/charts/chart1.xml is not where the directory says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5265527465181184.xlsx	sheetMoved	UNREADABLE		The ZIP archive is damaged: the member xl/charts/chart1.xml is not where the directory says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5265527465181184.xlsx	sheetRemoved	UNREADABLE		The ZIP archive is damaged: the member xl/charts/chart1.xml is not where the directory says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5265527465181184.xlsx	sheetRenamed	UNREADABLE		The ZIP archive is damaged: the member xl/charts/chart1.xml is not where the directory says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5265527465181184.xlsx	tableGrown	UNREADABLE		The ZIP archive is damaged: the member xl/charts/chart1.xml is not where the directory says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5937385319563264.xlsx	columnsAdded	UNREADABLE		The part xl/worksheets/sheet8.xml is damaged: its bytes do not have the size or the checksum that the archive gives.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5937385319563264.xlsx	columnsRemoved	UNREADABLE		The part xl/worksheets/sheet8.xml is damaged: its bytes do not have the size or the checksum that the archive gives.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5937385319563264.xlsx	rowsAdded	UNREADABLE		The part xl/worksheets/sheet8.xml is damaged: its bytes do not have the size or the checksum that the archive gives.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5937385319563264.xlsx	rowsRemoved	UNREADABLE		The part xl/worksheets/sheet8.xml is damaged: its bytes do not have the size or the checksum that the archive gives.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5937385319563264.xlsx	sheetAdded	UNREADABLE		The part xl/worksheets/sheet8.xml is damaged: its bytes do not have the size or the checksum that the archive gives.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5937385319563264.xlsx	sheetMoved	UNREADABLE		The part xl/worksheets/sheet8.xml is damaged: its bytes do not have the size or the checksum that the archive gives.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5937385319563264.xlsx	sheetRemoved	UNREADABLE		The part xl/worksheets/sheet8.xml is damaged: its bytes do not have the size or the checksum that the archive gives.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5937385319563264.xlsx	sheetRenamed	UNREADABLE		The part xl/worksheets/sheet8.xml is damaged: its bytes do not have the size or the checksum that the archive gives.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-5937385319563264.xlsx	tableGrown	NOTHING		
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-6123461607817216.xlsx	columnsAdded	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-6123461607817216.xlsx	columnsRemoved	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-6123461607817216.xlsx	rowsAdded	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-6123461607817216.xlsx	rowsRemoved	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-6123461607817216.xlsx	sheetAdded	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-6123461607817216.xlsx	sheetMoved	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-6123461607817216.xlsx	sheetRemoved	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-6123461607817216.xlsx	sheetRenamed	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-6123461607817216.xlsx	tableGrown	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-6419366255919104.xlsx	columnsAdded	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-6419366255919104.xlsx	columnsRemoved	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-6419366255919104.xlsx	rowsAdded	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-6419366255919104.xlsx	rowsRemoved	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-6419366255919104.xlsx	sheetAdded	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-6419366255919104.xlsx	sheetMoved	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-6419366255919104.xlsx	sheetRemoved	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-6419366255919104.xlsx	sheetRenamed	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-6419366255919104.xlsx	tableGrown	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-6448258963341312.xlsx	columnsAdded	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-6448258963341312.xlsx	columnsRemoved	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-6448258963341312.xlsx	rowsAdded	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-6448258963341312.xlsx	rowsRemoved	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-6448258963341312.xlsx	sheetAdded	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-6448258963341312.xlsx	sheetMoved	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-6448258963341312.xlsx	sheetRemoved	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-6448258963341312.xlsx	sheetRenamed	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-POIXSSFFuzzer-6448258963341312.xlsx	tableGrown	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-5025401116950528.xlsx	columnsAdded	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-5025401116950528.xlsx	columnsRemoved	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-5025401116950528.xlsx	rowsAdded	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-5025401116950528.xlsx	rowsRemoved	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-5025401116950528.xlsx	sheetAdded	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-5025401116950528.xlsx	sheetMoved	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-5025401116950528.xlsx	sheetRemoved	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-5025401116950528.xlsx	sheetRenamed	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-5025401116950528.xlsx	tableGrown	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-5542865479270400.xlsx	columnsAdded	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-5542865479270400.xlsx	columnsRemoved	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-5542865479270400.xlsx	rowsAdded	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-5542865479270400.xlsx	rowsRemoved	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-5542865479270400.xlsx	sheetAdded	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-5542865479270400.xlsx	sheetMoved	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-5542865479270400.xlsx	sheetRemoved	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-5542865479270400.xlsx	sheetRenamed	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-5542865479270400.xlsx	tableGrown	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-5636439151607808.xlsx	columnsAdded	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-5636439151607808.xlsx	columnsRemoved	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-5636439151607808.xlsx	rowsAdded	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-5636439151607808.xlsx	rowsRemoved	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-5636439151607808.xlsx	sheetAdded	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-5636439151607808.xlsx	sheetMoved	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-5636439151607808.xlsx	sheetRemoved	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-5636439151607808.xlsx	sheetRenamed	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-5636439151607808.xlsx	tableGrown	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-6504225896792064.xlsx	columnsAdded	UNREADABLE		The ZIP archive is damaged: the member xl/worksheets/sheet2.xmlP is not where the directory says.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-6504225896792064.xlsx	columnsRemoved	UNREADABLE		The ZIP archive is damaged: the member xl/worksheets/sheet2.xmlP is not where the directory says.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-6504225896792064.xlsx	rowsAdded	UNREADABLE		The ZIP archive is damaged: the member xl/worksheets/sheet2.xmlP is not where the directory says.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-6504225896792064.xlsx	rowsRemoved	UNREADABLE		The ZIP archive is damaged: the member xl/worksheets/sheet2.xmlP is not where the directory says.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-6504225896792064.xlsx	sheetAdded	UNREADABLE		The ZIP archive is damaged: the member xl/worksheets/sheet2.xmlP is not where the directory says.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-6504225896792064.xlsx	sheetMoved	UNREADABLE		The ZIP archive is damaged: the member xl/worksheets/sheet2.xmlP is not where the directory says.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-6504225896792064.xlsx	sheetRemoved	UNREADABLE		The ZIP archive is damaged: the member xl/worksheets/sheet2.xmlP is not where the directory says.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-6504225896792064.xlsx	sheetRenamed	UNREADABLE		The ZIP archive is damaged: the member xl/worksheets/sheet2.xmlP is not where the directory says.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-6504225896792064.xlsx	tableGrown	UNREADABLE		The ZIP archive is damaged: the member xl/worksheets/sheet2.xmlP is not where the directory says.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-6594557414080512.xlsx	columnsAdded	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-6594557414080512.xlsx	columnsRemoved	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-6594557414080512.xlsx	rowsAdded	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-6594557414080512.xlsx	rowsRemoved	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-6594557414080512.xlsx	sheetAdded	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-6594557414080512.xlsx	sheetMoved	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-6594557414080512.xlsx	sheetRemoved	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-6594557414080512.xlsx	sheetRenamed	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+clusterfuzz-testcase-minimized-XLSX2CSVFuzzer-6594557414080512.xlsx	tableGrown	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+commentTest.xlsx	sheetMoved	NOTHING		
+commentTest.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+commentTest.xlsx	tableGrown	NOTHING		
+comments.xlsx	tableGrown	NOTHING		
+conditional_formatting_cell_is.xlsx	tableGrown	NOTHING		
+conditional_formatting_multiple_ranges.xlsx	columnsAdded	REFUSED	Sheet1	No column was added before the column B of the sheet 'Sheet1': the formula B2 of a conditional format or a data validation of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+conditional_formatting_multiple_ranges.xlsx	columnsAdded	REFUSED	Sheet1	No column was added before the column E of the sheet 'Sheet1': the formula B2 of a conditional format or a data validation of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+conditional_formatting_multiple_ranges.xlsx	columnsAdded	OK	Sheet1	
+conditional_formatting_multiple_ranges.xlsx	columnsRemoved	REFUSED	Sheet1	The columns B to C of the sheet 'Sheet1' were not removed: the formula B2 of a conditional format or a data validation of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+conditional_formatting_multiple_ranges.xlsx	columnsRemoved	REFUSED	Sheet1	The columns E to F of the sheet 'Sheet1' were not removed: the formula B2 of a conditional format or a data validation of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+conditional_formatting_multiple_ranges.xlsx	columnsRemoved	OK	Sheet1	
+conditional_formatting_multiple_ranges.xlsx	rowsAdded	REFUSED	Sheet1	No row was added before the row 2 of the sheet 'Sheet1': the formula B2 of a conditional format or a data validation of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+conditional_formatting_multiple_ranges.xlsx	rowsAdded	REFUSED	Sheet1	No row was added before the row 4 of the sheet 'Sheet1': the formula B2 of a conditional format or a data validation of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+conditional_formatting_multiple_ranges.xlsx	rowsAdded	OK	Sheet1	
+conditional_formatting_multiple_ranges.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 2 to 3 of the sheet 'Sheet1' were not removed: the formula B2 of a conditional format or a data validation of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+conditional_formatting_multiple_ranges.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 4 to 5 of the sheet 'Sheet1' were not removed: the formula B2 of a conditional format or a data validation of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+conditional_formatting_multiple_ranges.xlsx	rowsRemoved	OK	Sheet1	
+conditional_formatting_multiple_ranges.xlsx	sheetMoved	NOTHING		
+conditional_formatting_multiple_ranges.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+conditional_formatting_multiple_ranges.xlsx	tableGrown	NOTHING		
+conditional_formatting_with_formula_on_second_sheet.xlsx	tableGrown	NOTHING		
+craftonhills.edu_programreview_report.aspx_goalpriorityreport_0011d159-1eeb-4b63-8833-867b0926e5f3.xlsx	rowsRemoved	REFUSED	Report	The rows 1 to 2 of the sheet 'Report' were not removed: the row 1 holds the headers or the totals of the table 'ReportTable'.
+craftonhills.edu_programreview_report.aspx_goalpriorityreport_0011d159-1eeb-4b63-8833-867b0926e5f3.xlsx	rowsRemoved	OK	Report	
+craftonhills.edu_programreview_report.aspx_goalpriorityreport_0011d159-1eeb-4b63-8833-867b0926e5f3.xlsx	sheetMoved	NOTHING		
+craftonhills.edu_programreview_report.aspx_goalpriorityreport_0011d159-1eeb-4b63-8833-867b0926e5f3.xlsx	sheetRemoved	REFUSED	Report	The sheet 'Report' was not removed: a workbook needs one sheet that is not hidden.
+crash-274d6342e4842d61be0fb48eaadad6208ae767ae.xlsx	columnsAdded	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+crash-274d6342e4842d61be0fb48eaadad6208ae767ae.xlsx	columnsRemoved	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+crash-274d6342e4842d61be0fb48eaadad6208ae767ae.xlsx	rowsAdded	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+crash-274d6342e4842d61be0fb48eaadad6208ae767ae.xlsx	rowsRemoved	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+crash-274d6342e4842d61be0fb48eaadad6208ae767ae.xlsx	sheetAdded	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+crash-274d6342e4842d61be0fb48eaadad6208ae767ae.xlsx	sheetMoved	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+crash-274d6342e4842d61be0fb48eaadad6208ae767ae.xlsx	sheetRemoved	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+crash-274d6342e4842d61be0fb48eaadad6208ae767ae.xlsx	sheetRenamed	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+crash-274d6342e4842d61be0fb48eaadad6208ae767ae.xlsx	tableGrown	UNREADABLE		The directory of the ZIP archive is not where the archive says.
+crash-9bf3cd4bd6f50a8a9339d363c2c7af14b536865c.xlsx	columnsAdded	UNREADABLE		The workbook is protected by a password, and this library does not decrypt it.
+crash-9bf3cd4bd6f50a8a9339d363c2c7af14b536865c.xlsx	columnsRemoved	UNREADABLE		The workbook is protected by a password, and this library does not decrypt it.
+crash-9bf3cd4bd6f50a8a9339d363c2c7af14b536865c.xlsx	rowsAdded	UNREADABLE		The workbook is protected by a password, and this library does not decrypt it.
+crash-9bf3cd4bd6f50a8a9339d363c2c7af14b536865c.xlsx	rowsRemoved	UNREADABLE		The workbook is protected by a password, and this library does not decrypt it.
+crash-9bf3cd4bd6f50a8a9339d363c2c7af14b536865c.xlsx	sheetAdded	UNREADABLE		The workbook is protected by a password, and this library does not decrypt it.
+crash-9bf3cd4bd6f50a8a9339d363c2c7af14b536865c.xlsx	sheetMoved	UNREADABLE		The workbook is protected by a password, and this library does not decrypt it.
+crash-9bf3cd4bd6f50a8a9339d363c2c7af14b536865c.xlsx	sheetRemoved	UNREADABLE		The workbook is protected by a password, and this library does not decrypt it.
+crash-9bf3cd4bd6f50a8a9339d363c2c7af14b536865c.xlsx	sheetRenamed	UNREADABLE		The workbook is protected by a password, and this library does not decrypt it.
+crash-9bf3cd4bd6f50a8a9339d363c2c7af14b536865c.xlsx	tableGrown	UNREADABLE		The workbook is protected by a password, and this library does not decrypt it.
+customIndexedColors.xlsx	tableGrown	NOTHING		
+dataValidationTableRange.xlsx	columnsAdded	REFUSED	County Ranking	No column was added before the column L of the sheet 'County Ranking': Excel fills the table 'Table_Query_from_RDS_8' from another source, which has the same columns.
+dataValidationTableRange.xlsx	columnsAdded	OK	County Ranking	
+dataValidationTableRange.xlsx	columnsRemoved	REFUSED	County Ranking	The columns L to M of the sheet 'County Ranking' were not removed: Excel fills the table 'Table_Query_from_RDS_8' from another source, which has the same columns.
+dataValidationTableRange.xlsx	columnsRemoved	OK	County Ranking	
+dataValidationTableRange.xlsx	sheetRemoved	REFUSED	County Ranking	The sheet 'County Ranking' was not removed: the formula 'Table_ExternalData_1[County]' of the name 'graph_names' uses it.
+dataValidationTableRange.xlsx	sheetRemoved	REFUSED	xdropdown	The sheet 'xdropdown' was not removed: the formula 'VLOOKUP($C$5,xdropdown!$J$2:$L$16,3,FALSE)' of the cell H4 of the sheet 'County Ranking' uses it.
+dataValidationTableRange.xlsx	tableGrown	REFUSED	County Ranking	The table 'Table_ExternalData_1' did not get new rows: Excel fills it from another source.
+dataValidationTableRange.xlsx	tableGrown	REFUSED	County Ranking	The table 'Table_Query_from_RDS_8' did not get new rows: Excel fills it from another source.
+dataValidationTableRange.xlsx	tableGrown	REFUSED	xdropdown	The table 'Table_Query_from_RDS31214' did not get new rows: Excel fills it from another source.
+dataValidationTableRange.xlsx	tableGrown	REFUSED	xdropdown	The table 'Table_Query_from_RDS_17' did not get new rows: Excel fills it from another source.
+dataValidationTableRange.xlsx	tableGrown	REFUSED	xdropdown	The table 'Table_Query_from_RDS_6' did not get new rows: Excel fills it from another source.
+dataValidationTableRange.xlsx	tableGrown	REFUSED	xdropdown	The table 'Table_Query_from_RDS_1' did not get new rows: Excel fills it from another source.
+dataValidationTableRange.xlsx	tableGrown	REFUSED	xdropdown	The table 'Table_Query_from_RDS3' did not get new rows: Excel fills it from another source.
+dataValidationTableRange.xlsx	tableGrown	REFUSED	xdropdown	The table 'Table_Query_from_RDS312' did not get new rows: Excel fills it from another source.
+dataValidationTableRange.xlsx	tableGrown	REFUSED	xdropdown	The table 'Table_Query_from_RDS310' did not get new rows: Excel fills it from another source.
+dataValidationTableRange.xlsx	tableGrown	REFUSED	xdropdown	The table 'Table_Query_from_RDS_179' did not get new rows: Excel fills it from another source.
+decimal-format.xlsx	tableGrown	NOTHING		
+deep-data.xlsx	columnsAdded	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+deep-data.xlsx	columnsRemoved	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+deep-data.xlsx	rowsAdded	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+deep-data.xlsx	rowsRemoved	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+deep-data.xlsx	sheetAdded	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+deep-data.xlsx	sheetMoved	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+deep-data.xlsx	sheetRemoved	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+deep-data.xlsx	sheetRenamed	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+deep-data.xlsx	tableGrown	UNREADABLE		The ZIP archive has no directory: the file is cut or damaged.
+duplicate-filename-case-insensitive.xlsx	columnsAdded	UNREADABLE		The archive has two members named xl/worksheets/Sheet1.xml.
+duplicate-filename-case-insensitive.xlsx	columnsRemoved	UNREADABLE		The archive has two members named xl/worksheets/Sheet1.xml.
+duplicate-filename-case-insensitive.xlsx	rowsAdded	UNREADABLE		The archive has two members named xl/worksheets/Sheet1.xml.
+duplicate-filename-case-insensitive.xlsx	rowsRemoved	UNREADABLE		The archive has two members named xl/worksheets/Sheet1.xml.
+duplicate-filename-case-insensitive.xlsx	sheetAdded	UNREADABLE		The archive has two members named xl/worksheets/Sheet1.xml.
+duplicate-filename-case-insensitive.xlsx	sheetMoved	UNREADABLE		The archive has two members named xl/worksheets/Sheet1.xml.
+duplicate-filename-case-insensitive.xlsx	sheetRemoved	UNREADABLE		The archive has two members named xl/worksheets/Sheet1.xml.
+duplicate-filename-case-insensitive.xlsx	sheetRenamed	UNREADABLE		The archive has two members named xl/worksheets/Sheet1.xml.
+duplicate-filename-case-insensitive.xlsx	tableGrown	UNREADABLE		The archive has two members named xl/worksheets/Sheet1.xml.
+duplicate-filename.xlsx	columnsAdded	UNREADABLE		The archive has two members named xl/worksheets/sheet1.xml.
+duplicate-filename.xlsx	columnsRemoved	UNREADABLE		The archive has two members named xl/worksheets/sheet1.xml.
+duplicate-filename.xlsx	rowsAdded	UNREADABLE		The archive has two members named xl/worksheets/sheet1.xml.
+duplicate-filename.xlsx	rowsRemoved	UNREADABLE		The archive has two members named xl/worksheets/sheet1.xml.
+duplicate-filename.xlsx	sheetAdded	UNREADABLE		The archive has two members named xl/worksheets/sheet1.xml.
+duplicate-filename.xlsx	sheetMoved	UNREADABLE		The archive has two members named xl/worksheets/sheet1.xml.
+duplicate-filename.xlsx	sheetRemoved	UNREADABLE		The archive has two members named xl/worksheets/sheet1.xml.
+duplicate-filename.xlsx	sheetRenamed	UNREADABLE		The archive has two members named xl/worksheets/sheet1.xml.
+duplicate-filename.xlsx	tableGrown	UNREADABLE		The archive has two members named xl/worksheets/sheet1.xml.
+evaluate_formula_with_structured_table_references.xlsx	columnsRemoved	REFUSED	Tabelle1	The columns A to B of the sheet 'Tabelle1' were not removed: the formula 'SUM(Table1[[A]:[B]])' of the cell C3 of the sheet 'Tabelle1' cannot follow, because cells that it uses are lost or do not move together.
+evaluate_formula_with_structured_table_references.xlsx	columnsRemoved	OK	Tabelle1	
+evaluate_formula_with_structured_table_references.xlsx	rowsRemoved	REFUSED	Tabelle1	The rows 1 to 2 of the sheet 'Tabelle1' were not removed: the row 1 holds the headers or the totals of the table 'Table1'.
+evaluate_formula_with_structured_table_references.xlsx	rowsRemoved	REFUSED	Tabelle1	The rows 2 to 3 of the sheet 'Tabelle1' were not removed: the table 'Table1' would have no rows left.
+evaluate_formula_with_structured_table_references.xlsx	sheetMoved	NOTHING		
+evaluate_formula_with_structured_table_references.xlsx	sheetRemoved	REFUSED	Tabelle1	The sheet 'Tabelle1' was not removed: a workbook needs one sheet that is not hidden.
+formula-eval.xlsx	sheetMoved	NOTHING		
+formula-eval.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+formula-eval.xlsx	tableGrown	NOTHING		
+github-321.xlsx	sheetMoved	NOTHING		
+github-321.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+github-321.xlsx	tableGrown	NOTHING		
+headerFooterTest.xlsx	sheetMoved	NOTHING		
+headerFooterTest.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+headerFooterTest.xlsx	tableGrown	NOTHING		
+invalid_cell_reference.xlsx	columnsAdded	UNREADABLE		xl/worksheets/sheet1.xml: a cell of the row 1 has the wrong address B.
+invalid_cell_reference.xlsx	columnsRemoved	UNREADABLE		xl/worksheets/sheet1.xml: a cell of the row 1 has the wrong address B.
+invalid_cell_reference.xlsx	rowsAdded	UNREADABLE		xl/worksheets/sheet1.xml: a cell of the row 1 has the wrong address B.
+invalid_cell_reference.xlsx	rowsRemoved	UNREADABLE		xl/worksheets/sheet1.xml: a cell of the row 1 has the wrong address B.
+invalid_cell_reference.xlsx	sheetAdded	UNREADABLE		xl/worksheets/sheet1.xml: a cell of the row 1 has the wrong address B.
+invalid_cell_reference.xlsx	sheetMoved	NOTHING		
+invalid_cell_reference.xlsx	sheetRemoved	REFUSED	sheet	The sheet 'sheet' was not removed: a workbook needs one sheet that is not hidden.
+invalid_cell_reference.xlsx	sheetRemoved	UNREADABLE		xl/worksheets/sheet1.xml: a cell of the row 1 has the wrong address B.
+invalid_cell_reference.xlsx	sheetRenamed	UNREADABLE		xl/worksheets/sheet1.xml: a cell of the row 1 has the wrong address B.
+invalid_cell_reference.xlsx	tableGrown	NOTHING		
+link-external-workbook-a.xlsx	sheetMoved	NOTHING		
+link-external-workbook-a.xlsx	sheetRemoved	REFUSED	Sheet0	The sheet 'Sheet0' was not removed: a workbook needs one sheet that is not hidden.
+link-external-workbook-a.xlsx	tableGrown	NOTHING		
+link-external-workbook-b.xlsx	sheetMoved	NOTHING		
+link-external-workbook-b.xlsx	sheetRemoved	REFUSED	Sheet0	The sheet 'Sheet0' was not removed: a workbook needs one sheet that is not hidden.
+link-external-workbook-b.xlsx	tableGrown	NOTHING		
+mv-calculator-final-2-20-2013.xlsm	sheetRemoved	REFUSED	Sheet2	The sheet 'Sheet2' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+mv-calculator-final-2-20-2013.xlsm	sheetRemoved	REFUSED	User Guide	The sheet 'User Guide' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+mv-calculator-final-2-20-2013.xlsm	sheetRemoved	REFUSED	Enrollment Restrictions	The sheet 'Enrollment Restrictions' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+mv-calculator-final-2-20-2013.xlsm	sheetRemoved	REFUSED	MV Calculator	The sheet 'MV Calculator' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+mv-calculator-final-2-20-2013.xlsm	sheetRemoved	REFUSED	MV Cont. Table - Medical	The sheet 'MV Cont. Table - Medical' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+mv-calculator-final-2-20-2013.xlsm	sheetRemoved	REFUSED	MV Cont. Table - Rx Only	The sheet 'MV Cont. Table - Rx Only' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+mv-calculator-final-2-20-2013.xlsm	sheetRemoved	REFUSED	MV Cont. Table - Combined	The sheet 'MV Cont. Table - Combined' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+mv-calculator-final-2-20-2013.xlsm	sheetRemoved	REFUSED	Variation Results	The sheet 'Variation Results' was not removed: the macros of the workbook have a module for each sheet, and this library does not change macros.
+mv-calculator-final-2-20-2013.xlsm	tableGrown	NOTHING		
+noSharedStringTable.xlsx	sheetMoved	NOTHING		
+noSharedStringTable.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+noSharedStringTable.xlsx	tableGrown	NOTHING		
+no_drawing_patriarch.xlsx	sheetMoved	NOTHING		
+no_drawing_patriarch.xlsx	sheetRemoved	REFUSED	Лист 1	The sheet 'Лист 1' was not removed: a workbook needs one sheet that is not hidden.
+no_drawing_patriarch.xlsx	tableGrown	NOTHING		
+npe.xlsx	tableGrown	NOTHING		
+picture-and-shape-same-size.xlsx	sheetMoved	NOTHING		
+picture-and-shape-same-size.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+picture-and-shape-same-size.xlsx	tableGrown	NOTHING		
+picture.xlsx	tableGrown	NOTHING		
+poc-shared-strings.xlsx	columnsAdded	UNREADABLE		xl/worksheets/sheet1.xml: the row 0 is not possible after the row 0.
+poc-shared-strings.xlsx	columnsRemoved	UNREADABLE		xl/worksheets/sheet1.xml: the row 0 is not possible after the row 0.
+poc-shared-strings.xlsx	rowsAdded	UNREADABLE		xl/worksheets/sheet1.xml: the row 0 is not possible after the row 0.
+poc-shared-strings.xlsx	rowsRemoved	UNREADABLE		xl/worksheets/sheet1.xml: the row 0 is not possible after the row 0.
+poc-shared-strings.xlsx	sheetAdded	UNREADABLE		xl/worksheets/sheet1.xml: the row 0 is not possible after the row 0.
+poc-shared-strings.xlsx	sheetMoved	NOTHING		
+poc-shared-strings.xlsx	sheetRemoved	REFUSED	Tabelle1	The sheet 'Tabelle1' was not removed: a workbook needs one sheet that is not hidden.
+poc-shared-strings.xlsx	sheetRemoved	UNREADABLE		xl/worksheets/sheet1.xml: the row 0 is not possible after the row 0.
+poc-shared-strings.xlsx	sheetRenamed	UNREADABLE		xl/worksheets/sheet1.xml: the row 0 is not possible after the row 0.
+poc-shared-strings.xlsx	tableGrown	NOTHING		
+poc-xmlbomb-empty.xlsx	sheetMoved	NOTHING		
+poc-xmlbomb-empty.xlsx	sheetRemoved	REFUSED	Tabelle1	The sheet 'Tabelle1' was not removed: a workbook needs one sheet that is not hidden.
+poc-xmlbomb-empty.xlsx	tableGrown	NOTHING		
+poc-xmlbomb.xlsx	sheetMoved	NOTHING		
+poc-xmlbomb.xlsx	sheetRemoved	REFUSED	Tabelle1	The sheet 'Tabelle1' was not removed: a workbook needs one sheet that is not hidden.
+poc-xmlbomb.xlsx	tableGrown	NOTHING		
+protected_passtika.xlsx	columnsAdded	UNREADABLE		The workbook is protected by a password, and this library does not decrypt it.
+protected_passtika.xlsx	columnsRemoved	UNREADABLE		The workbook is protected by a password, and this library does not decrypt it.
+protected_passtika.xlsx	rowsAdded	UNREADABLE		The workbook is protected by a password, and this library does not decrypt it.
+protected_passtika.xlsx	rowsRemoved	UNREADABLE		The workbook is protected by a password, and this library does not decrypt it.
+protected_passtika.xlsx	sheetAdded	UNREADABLE		The workbook is protected by a password, and this library does not decrypt it.
+protected_passtika.xlsx	sheetMoved	UNREADABLE		The workbook is protected by a password, and this library does not decrypt it.
+protected_passtika.xlsx	sheetRemoved	UNREADABLE		The workbook is protected by a password, and this library does not decrypt it.
+protected_passtika.xlsx	sheetRenamed	UNREADABLE		The workbook is protected by a password, and this library does not decrypt it.
+protected_passtika.xlsx	tableGrown	UNREADABLE		The workbook is protected by a password, and this library does not decrypt it.
+ref-56737.xlsx	tableGrown	NOTHING		
+ref2-56737.xlsx	tableGrown	NOTHING		
+reordered_sheets.xlsx	tableGrown	NOTHING		
+resize_compare.xlsx	sheetMoved	NOTHING		
+resize_compare.xlsx	sheetRemoved	REFUSED	Sheet0	The sheet 'Sheet0' was not removed: a workbook needs one sheet that is not hidden.
+resize_compare.xlsx	tableGrown	NOTHING		
+right-to-left.xlsx	tableGrown	NOTHING		
+sample-beta.xlsx	columnsAdded	UNREADABLE		The workbook is in a variant of the format that this library does not read: 'http://schemas.microsoft.com/office/excel/2006/2'.
+sample-beta.xlsx	columnsRemoved	UNREADABLE		The workbook is in a variant of the format that this library does not read: 'http://schemas.microsoft.com/office/excel/2006/2'.
+sample-beta.xlsx	rowsAdded	UNREADABLE		The workbook is in a variant of the format that this library does not read: 'http://schemas.microsoft.com/office/excel/2006/2'.
+sample-beta.xlsx	rowsRemoved	UNREADABLE		The workbook is in a variant of the format that this library does not read: 'http://schemas.microsoft.com/office/excel/2006/2'.
+sample-beta.xlsx	sheetAdded	UNREADABLE		The workbook is in a variant of the format that this library does not read: 'http://schemas.microsoft.com/office/excel/2006/2'.
+sample-beta.xlsx	sheetMoved	UNREADABLE		The workbook is in a variant of the format that this library does not read: 'http://schemas.microsoft.com/office/excel/2006/2'.
+sample-beta.xlsx	sheetRemoved	UNREADABLE		The workbook is in a variant of the format that this library does not read: 'http://schemas.microsoft.com/office/excel/2006/2'.
+sample-beta.xlsx	sheetRenamed	UNREADABLE		The workbook is in a variant of the format that this library does not read: 'http://schemas.microsoft.com/office/excel/2006/2'.
+sample-beta.xlsx	tableGrown	UNREADABLE		The workbook is in a variant of the format that this library does not read: 'http://schemas.microsoft.com/office/excel/2006/2'.
+sample.strict.xlsx	tableGrown	NOTHING		
+sample.xlsx	tableGrown	NOTHING		
+shared_formulas.xlsx	sheetMoved	NOTHING		
+shared_formulas.xlsx	sheetRemoved	REFUSED	Label	The sheet 'Label' was not removed: a workbook needs one sheet that is not hidden.
+shared_formulas.xlsx	tableGrown	NOTHING		
+sharedhyperlink.xlsx	sheetMoved	NOTHING		
+sharedhyperlink.xlsx	sheetRemoved	REFUSED	Hoja1	The sheet 'Hoja1' was not removed: a workbook needs one sheet that is not hidden.
+sharedhyperlink.xlsx	tableGrown	NOTHING		
+sheetProtection_allLocked.xlsx	columnsAdded	NOTHING		
+sheetProtection_allLocked.xlsx	columnsRemoved	NOTHING		
+sheetProtection_allLocked.xlsx	rowsAdded	NOTHING		
+sheetProtection_allLocked.xlsx	rowsRemoved	NOTHING		
+sheetProtection_allLocked.xlsx	tableGrown	NOTHING		
+sheetProtection_not_protected.xlsx	sheetMoved	NOTHING		
+sheetProtection_not_protected.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+sheetProtection_not_protected.xlsx	tableGrown	NOTHING		
+simple-monthly-budget.xlsx	columnsRemoved	REFUSED	Simple Monthly Budget	The columns B to C of the sheet 'Simple Monthly Budget' were not removed: the formula 'SUM(tblExpenses[Amount])' of the name 'TotalMonthlyExpenses' cannot follow, because cells that it uses are lost or do not move together.
+simple-monthly-budget.xlsx	columnsRemoved	REFUSED	Simple Monthly Budget	The columns E to F of the sheet 'Simple Monthly Budget' were not removed: the formula '''Simple Monthly Budget''!$E$9:$F$9' of a chart cannot follow, because cells that it uses are lost or do not move together.
+simple-monthly-budget.xlsx	columnsRemoved	OK	Simple Monthly Budget	
+simple-monthly-budget.xlsx	rowsRemoved	REFUSED	Simple Monthly Budget	The rows 8 to 9 of the sheet 'Simple Monthly Budget' were not removed: the formula '''Simple Monthly Budget''!$E$9:$F$9' of a chart cannot follow, because cells that it uses are lost or do not move together.
+simple-monthly-budget.xlsx	rowsRemoved	OK	Simple Monthly Budget	
+simple-monthly-budget.xlsx	sheetMoved	NOTHING		
+simple-monthly-budget.xlsx	sheetRemoved	REFUSED	Simple Monthly Budget	The sheet 'Simple Monthly Budget' was not removed: a workbook needs one sheet that is not hidden.
+simple-table-named-range.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 3 to 4 of the sheet 'Sheet1' were not removed: the row 3 holds the headers or the totals of the table 'Table1'.
+simple-table-named-range.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 4 to 5 of the sheet 'Sheet1' were not removed: the table 'Table1' would have no rows left.
+simple-table-named-range.xlsx	rowsRemoved	OK	Sheet1	
+simple-table-named-range.xlsx	sheetMoved	NOTHING		
+simple-table-named-range.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+style-alternate-content.xlsx	rowsAdded	REFUSED	Sheet2	No row was added before the row 12 of the sheet 'Sheet2': the last row of the sheet, 1048576, would leave it.
+style-alternate-content.xlsx	rowsAdded	REFUSED	Sheet2	No row was added before the row 24 of the sheet 'Sheet2': the last row of the sheet, 1048576, would leave it.
+style-alternate-content.xlsx	rowsAdded	REFUSED	Sheet2	No row was added before the row 6 of the sheet 'Sheet2': the last row of the sheet, 1048576, would leave it.
+style-alternate-content.xlsx	rowsAdded	REFUSED	Sheet2	No row was added before the row 18 of the sheet 'Sheet2': the last row of the sheet, 1048576, would leave it.
+style-alternate-content.xlsx	rowsAdded	REFUSED	Sheet2	No row was added before the row 34 of the sheet 'Sheet2': the last row of the sheet, 1048576, would leave it.
+style-alternate-content.xlsx	sheetMoved	NOTHING		
+style-alternate-content.xlsx	sheetRemoved	REFUSED	Sheet2	The sheet 'Sheet2' was not removed: a workbook needs one sheet that is not hidden.
+style-alternate-content.xlsx	tableGrown	NOTHING		
+styles.xlsx	tableGrown	NOTHING		
+table-sample.xlsx	columnsRemoved	REFUSED	Tabelle1	The columns C to D of the sheet 'Tabelle1' were not removed: the formula 'SUM(Tabelle1[[#This Row],[Field 2]:[Field 3]])' of the cell F5 of the sheet 'Tabelle1' cannot follow, because cells that it uses are lost or do not move together.
+table-sample.xlsx	columnsRemoved	REFUSED	Tabelle1	The columns E to F of the sheet 'Tabelle1' were not removed: the formula 'Tabelle1[[#This Row],[Field 4 ]]/Tabelle1[[#Totals],[Field 4 ]]' of the cell G5 of the sheet 'Tabelle1' cannot follow, because cells that it uses are lost or do not move together.
+table-sample.xlsx	columnsRemoved	REFUSED	Tabelle1	The columns D to E of the sheet 'Tabelle1' were not removed: the formula 'SUM(Tabelle1[[#This Row],[Field 2]:[Field 3]])' of the cell F5 of the sheet 'Tabelle1' cannot follow, because cells that it uses are lost or do not move together.
+table-sample.xlsx	columnsRemoved	OK	Tabelle1	
+table-sample.xlsx	sheetMoved	NOTHING		
+table-sample.xlsx	sheetRemoved	REFUSED	Tabelle1	The sheet 'Tabelle1' was not removed: a workbook needs one sheet that is not hidden.
+tableStyle.xlsx	sheetMoved	NOTHING		
+tableStyle.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+template.xlsx	sheetMoved	NOTHING		
+template.xlsx	sheetRemoved	REFUSED	Feuil1	The sheet 'Feuil1' was not removed: a workbook needs one sheet that is not hidden.
+template.xlsx	tableGrown	NOTHING		
+testNames.xlsm	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the formula 'Sheet1!$A$1' of the name 'nr_A1' cannot follow, because cells that it uses are lost or do not move together.
+testNames.xlsm	columnsRemoved	OK	Sheet1	
+testNames.xlsm	sheetMoved	NOTHING		
+testNames.xlsm	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+testNames.xlsm	tableGrown	NOTHING		
+testSharedFormulasRangeSetBlankBug.xlsx	columnsRemoved	REFUSED	Sheet1	The columns D to E of the sheet 'Sheet1' were not removed: the formula 'CONCATENATE(A2,$E2, " ", $F$24)' of the cell G2 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+testSharedFormulasRangeSetBlankBug.xlsx	columnsRemoved	OK	Sheet1	
+testSharedFormulasRangeSetBlankBug.xlsx	sheetMoved	NOTHING		
+testSharedFormulasRangeSetBlankBug.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+testSharedFormulasRangeSetBlankBug.xlsx	tableGrown	NOTHING		
+testSharedFormulasSetBlank.xlsx	tableGrown	NOTHING		
+test_conditional_formatting.xlsx	sheetMoved	NOTHING		
+test_conditional_formatting.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+test_conditional_formatting.xlsx	tableGrown	NOTHING		
+tile-range-test.xlsx	columnsRemoved	REFUSED	Sheet1	The columns A to B of the sheet 'Sheet1' were not removed: the formula 'Sheet1!A4+Sheet1!C2+A2' of the cell A3 of the sheet 'Sheet2' cannot follow, because cells that it uses are lost or do not move together.
+tile-range-test.xlsx	columnsRemoved	REFUSED	Sheet1	The columns B to C of the sheet 'Sheet1' were not removed: the formula 'C1-C3' of the cell D4 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+tile-range-test.xlsx	columnsRemoved	REFUSED	Sheet1	The columns C to D of the sheet 'Sheet1' were not removed: the formula '$C1+B$2' of the cell B5 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+tile-range-test.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 2 to 3 of the sheet 'Sheet1' were not removed: the formula 'A1-A3' of the cell B4 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+tile-range-test.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 4 to 5 of the sheet 'Sheet1' were not removed: the formula 'Sheet1!A4+Sheet1!C2+A2' of the cell A3 of the sheet 'Sheet2' cannot follow, because cells that it uses are lost or do not move together.
+tile-range-test.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 1 to 2 of the sheet 'Sheet1' were not removed: the formula 'A1-A3' of the cell B4 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+tile-range-test.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 3 to 4 of the sheet 'Sheet1' were not removed: the formula 'SUM(B3:D3)' of the cell C5 of the sheet 'Sheet1' cannot follow, because cells that it uses are lost or do not move together.
+tile-range-test.xlsx	rowsRemoved	OK	Sheet1	
+tile-range-test.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: the formula 'SUM(Sheet1!B3:C3)' of the cell C1 of the sheet 'Sheet2' uses it.
+tile-range-test.xlsx	sheetRemoved	OK	Sheet2	
+tile-range-test.xlsx	tableGrown	NOTHING		
+unicodeSheetName.xlsx	columnsRemoved	REFUSED	Sheet・1	The columns A to B of the sheet 'Sheet・1' were not removed: the formula 'Sheet・1!$A$1:$A$9' of the name 'test_named_range' cannot follow, because cells that it uses are lost or do not move together.
+unicodeSheetName.xlsx	sheetMoved	NOTHING		
+unicodeSheetName.xlsx	sheetRemoved	REFUSED	Sheet・1	The sheet 'Sheet・1' was not removed: a workbook needs one sheet that is not hidden.
+unicodeSheetName.xlsx	tableGrown	NOTHING		
+workbookProtection-sheet_password-2013.xlsx	sheetMoved	NOTHING		
+workbookProtection-sheet_password-2013.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+workbookProtection-sheet_password-2013.xlsx	tableGrown	NOTHING		
+workbookProtection-workbook_password-2013.xlsx	sheetMoved	NOTHING		
+workbookProtection-workbook_password-2013.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+workbookProtection-workbook_password-2013.xlsx	tableGrown	NOTHING		
+workbookProtection-workbook_password_user_range-2010.xlsx	tableGrown	NOTHING		
+workbookProtection_not_protected.xlsx	sheetMoved	NOTHING		
+workbookProtection_not_protected.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+workbookProtection_not_protected.xlsx	tableGrown	NOTHING		
+workbookProtection_workbook_revision_protected.xlsx	columnsAdded	NOTHING		
+workbookProtection_workbook_revision_protected.xlsx	columnsRemoved	NOTHING		
+workbookProtection_workbook_revision_protected.xlsx	rowsAdded	REFUSED	Sheet1	No row was added before the row 18 of the sheet 'Sheet1': the workbook holds the history of its changes, which this library cannot change.
+workbookProtection_workbook_revision_protected.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 18 to 19 of the sheet 'Sheet1' were not removed: the workbook holds the history of its changes, which this library cannot change.
+workbookProtection_workbook_revision_protected.xlsx	sheetMoved	REFUSED	Sheet1	The sheet 'Sheet1' was not moved: the workbook holds the history of its changes, which this library cannot change.
+workbookProtection_workbook_revision_protected.xlsx	sheetMoved	REFUSED	Sheet3	The sheet 'Sheet3' was not moved: the workbook holds the history of its changes, which this library cannot change.
+workbookProtection_workbook_revision_protected.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: the workbook holds the history of its changes, which this library cannot change.
+workbookProtection_workbook_revision_protected.xlsx	sheetRemoved	REFUSED	Sheet2	The sheet 'Sheet2' was not removed: the workbook holds the history of its changes, which this library cannot change.
+workbookProtection_workbook_revision_protected.xlsx	sheetRemoved	REFUSED	Sheet3	The sheet 'Sheet3' was not removed: the workbook holds the history of its changes, which this library cannot change.
+workbookProtection_workbook_revision_protected.xlsx	sheetRenamed	REFUSED	Sheet1	The sheet 'Sheet1' was not renamed: the workbook holds the history of its changes, which this library cannot change.
+workbookProtection_workbook_revision_protected.xlsx	sheetRenamed	REFUSED	Sheet2	The sheet 'Sheet2' was not renamed: the workbook holds the history of its changes, which this library cannot change.
+workbookProtection_workbook_revision_protected.xlsx	sheetRenamed	REFUSED	Sheet3	The sheet 'Sheet3' was not renamed: the workbook holds the history of its changes, which this library cannot change.
+workbookProtection_workbook_revision_protected.xlsx	tableGrown	NOTHING		
+workbookProtection_workbook_structure_protected.xlsx	sheetMoved	NOTHING		
+workbookProtection_workbook_structure_protected.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+workbookProtection_workbook_structure_protected.xlsx	tableGrown	NOTHING		
+workbookProtection_workbook_windows_protected.xlsx	sheetMoved	NOTHING		
+workbookProtection_workbook_windows_protected.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+workbookProtection_workbook_windows_protected.xlsx	tableGrown	NOTHING		
+workbookProtection_worksheet_protected.xlsx	sheetMoved	NOTHING		
+workbookProtection_worksheet_protected.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+workbookProtection_worksheet_protected.xlsx	tableGrown	NOTHING		
+xlmmacro.xlsm	columnsAdded	NOTHING		
+xlmmacro.xlsm	columnsRemoved	NOTHING		
+xlmmacro.xlsm	rowsAdded	NOTHING		
+xlmmacro.xlsm	rowsRemoved	NOTHING		
+xlmmacro.xlsm	sheetMoved	REFUSED	Macro1	The sheet 'Macro1' was not moved: the workbook holds a sheet of old macros, which this library cannot change.
+xlmmacro.xlsm	sheetMoved	REFUSED	Sheet2	The sheet 'Sheet2' was not moved: the workbook holds a sheet of old macros, which this library cannot change.
+xlmmacro.xlsm	sheetRenamed	REFUSED	Macro1	The sheet 'Macro1' was not renamed: the workbook holds a sheet of old macros, which this library cannot change.
+xlmmacro.xlsm	sheetRenamed	REFUSED	Sheet1	The sheet 'Sheet1' was not renamed: the workbook holds a sheet of old macros, which this library cannot change.
+xlmmacro.xlsm	sheetRenamed	REFUSED	Sheet2	The sheet 'Sheet2' was not renamed: the workbook holds a sheet of old macros, which this library cannot change.
+xlmmacro.xlsm	tableGrown	NOTHING		
+xlookup.xlsx	columnsRemoved	REFUSED	Sheet1	The columns B to C of the sheet 'Sheet1' were not removed: the columns cross the array formula of C2:D2.
+xlookup.xlsx	columnsRemoved	OK	Sheet1	
+xlookup.xlsx	tableGrown	NOTHING		
+xlsx-corrupted.xlsx	columnsAdded	UNREADABLE		The XML of _rels/.rels is not well formed at byte 38: there is text outside the root element.
+xlsx-corrupted.xlsx	columnsRemoved	UNREADABLE		The XML of _rels/.rels is not well formed at byte 38: there is text outside the root element.
+xlsx-corrupted.xlsx	rowsAdded	UNREADABLE		The XML of _rels/.rels is not well formed at byte 38: there is text outside the root element.
+xlsx-corrupted.xlsx	rowsRemoved	UNREADABLE		The XML of _rels/.rels is not well formed at byte 38: there is text outside the root element.
+xlsx-corrupted.xlsx	sheetAdded	UNREADABLE		The XML of _rels/.rels is not well formed at byte 38: there is text outside the root element.
+xlsx-corrupted.xlsx	sheetMoved	UNREADABLE		The XML of _rels/.rels is not well formed at byte 38: there is text outside the root element.
+xlsx-corrupted.xlsx	sheetRemoved	UNREADABLE		The XML of _rels/.rels is not well formed at byte 38: there is text outside the root element.
+xlsx-corrupted.xlsx	sheetRenamed	UNREADABLE		The XML of _rels/.rels is not well formed at byte 38: there is text outside the root element.
+xlsx-corrupted.xlsx	tableGrown	UNREADABLE		The XML of _rels/.rels is not well formed at byte 38: there is text outside the root element.
+xlsx-jdbc.xlsx	sheetMoved	NOTHING		
+xlsx-jdbc.xlsx	sheetRemoved	REFUSED	Sheet_number_1	The sheet 'Sheet_number_1' was not removed: a workbook needs one sheet that is not hidden.
+xlsx-jdbc.xlsx	tableGrown	NOTHING		
+xssf-enum.xltx.xlsx	columnsRemoved	REFUSED	Контрольний список  "Школа"_x000a_	The columns B to C of the sheet 'Контрольний список  "Школа"_x000a_' were not removed: the formula 'Контрольний_список[[#Headers],[Виконано]]' of the name 'Заголовок_стовпця_1' cannot follow, because cells that it uses are lost or do not move together.
+xssf-enum.xltx.xlsx	columnsRemoved	REFUSED	Контрольний список  "Школа"_x000a_	The columns C to D of the sheet 'Контрольний список  "Школа"_x000a_' were not removed: the formula LEN(D4)>0 of a conditional format or a data validation of the sheet 'Контрольний список  "Школа"_x000a_' cannot follow, because cells that it uses are lost or do not move together.
+xssf-enum.xltx.xlsx	columnsRemoved	OK	Контрольний список  "Школа"_x000a_	
+xssf-enum.xltx.xlsx	sheetMoved	NOTHING		
+xssf-enum.xltx.xlsx	sheetRemoved	REFUSED	Контрольний список  "Школа"_x000a_	The sheet 'Контрольний список  "Школа"_x000a_' was not removed: a workbook needs one sheet that is not hidden.
+xxe_in_schema.xlsx	columnsRemoved	REFUSED	Sheet1	The columns C to D of the sheet 'Sheet1' were not removed: Excel fills the table 'Table1' from another source, which has the same columns.
+xxe_in_schema.xlsx	columnsRemoved	REFUSED	Sheet1	The columns D to E of the sheet 'Sheet1' were not removed: Excel fills the table 'Table1' from another source, which has the same columns.
+xxe_in_schema.xlsx	rowsRemoved	REFUSED	Sheet1	The rows 9 to 10 of the sheet 'Sheet1' were not removed: the row 9 holds the headers or the totals of the table 'Table1'.
+xxe_in_schema.xlsx	sheetMoved	NOTHING		
+xxe_in_schema.xlsx	sheetRemoved	REFUSED	Sheet1	The sheet 'Sheet1' was not removed: a workbook needs one sheet that is not hidden.
+xxe_in_schema.xlsx	tableGrown	REFUSED	Sheet1	The table 'Table1' did not get new rows: Excel fills it from another source.

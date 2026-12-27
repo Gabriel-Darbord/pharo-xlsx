@@ -47,6 +47,35 @@ XLSXColumnMoveTest >> testArrayFormula [
 ]
 
 { #category : 'tests' }
+XLSXColumnMoveTest >> testArrayFormulaToTheEndOfTheSheet [
+	"The area cannot lose a cell, and what goes to the end of the sheet would stay there."
+
+	#( 'C1:XFD1' 'C1:C1048576' 'C1:XFD1048576' ) do: [ :each |
+			| sheet |
+			sheet := self sheetWithRows: ('<row r="1"><c r="C1"><f t="array" ref="{1}">$A$1*2</f><v>2</v></c></row>' format: { each }).
+			each = 'C1:C1048576' ifFalse: [
+					self
+						assertRefused: [ sheet insertColumns: 1 before: 'B' ]
+						in: sheet workbook
+						because: ('the array formula of {1} goes to the end of the sheet' format: { each }).
+					self assertRefused: [ sheet removeColumn: 'B' ] in: sheet workbook because: 'goes to the end of the sheet' ].
+			each = 'C1:XFD1' ifFalse: [
+				self assertRefused: [ sheet insertRows: 1 before: 1 ] in: sheet workbook because: 'goes to the end of the sheet' ] ]
+]
+
+{ #category : 'tests' }
+XLSXColumnMoveTest >> testArrayFormulaWithoutAnArea [
+	"Without the area, the cells that the formula fills would be lost."
+
+	#( ' ref="C1:XFE1048577"' ' ref=""' '' ) do: [ :each |
+			| sheet reason |
+			sheet := self sheetWithRows: ('<row r="1"><c r="C1"><f t="array"{1}>$A$1*2</f><v>2</v></c></row>' format: { each }).
+			reason := 'the array formula of the cell C1 of the sheet ''Sheet1'' has no area that a sheet can have'.
+			self assertRefused: [ sheet insertColumns: 1 before: 'A' ] in: sheet workbook because: reason.
+			self assertRefused: [ sheet removeRow: 5 ] in: sheet workbook because: reason ]
+]
+
+{ #category : 'tests' }
 XLSXColumnMoveTest >> testChartsFollow [
 
 	| book |
@@ -386,6 +415,16 @@ XLSXColumnMoveTest >> testTableOutOfTheSheet [
 		because: 'the table ''T'' would leave the sheet'.
 	self assertRefused: [ sheet insertColumns: 16383 before: 'B' ] in: book because: 'the table ''T'' would leave the sheet'.
 	self assert: (sheet planToInsertColumns: 3 before: 'B') isPossible
+]
+
+{ #category : 'tests' }
+XLSXColumnMoveTest >> testWhatIsChangedAndRemoved [
+	"The sort order gets a smaller area, then goes with its only column."
+
+	| book |
+	book := self workbookWith: '<sheetData/><sortState ref="A2:E38"><sortCondition ref="A2:A38"/></sortState><pageMargins/>'.
+	book sheets first removeColumnsFrom: 'A' to: 'B'.
+	self assert: ((self sourceOf: book sheets first) includesSubstring: '<sheetData/><pageMargins/>')
 ]
 
 { #category : 'tests' }

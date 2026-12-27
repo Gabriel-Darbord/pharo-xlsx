@@ -9,8 +9,9 @@ Class {
 	#instVars : [
 		'stream'
 	],
-	#category : 'XLSX-Checks',
-	#package : 'XLSX-Checks'
+	#category : 'XLSX-Checks-Checks',
+	#package : 'XLSX-Checks',
+	#tag : 'Checks'
 }
 
 { #category : 'dumping' }
