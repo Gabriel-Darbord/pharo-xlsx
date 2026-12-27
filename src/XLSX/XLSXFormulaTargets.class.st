@@ -16,7 +16,8 @@ Class {
 		'dependsOnPlaces',
 		'followed',
 		'numberOfWords',
-		'isInArgument'
+		'isInArgument',
+		'dependsOnOrder'
 	],
 	#category : 'XLSX-Editing',
 	#package : 'XLSX',
@@ -150,8 +151,9 @@ XLSXFormulaTargets >> addReference: aReference [
 	sheets := dependencies sheetsOf: aReference in: sheet.
 	numberOfWords := numberOfWords + (sheets size - 1 max: 0).
 	numberOfWords > self class maximumNumberOfWords ifTrue: [ ^ false ].
+	sheets size > 1 ifTrue: [ dependsOnOrder := true ].
 	area := aReference area.
-	sheets do: [ :each | areas add: each -> area ].
+	areas addAll: (sheets collect: [ :each | each -> area ]).
 	^ true
 ]
 
@@ -227,6 +229,13 @@ XLSXFormulaTargets >> argumentsIn: tokens from: start [
 	^ arguments
 ]
 
+{ #category : 'accessing' }
+XLSXFormulaTargets >> dependsOnOrder [
+	"Whether the formula reads many sheets one after the other, as TEXTJOIN(""-"",1,May:July!A1) does."
+
+	^ dependsOnOrder
+]
+
 { #category : 'testing' }
 XLSXFormulaTargets >> dependsOnPlaces [
 	"Whether the result may change when only the places of cells change."
@@ -260,5 +269,5 @@ XLSXFormulaTargets >> setDependent: aDependent dependencies: someDependencies [
 	followed := Set new.
 	numberOfWords := 0.
 	isInArgument := false.
-	dependsOnPlaces := false
+	dependsOnPlaces := dependsOnOrder := false
 ]

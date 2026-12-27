@@ -24,6 +24,20 @@ String >> asXLSXFormula [
 ]
 
 { #category : '*XLSX' }
+String >> asXLSXLinkTarget [
+	"A place of the workbook as the target of a relationship, which is an address where some letters need their number."
+
+	^ String streamContents: [ :stream |
+			  self do: [ :each |
+					  (each charCode <= 32 or: [ '"<>\^`{|}%#' includes: each ])
+						  ifTrue: [
+								  stream
+									  nextPut: $%;
+									  nextPutAll: (each charCode printPaddedWith: $0 to: 2 base: 16) ]
+						  ifFalse: [ stream nextPut: each ] ] ]
+]
+
+{ #category : '*XLSX' }
 String >> asXLSXReference [
 
 	^ XLSXReference

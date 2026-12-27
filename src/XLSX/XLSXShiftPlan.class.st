@@ -41,6 +41,15 @@ XLSXShiftPlan class >> knownRelations [
 ]
 
 { #category : 'accessing' }
+XLSXShiftPlan class >> knownTypes [
+	"Parts that name no cell, or whose cells I change. Each string is a piece of a content type."
+
+	^ #( 'worksheet+xml' 'main+xml' 'sharedStrings+xml' 'styles+xml' 'theme' 'calcChain+xml' 'table+xml' 'tableSingleCells+xml'
+	     'comments+xml' 'person+xml' 'drawing' 'chart' 'controlproperties+xml' 'connections+xml' 'pivot' 'externalLink+xml'
+	     'properties+xml' 'package.relationships+xml' 'queryTable+xml' 'slicer' 'timeline' )
+]
+
+{ #category : 'accessing' }
 XLSXShiftPlan class >> unknownTypes [
 	"Parts with places of cells that this library does not change."
 
@@ -48,6 +57,13 @@ XLSXShiftPlan class >> unknownTypes [
 		  ('volatileDependencies' -> 'values that another program sends to its cells').
 		  ('revisionHeaders' -> 'the history of its changes').
 		  ('macrosheet' -> 'a sheet of old macros') }
+]
+
+{ #category : 'accessing' }
+XLSXShiftPlan >> allSheets [
+	"The sheets that stay, with those that hold a chart or a dialog and no cells."
+
+	^ workbook allSheets
 ]
 
 { #category : 'planning' }
@@ -61,11 +77,12 @@ XLSXShiftPlan >> changeSheet: aSheet with: aBlock [
 { #category : 'planning' }
 XLSXShiftPlan >> checkParts [
 
-	self class unknownTypes do: [ :each |
+	self unknownTypes do: [ :each |
 			(workbook package partsWithType: each key) ifNotEmpty: [
 				self refuse: ('the workbook holds {1}, which this library cannot change' format: { each value }) ] ].
 	(workbook sheets anySatisfy: [ :each | each rowSource isNotNil ]) ifTrue: [
-		self refuse: 'the rows of a sheet are made when the workbook is written, and their formulas cannot follow' ]
+		self refuse: 'the rows of a sheet are made when the workbook is written, and their formulas cannot follow' ].
+	self checkUnknownParts
 ]
 
 { #category : 'planning' }
@@ -98,6 +115,35 @@ XLSXShiftPlan >> checkRoomForRows [
 	rows := shift sheet rows.
 	(rows isNotEmpty and: [ shift pushesOut: rows last number ]) ifTrue: [
 		self refuse: ('the last row of the sheet, {1}, would leave it' format: { rows last number }) ]
+]
+
+{ #category : 'private' }
+XLSXShiftPlan >> checkSizeOf: aString from: anotherString [
+	"The name of a sheet or a number with more digits makes a formula longer. Excel does not open a workbook with one that is too long."
+
+	(aString size > XLSXFormula maximumSize and: [ anotherString size <= XLSXFormula maximumSize ]) ifTrue: [
+			self refuse: ('the formula {1} would have more than {2} characters' format: {
+						 (anotherString truncateWithElipsisTo: 80) printString.
+						 XLSXFormula maximumSize }) ]
+]
+
+{ #category : 'planning' }
+XLSXShiftPlan >> checkUnknownParts [
+	"A part that I do not know may name the sheet before an exclamation mark, as a formula does."
+
+	| name |
+	name := XLSXXMLWriter escapedAttribute: shift sheet name.
+	workbook package parts do: [ :part |
+			| type |
+			type := part contentType ifNil: [ '' ].
+			((type endsWith: 'xml') and: [ (self class knownTypes anySatisfy: [ :each | type includesSubstring: each ]) not ]) ifTrue: [
+					| text |
+					text := self textOf: part.
+					({
+						 (name , '!').
+						 ((name copyReplaceAll: '''' with: '''''') , '''!') } anySatisfy: [ :each |
+						 text includesSubstring: each caseSensitive: false ]) ifTrue: [
+						self refuse: ('the part {1} names the sheet, and this library does not know what it means' format: { part name }) ] ] ]
 ]
 
 { #category : 'planning' }
@@ -236,20 +282,21 @@ XLSXShiftPlan >> planAllParts [
 	"The parts whose places have the name of a sheet, so they can be anywhere in the workbook."
 
 	#( 'drawingml.chart+xml' 'ms-office.chartex+xml' ) do: [ :type | self partsWithType: type do: [ :part | self planChart: part ] ].
-	#( 'officedocument.drawing+xml' 'drawingml.chartshapes+xml' ) do: [ :type |
-		self partsWithType: type do: [ :part | self planAttributes: #( textlink ) of: part ] ].
 	self
-		partsWithType: 'controlproperties+xml'
-		do: [ :part | self planAttributes: #( fmlaLink fmlaRange fmlaGroup fmlaTxbx fmlaPict fmlaMacro ) of: part ];
-		partsWithType: 'spreadsheetml.connections+xml' do: [ :part | self planAttributes: #( cell ) of: part ];
-		partsWithType: 'pivotCacheDefinition+xml' do: [ :part | self planPivotCache: part document ].
-	self sheets reject: [ :each | each == shift sheet ] thenDo: [ :sheet |
-			sheet tables do: [ :table | (XLSXMarkupShift plan: self document: table part document sheet: sheet) planPart ].
-			(sheet part relationships ofType: 'vmlDrawing') do: [ :each | self planOldFormulasOf: each part ] ]
+		partsWithType: 'drawingml.chartshapes+xml' do: [ :part | self planAttributes: #( textlink ) of: part sheet: nil ];
+		partsWithType: 'spreadsheetml.connections+xml' do: [ :part | self planAttributes: #( cell ) of: part sheet: nil ];
+		partsWithType: 'pivotCacheDefinition+xml' do: [ :part | self planPivotCache: part document ];
+		partsWithType: 'package.relationships+xml' do: [ :part | self planLinksIn: part document ].
+	self allSheets do: [ :each | self planShapesOf: each ].
+	self sheets
+		reject: [ :each | shift movesCellsOf: each ]
+		thenDo: [ :sheet |
+		sheet tables do: [ :table | (XLSXMarkupShift plan: self document: table part document sheet: sheet) planPart ] ]
 ]
 
 { #category : 'planning' }
-XLSXShiftPlan >> planAttributes: names of: aPart [
+XLSXShiftPlan >> planAttributes: names of: aPart sheet: aSheet [
+	"The sheet is the one that a formula means when it names none."
 
 	| document |
 	document := aPart document.
@@ -259,7 +306,7 @@ XLSXShiftPlan >> planAttributes: names of: aPart [
 						planFormulaAt: each
 						of: element
 						place: 'a shape or a control'
-						sheet: nil
+						sheet: aSheet
 						in: document ] ]
 ]
 
@@ -270,7 +317,9 @@ XLSXShiftPlan >> planChart: aPart [
 	| document |
 	document := aPart document.
 	document root withAllElementsDo: [ :each |
-		(#( f sqref ) includes: each name) ifTrue: [ self planFormula: each of: 'a chart' in: document ] ]
+			(#( f sqref ) includes: each name) ifTrue: [ self planFormula: each of: 'a chart' in: document ].
+			each name == #pivotSource ifTrue: [
+				(each elementNamed: #name) ifNotNil: [ :name | self setText: (shift pivotTableNamed: name text) of: name in: document ] ] ]
 ]
 
 { #category : 'planning' }
@@ -283,9 +332,20 @@ XLSXShiftPlan >> planColumnsOfTable: aTable [
 XLSXShiftPlan >> planFormula: anElement of: aPlace in: aDocument [
 	"The element holds a formula that names its sheets."
 
+	self
+		planFormula: anElement
+		of: aPlace
+		sheet: nil
+		in: aDocument
+]
+
+{ #category : 'planning' }
+XLSXShiftPlan >> planFormula: anElement of: aPlace sheet: aSheet in: aDocument [
+	"The sheet is the one that the formula means when it names none."
+
 	| text |
 	anElement text ifEmpty: [ ^ self ].
-	text := (shift formula: anElement text in: nil) ifNil: [ self refuseFormula: anElement text of: aPlace ].
+	text := (shift formula: anElement text in: aSheet) ifNil: [ self refuseFormula: anElement text of: aPlace ].
 	self setText: text of: anElement in: aDocument
 ]
 
@@ -301,6 +361,27 @@ XLSXShiftPlan >> planFormulaAt: aSymbol of: anElement place: aPlace sheet: aShee
 		of: anElement
 		to: text
 		in: aDocument
+]
+
+{ #category : 'planning' }
+XLSXShiftPlan >> planLinksIn: aDocument [
+	"A picture leads to a place of the workbook with a relationship, whose target begins with a number sign."
+
+	aDocument root elements do: [ :each |
+			| target |
+			target := each attributeAt: #Target ifAbsent: [ '' ].
+			(target beginsWith: '#') ifTrue: [
+					| old new |
+					old := [ target allButFirst urlDecoded ]
+						       on: Error
+						       do: [ target allButFirst ].
+					new := shift linkTo: old.
+					new = old ifFalse: [
+							self
+								set: #Target
+								of: each
+								to: '#' , new asXLSXLinkTarget
+								in: aDocument ] ] ]
 ]
 
 { #category : 'planning' }
@@ -333,15 +414,16 @@ XLSXShiftPlan >> planNames [
 ]
 
 { #category : 'planning' }
-XLSXShiftPlan >> planOldFormulasOf: aPart [
-	"The drawings of another sheet stay where they are. Those that cannot be read stay as they are."
+XLSXShiftPlan >> planOldFormulasOf: aPart in: aSheet [
+	"The drawings stay where they are. Those that cannot be read stay as they are, unless they have a formula."
 
 	| document |
-	aPart ifNil: [ ^ self ].
 	document := [ aPart document ]
 		            on: XLSXFormatError
-		            do: [ ^ self ].
-	(XLSXDrawingShift plan: self document: document) planOldFormulasIn: document root
+		            do: [
+				            ^ ((self textOf: aPart) includesSubstring: ':Fmla') ifTrue: [
+					              self refuse: ('the controls of a sheet cannot be read in {1}, and they have formulas' format: { aPart name }) ] ].
+	(XLSXDrawingShift plan: self document: document) planOldFormulasIn: document root of: aSheet
 ]
 
 { #category : 'planning' }
@@ -420,6 +502,20 @@ XLSXShiftPlan >> planRowsOfTable: aTable [
 								 aTable name printString }) ] ].
 	(first <= last and: [ (shift placesFrom: first to: last) isNil ]) ifTrue: [
 		self refuse: ('the table {1} would have no rows left' format: { aTable name printString }) ]
+]
+
+{ #category : 'planning' }
+XLSXShiftPlan >> planShapesOf: aSheet [
+	"The shapes and the controls that show or change a cell. Those of a sheet whose cells move are planned with their places."
+
+	aSheet relationship ifNil: [ ^ self ].
+	aSheet relationship part ifNil: [ ^ self ].
+	aSheet part relationships do: [ :each |
+			each part ifNotNil: [ :part |
+					each type = 'drawing' ifTrue: [ self planAttributes: #( textlink cellRange ) of: part sheet: aSheet ].
+					each type = 'ctrlProp' ifTrue: [
+						self planAttributes: #( fmlaLink fmlaRange fmlaGroup fmlaTxbx fmlaPict fmlaMacro ) of: part sheet: aSheet ].
+					(each type = 'vmlDrawing' and: [ (shift movesCellsOf: aSheet) not ]) ifTrue: [ self planOldFormulasOf: part in: aSheet ] ] ]
 ]
 
 { #category : 'planning' }
@@ -502,6 +598,7 @@ XLSXShiftPlan >> setShift: aShift [
 XLSXShiftPlan >> setText: aString of: anElement in: aDocument [
 
 	anElement text = aString ifTrue: [ ^ self ].
+	self checkSizeOf: aString from: anElement text.
 	self edit: aDocument with: [ aDocument setText: aString of: anElement ]
 ]
 
@@ -516,4 +613,19 @@ XLSXShiftPlan >> sheets [
 XLSXShiftPlan >> shift [
 
 	^ shift
+]
+
+{ #category : 'planning' }
+XLSXShiftPlan >> textOf: aPart [
+	"What cannot be read is no XML, whatever its type says."
+
+	^ [ (XLSXXMLScanner utf8From: aPart contents) utf8Decoded ]
+		  on: Error
+		  do: [ '' ]
+]
+
+{ #category : 'accessing' }
+XLSXShiftPlan >> unknownTypes [
+
+	^ self class unknownTypes
 ]

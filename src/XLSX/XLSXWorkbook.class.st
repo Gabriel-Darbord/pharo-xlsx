@@ -20,7 +20,8 @@ Class {
 		'changedAreas',
 		'dependencies',
 		'needsCalculation',
-		'formulasMoved'
+		'formulasMoved',
+		'orderChanged'
 	],
 	#category : 'XLSX-Model',
 	#package : 'XLSX',
@@ -167,28 +168,15 @@ XLSXWorkbook >> checkHasSheet: aSheet [
 
 { #category : 'private' }
 XLSXWorkbook >> checkSheetName: aString [
-	"The rules of Excel, which repairs a workbook that breaks them."
 
-	| reason |
-	reason := aString trimBoth isEmpty
-		          ifTrue: [ 'it is empty' ]
-		          ifFalse: [
-				          (aString inject: 0 into: [ :sum :each |
-						           sum + (each charCode > 65535
-							            ifTrue: [ 2 ]
-							            ifFalse: [ 1 ]) ]) > 31
-					          ifTrue: [ 'it has more than 31 characters' ]
-					          ifFalse: [
-							          (aString anySatisfy: [ :each | (':\/?*[]' includes: each) or: [ each charCode < 32 ] ])
-								          ifTrue: [ 'it has one of the characters : \ / ? * [ ]' ]
-								          ifFalse: [
-										          (aString first = $' or: [ aString last = $' ])
-											          ifTrue: [ 'it begins or ends with an apostrophe' ]
-											          ifFalse: [
-													          (aString sameAs: 'History')
-														          ifTrue: [ 'Excel keeps it for itself' ]
-														          ifFalse: [ (sheets anySatisfy: [ :each | each name sameAs: aString ]) ifTrue: [ 'another sheet has it' ] ] ] ] ] ].
-	reason ifNotNil: [
+	self checkSheetName: aString for: nil
+]
+
+{ #category : 'private' }
+XLSXWorkbook >> checkSheetName: aString for: aSheet [
+	"The sheet has the name already, or it is nil."
+
+	(self reasonAgainstName: aString for: aSheet) ifNotNil: [ :reason |
 			XLSXValueError signal: ('A sheet cannot have the name {1}: {2}.' format: {
 						 aString printString.
 						 reason }) ]
@@ -288,7 +276,14 @@ XLSXWorkbook >> hasMacros [
 XLSXWorkbook >> initialize [
 
 	super initialize.
-	needsCalculation := formulasMoved := false
+	needsCalculation := formulasMoved := orderChanged := false
+]
+
+{ #category : 'editing' }
+XLSXWorkbook >> moveSheet: aSheet to: aPosition [
+	"Give the sheet another place among the tabs. The first one has the position 1, and hidden sheets count too. The names, the open tab and the formulas stay with their sheets. An error is signaled, and nothing changes, when a formula uses all the sheets between two others and they would not be the same."
+
+	(self planToMoveSheet: aSheet to: aPosition) run
 ]
 
 { #category : 'accessing' }
@@ -339,11 +334,32 @@ XLSXWorkbook >> placesMoved [
 ]
 
 { #category : 'editing' }
+XLSXWorkbook >> planToMoveSheet: aSheet to: aPosition [
+	"See #planToRemoveSheet:."
+
+	self checkHasSheet: aSheet.
+	(aPosition isInteger and: [ aPosition between: 1 and: sheets size ]) ifFalse: [
+			XLSXValueError signal: ('The workbook has {1} sheets, and none can have the position {2}.' format: {
+						 sheets size.
+						 aPosition }) ].
+	^ XLSXSheetReorderingPlan for: (XLSXSheetReordering of: aSheet to: aPosition)
+]
+
+{ #category : 'editing' }
 XLSXWorkbook >> planToRemoveSheet: aSheet [
 	"The same edit, which says why it is not possible or which parts it changes, and is made only when it runs."
 
 	self checkHasSheet: aSheet.
 	^ XLSXSheetRemovalPlan for: (XLSXSheetRemoval of: aSheet)
+]
+
+{ #category : 'editing' }
+XLSXWorkbook >> planToRenameSheet: aSheet to: aString [
+	"See #planToRemoveSheet:."
+
+	self checkHasSheet: aSheet.
+	self checkSheetName: aString for: aSheet.
+	^ XLSXSheetRenamingPlan for: (XLSXSheetRenaming of: aSheet to: aString)
 ]
 
 { #category : 'printing' }
@@ -361,6 +377,20 @@ XLSXWorkbook >> readSheets [
 
 	sheets := (self document root elementsAt: #sheets named: #sheet) asOrderedCollection collect: [ :each |
 		          XLSXSheet new setWorkbook: self element: each ]
+]
+
+{ #category : 'private' }
+XLSXWorkbook >> reasonAgainstName: aString for: aSheet [
+	"The rules of Excel, which repairs a workbook that breaks them. It counts a character beyond the first 65536 of Unicode as two."
+
+	aString trimBoth ifEmpty: [ ^ 'it is empty' ].
+	aString size + (aString count: [ :each | each charCode > 65535 ]) > 31 ifTrue: [ ^ 'it has more than 31 characters' ].
+	(aString anySatisfy: [ :each | (':\/?*[]' includes: each) or: [ each charCode < 32 ] ]) ifTrue: [
+		^ 'it has one of the characters : \ / ? * [ ]' ].
+	(aString first = $' or: [ aString last = $' ]) ifTrue: [ ^ 'it begins or ends with an apostrophe' ].
+	(aString isSameXLSXNameAs: 'History') ifTrue: [ ^ 'Excel keeps it for itself' ].
+	(sheets anySatisfy: [ :each | each ~~ aSheet and: [ each isNamed: aString ] ]) ifTrue: [ ^ 'another sheet has it' ].
+	^ nil
 ]
 
 { #category : 'private' }
@@ -386,6 +416,13 @@ XLSXWorkbook >> removeSheet: aSheet [
 	"Remove the sheet with its comments, its drawings and its own names. An error is signaled, and nothing changes, when a formula, a name or a chart of another sheet needs it."
 
 	(self planToRemoveSheet: aSheet) run
+]
+
+{ #category : 'editing' }
+XLSXWorkbook >> renameSheet: aSheet to: aString [
+	"Give the sheet another name. The formulas, the names, the charts, the links and the pivot tables that use the old one get the new one too. The strings in formulas and the macros keep what they say."
+
+	(self planToRenameSheet: aSheet to: aString) run
 ]
 
 { #category : 'private' }
@@ -471,10 +508,24 @@ XLSXWorkbook >> sheets [
 	^ sheets select: [ :each | each isWorksheet ]
 ]
 
+{ #category : 'editing' }
+XLSXWorkbook >> sheetsMoved [
+	"The formulas that use all the sheets between two others may read them in another order."
+
+	self placesMoved.
+	orderChanged := true
+]
+
 { #category : 'accessing' }
 XLSXWorkbook >> styles [
 
 	^ styles ifNil: [ styles := XLSXStyles of: part ]
+]
+
+{ #category : 'private' }
+XLSXWorkbook >> takeOrder: aCollection [
+
+	sheets := aCollection asOrderedCollection
 ]
 
 { #category : 'editing' }
@@ -485,9 +536,9 @@ XLSXWorkbook >> updateResults [
 	(changedAreas isNil and: [ formulasMoved not ]) ifTrue: [ ^ self ].
 	areas := changedAreas ifNil: [ #(  ) ].
 	changedAreas := nil.
-	(self dependencies dependentsOf: areas placesMoved: formulasMoved) do: [ :each |
-		each sheet dropResultsIn: each resultArea ].
-	formulasMoved := false
+	orderChanged ifTrue: [ self dependencies noteNewOrder ].
+	(self dependencies dependentsOf: areas placesMoved: formulasMoved) do: [ :each | each sheet dropResultsIn: each resultArea ].
+	formulasMoved := orderChanged := false
 ]
 
 { #category : 'editing' }

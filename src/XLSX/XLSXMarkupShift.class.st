@@ -186,6 +186,7 @@ XLSXMarkupShift >> visit: anElement [
 	name == #tableColumns ifTrue: [ ^ self visitTableColumns: anElement ].
 	(#( calculatedColumnFormula totalsRowFormula ) includes: name) ifTrue: [ ^ self visitTableFormula: anElement ].
 	(#( control controlPr ) includes: name) ifTrue: [ self visitControl: anElement ].
+	name == #hyperlink ifTrue: [ self visitLink: anElement ].
 	name == #dataRef ifTrue: [ ^ self visitConsolidated: anElement ].
 	(name == #f and: [ anElement elements isEmpty ]) ifTrue: [
 			plan planFormula: anElement of: self place in: document.
@@ -278,6 +279,19 @@ XLSXMarkupShift >> visitControl: anElement [
 				of: anElement
 				place: 'a control'
 				sheet: sheet
+				in: document ]
+]
+
+{ #category : 'visiting' }
+XLSXMarkupShift >> visitLink: anElement [
+	"The place that the link leads to. With a relationship, it is a place in another file."
+
+	(anElement prefixedAttributeAt: #id) ifNotNil: [ ^ self ].
+	(anElement attributeAt: #location) ifNotNil: [ :location |
+			plan
+				set: #location
+				of: anElement
+				to: (shift linkTo: location)
 				in: document ]
 ]
 

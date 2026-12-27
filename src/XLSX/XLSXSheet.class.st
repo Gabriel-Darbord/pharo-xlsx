@@ -595,6 +595,13 @@ XLSXSheet >> name [
 	^ name
 ]
 
+{ #category : 'initialization' }
+XLSXSheet >> name: aString [
+	"See XLSXWorkbook>>#renameSheet:to:, which changes the file too."
+
+	name := aString
+]
+
 { #category : 'accessing' }
 XLSXSheet >> part [
 

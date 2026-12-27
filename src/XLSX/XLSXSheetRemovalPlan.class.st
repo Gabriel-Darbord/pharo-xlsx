@@ -14,6 +14,12 @@ Class {
 	#tag : 'Editing'
 }
 
+{ #category : 'accessing' }
+XLSXSheetRemovalPlan >> allSheets [
+
+	^ super allSheets copyWithout: shift sheet
+]
+
 { #category : 'planning' }
 XLSXSheetRemovalPlan >> checkSheet [
 
@@ -72,7 +78,7 @@ XLSXSheetRemovalPlan >> nameElements [
 	^ super nameElements reject: [ :each | (each integerAt: #localSheetId) = self index ]
 ]
 
-{ #category : 'accessing' }
+{ #category : 'private' }
 XLSXSheetRemovalPlan >> namesOfPartsToChange [
 	"The parts that go, and those that list them."
 
@@ -87,7 +93,7 @@ XLSXSheetRemovalPlan >> partsWithType: aString do: aBlock [
 	(workbook package partsWithType: aString) reject: [ :each | self removedParts includes: each ] thenDo: aBlock
 ]
 
-{ #category : 'editing' }
+{ #category : 'running' }
 XLSXSheetRemovalPlan >> perform [
 
 	| package index |

@@ -186,8 +186,12 @@ XLSXCellFormulaShift >> text: tokens from: aReference to: anotherReference [
 { #category : 'private' }
 XLSXCellFormulaShift >> textOf: aCell [
 
-	^ (shift textOf: (aCell formulaObject tokensAt: aCell reference) in: sheet) ifNil: [
-			  plan refuseFormula: aCell formula of: ('the cell {1} of the sheet {2}' format: {
-						   aCell reference.
-						   sheet name printString }) ]
+	| old new |
+	old := aCell formulaObject tokensAt: aCell reference.
+	new := (shift textOf: old in: sheet) ifNil: [
+			       plan refuseFormula: aCell formula of: ('the cell {1} of the sheet {2}' format: {
+						        aCell reference.
+						        sheet name printString }) ].
+	new size > XLSXFormula maximumSize ifTrue: [ plan checkSizeOf: new from: (XLSXFormulaScanner textOf: old) ].
+	^ new
 ]

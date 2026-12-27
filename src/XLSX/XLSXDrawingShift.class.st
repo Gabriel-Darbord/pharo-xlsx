@@ -171,15 +171,20 @@ XLSXDrawingShift >> planOldDrawing [
 						ifTrue: [ plan edit: document with: [ document removeElement: shape ] ]
 						ifFalse: [
 								self planOldAnchorOf: data.
-								self planOldFormulasIn: data ] ] ]
+								self planOldFormulasIn: data of: shift sheet ] ] ]
 ]
 
 { #category : 'planning' }
-XLSXDrawingShift >> planOldFormulasIn: anElement [
+XLSXDrawingShift >> planOldFormulasIn: anElement of: aSheet [
+	"A control names no sheet when it uses cells of its own one."
 
 	anElement withAllElementsDo: [ :each |
 			(#( FmlaLink FmlaRange FmlaGroup FmlaTxbx FmlaPict FmlaMacro ) includes: each name) ifTrue: [
-				plan planFormula: each of: 'a control' in: document ] ]
+					plan
+						planFormula: each
+						of: 'a control'
+						sheet: aSheet
+						in: document ] ]
 ]
 
 { #category : 'planning' }

@@ -116,6 +116,13 @@ XLSXShift >> last [
 	^ first + count - 1
 ]
 
+{ #category : 'places' }
+XLSXShift >> linkTo: aString [
+	"Where the link to a place of the workbook goes, such as May!A1. As in Excel, a link still shows the same address when the cells move."
+
+	^ aString
+]
+
 { #category : 'moving' }
 XLSXShift >> moveCells [
 	"Give the cells their new places in memory. The formulas and the rest are already right."
@@ -153,6 +160,13 @@ XLSXShift >> movesCellsOf: aSheet [
 { #category : 'accessing' }
 XLSXShift >> nameOfSheet: aString [
 	"The name that the sheet with this name has afterwards."
+
+	^ aString
+]
+
+{ #category : 'places' }
+XLSXShift >> pivotTableNamed: aString [
+	"The name that a chart gives to its pivot table. It has the name of the sheet in it."
 
 	^ aString
 ]
