@@ -77,8 +77,8 @@ grow by 200 MB, and openpyxl must read the same values.
 
 **Planted faults.** The checks must find faults, so `plant_faults.py` plants some, one at a time: a lost
 relationship, a date one day wrong, a wrong shared string, an edit refused without need, a local name with the old number
-of its sheet, a text in a formula that moved as if it were a reference, a drawing left behind and a result that is no
-longer true.
+of its sheet, a text in a formula that moved as if it were a reference, a drawing left behind, the old formula of the
+totals of a table, a table that says it has no data when it has a record, and a result that is no longer true.
 
 **Examples.** The examples of this documentation run, and give the results that are written beside them.
 

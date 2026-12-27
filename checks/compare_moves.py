@@ -116,6 +116,10 @@ class Same:
     def table(self, name, area, sheet):
         return self.areas(area, sheet)
 
+    def is_blank(self, name, table, sheet):
+        """Whether the only row of the table is the place of its first record."""
+        return bool(table.insertRow)
+
     def place(self, row, column, sheet):
         """Where the cell is afterwards, or None."""
         if not self.is_moved(sheet):
@@ -140,6 +144,11 @@ class Move(Same):
 
     def is_moved(self, sheet):
         return sheet is not None and sheet.lower() == self.sheet.lower()
+
+    def is_blank(self, name, table, sheet):
+        _, top, _, bottom = range_boundaries(table.ref)
+        is_split = self.is_moved(sheet) and self.axis == "rows" and self.adds and top < self.at <= bottom
+        return not is_split and super().is_blank(name, table, sheet)
 
     def interval(self, first, last):
         limit, number, at = LIMITS[self.axis], self.number, self.at
@@ -175,7 +184,8 @@ class Reorder(Same):
 
 
 class Growth(Move):
-    """A table gets one row after its last one. Whole rows are added when the cells below are not free."""
+    """A table gets one row after its last one. Whole rows are added when the cells below are not free.
+    The first record of a table without data goes to its blank row."""
 
     number, adds, axis = 1, True, "rows"
 
@@ -187,8 +197,10 @@ class Growth(Move):
         self.totals = table.totalsRowCount or 0
         self.last = bottom - self.totals
         self.firsts = {top, top + (1 if table.headerRowCount is None else table.headerRowCount)}
-        self.at = self.last + 1
-        self.inserts = bool(self.totals) or self.is_used(page)
+        row = [page._cells.get((self.last, column)) for column in range(self.left, self.right + 1)]
+        self.fills = bool(table.insertRow) and max(self.firsts) == self.last and all(cell is None or cell.value is None for cell in row)
+        self.at = self.last + (0 if self.fills else 1)
+        self.inserts = not self.fills and (bool(self.totals) or self.is_used(page))
 
     def is_used(self, page):
         for column in range(self.left, self.right + 1):
@@ -213,7 +225,7 @@ class Growth(Move):
         if not all(match and match[2] and match[4] for match in corners):
             return False
         left, top, right, bottom = range_boundaries(text.replace("$", ""))
-        return bottom == self.last and top in self.firsts and self.left <= left and right <= self.right
+        return not self.fills and bottom == self.last and top in self.firsts and self.left <= left and right <= self.right
 
     def grown(self, text):
         first, _, last = text.partition(":")
@@ -249,8 +261,13 @@ class Growth(Move):
     def table(self, name, area, sheet):
         if sheet == self.sheet and name == self.name:
             left, top, right, bottom = range_boundaries(area)
-            return [f"{get_column_letter(left)}{top}:{get_column_letter(right)}{bottom + 1}"]
+            return [f"{get_column_letter(left)}{top}:{get_column_letter(right)}{bottom + (0 if self.fills else 1)}"]
         return self.areas(area, sheet)
+
+    def is_blank(self, name, table, sheet):
+        if (sheet, name) == (self.sheet, self.name):
+            return False
+        return super().is_blank(name, table, sheet) if self.inserts else bool(table.insertRow)
 
 
 def number_of(text):
@@ -413,7 +430,7 @@ def describe(book, results, move):
             if move.areas(each.sqref, name)
         )
         found["filter", title] = move.areas(sheet.auto_filter.ref or "", name)
-        found["tables", title] = sorted((key, move.table(key, table.ref, name)) for key, table in dict.items(sheet.tables))
+        found["tables", title] = sorted((key, move.table(key, table.ref, name), move.is_blank(key, table, name)) for key, table in dict.items(sheet.tables))
         for key, each in sheet.defined_names.items():
             found["name", title, key] = move.formula(each.value or "", None)
         found["print area", title] = move.formula(sheet.print_area, None) if sheet.print_area else ""
@@ -608,7 +625,7 @@ def differences(before, copy, move):
         uncertain.update(key for key in found if key[0] in ("cell", "result") and is_new(key, move))
     if isinstance(move, Move) and move.axis == "columns" and move.adds:
         # The new columns of a table have a name, which its first row shows.
-        for _, areas in found["tables", move.sheet]:
+        for _, areas, _ in found["tables", move.sheet]:
             left, top, right, _ = range_boundaries(areas[0])
             for column in range(max(left, move.at), min(right, move.at + move.number - 1) + 1):
                 if str(found.get(("result", move.sheet, (top, column)), "")).startswith("Column"):

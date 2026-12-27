@@ -111,6 +111,23 @@ def a_drawing_left_behind(old, new):
             return
 
 
+def an_old_formula_of_totals(old, new):
+    pattern = rb"<totalsRowFormula>[^<]*</totalsRowFormula>"
+    for name in sorted(new):
+        if name.startswith("xl/tables/table") and name in old:
+            before, after = re.search(pattern, old[name]), re.search(pattern, new[name])
+            if before and after and before[0] != after[0]:
+                new[name] = new[name].replace(after[0], before[0])
+                return
+
+
+def a_blank_row_with_a_record(old, new):
+    for name in sorted(new):
+        if name.startswith("xl/tables/table") and b' insertRow="1"' in old.get(name, b"") and b" insertRow=" not in new[name]:
+            new[name] = new[name].replace(b"<table ", b'<table insertRow="1" ', 1)
+            return
+
+
 def a_wrong_number_of_a_sheet(_, parts):
     text, name = parts["xl/workbook.xml"].decode(), "xl/workbook.xml"
     if text.count("<sheet ") > 1:
@@ -161,6 +178,8 @@ FAULTS = [
     ("sequences", "a local name with the number of another sheet", in_sequence(a_wrong_number_of_a_sheet)),
     ("sequences", "a text in a formula that moved as a reference", in_a_sheet(r"(<f[^>]*>[^<\"]*\"[^\"<]*![A-Z]+)(\d+)", day_after)),
     ("sequences", "a drawing left behind", in_sequence(a_drawing_left_behind)),
+    ("sequences", "the old formula of the totals of a table", in_sequence(an_old_formula_of_totals)),
+    ("sequences", "a table with a record that still says it has none", in_sequence(a_blank_row_with_a_record)),
     ("sequences", "a result that is no longer true", in_a_sheet(r"</f></c>", "</f><v>1</v></c>")),
 ]
 NUMBER_OF_SEQUENCES = 10

@@ -167,13 +167,14 @@ class Maker:
                     self.set(sheet, row, column, Cell(value=value, style=random.randrange(5)))
 
     def make_table(self, sheet, number):
-        """Rows 18 and after. The last column has a formula for all the rows."""
+        """Rows 18 and after. The last column has a formula for all the rows. A blank table has one row, for its first record."""
         random = self.random
-        rows, totals = random.randint(1, 5), self.chance(50)
+        is_blank = self.chance(20)
+        rows, totals = 1 if is_blank else random.randint(1, 5), self.chance(50)
         top, bottom = 18, 18 + rows + totals
         ids = sheet.columns.ids[1:5]
         columns = [Column(name, each) for name, each in zip(("Item", "Price", "Piece's", "Total"), ids)]
-        table = Table(f"Sales{number}", Area.at(sheet, top, 2, bottom, 5), columns, totals)
+        table = Table(f"Sales{number}", Area.at(sheet, top, 2, bottom, 5), columns, totals, is_blank)
         price = Field(table, columns[1], True) if self.chance(50) else Seen(None, top + 1, False, 3, False)
         parts = [price, "*2"]
         if self.chance(40):
@@ -181,11 +182,16 @@ class Maker:
             parts += ["+", Reference(Area.at(other, 3, 2, 3, 2), [(True, True)] * 2, [other])]
         if self.chance(30):
             parts += ["/SUM(", Reference(Area.at(sheet, top + 1, 3, top + rows, 3), [(True, True)] * 2, [], True), ")"]
+        if self.chance(20):
+            parts += ["+N(", Seen(None, top, False, 4, False), ")"]
         columns[3].formula = Formula(*parts)
         for column, each in enumerate(columns, 2):
             self.set(sheet, top, column, Cell(value=each.name))
         for row in range(top + 1, top + 1 + rows):
             style = random.randrange(5)
+            if is_blank:
+                self.set(sheet, row, random.randint(2, 5), Cell(style=style))
+                break
             for column, value in enumerate((f"item {row}", row * 1.5, row), 2):
                 self.set(sheet, row, column, Cell(value=value, style=style))
             formula = Book.column_formula(table, columns[3], row)
@@ -195,6 +201,12 @@ class Maker:
             columns[3].total = "sum"
             formula = Formula("SUBTOTAL(109,", Field(table, columns[3]), ")")
             self.set(sheet, bottom, 5, Cell(formula=formula, result=self.new_result()))
+            if self.chance(60):
+                columns[1].total = "custom"
+                prices = self.area_reference(sheet, sheet, top + 1, 3, top + rows, 3, self.chance(20))
+                other = Reference(Area.at(sheet, bottom, 5, bottom, 5), [(self.chance(30), self.chance(30))] * 2)
+                formula = Formula("SUM(", prices, ")", *random.choice([[], ["+", other], ["/", self.reference(sheet)]]))
+                self.set(sheet, bottom, 3, Cell(formula=formula, result=self.new_result()))
         sheet.tables.append(table)
         if self.chance(40):
             self.set(sheet, bottom + random.randint(1, 3), random.randint(2, 7), Cell(value="below"))
@@ -596,12 +608,16 @@ class Writer:
         columns = ""
         for index, column in enumerate(table.columns, 1):
             content = f"<calculatedColumnFormula>{escape(column.formula.text(self.book))}</calculatedColumnFormula>" if column.formula else ""
+            if column.total == "custom":
+                formula = table.sheet.at(table.area.box()[1], table.sheet.columns.place(column.identity)).formula
+                content += f"<totalsRowFormula>{escape(formula.text(self.book))}</totalsRowFormula>"
             label = "All" if table.has_totals and index == 1 else None
             columns += element("tableColumn", {"id": index, "name": column.name, "totalsRowLabel": label, "totalsRowFunction": column.total}, content)
         top, bottom, left, right = table.area.box()
         filtered = f"{letters(left)}{top}:{letters(right)}{bottom - table.has_totals}"
         attributes = {"xmlns": SPREADSHEET, "id": number, "name": table.name, "displayName": table.name, "ref": table.area.text()}
         attributes.update({"totalsRowCount": 1} if table.has_totals else {"totalsRowShown": 0})
+        attributes.update({"insertRow": 1} if table.is_blank else {})
         content = element("autoFilter", {"ref": filtered}) + element("tableColumns", {"count": len(table.columns)}, columns) + '<tableStyleInfo name="TableStyleLight1"/>'
         self.add(f"xl/tables/table{number}.xml", element("table", attributes, content), "spreadsheetml.table")
 

@@ -127,10 +127,14 @@ def expected_sheet(book, sheet):
         widths.update({column: normal_width(attributes) for column in range(first, min(last, COLUMNS) + 1)})
     tables = []
     for table in sheet.tables:
-        columns = [(each.name, each.formula and each.formula.text(book), each.total) for each in table.columns]
         top, bottom, left, right = table.area.box()
+        columns = []
+        for each in table.columns:
+            # The table says the formula of its totals again.
+            total = sheet.at(bottom, sheet.columns.place(each.identity)).formula.text(book) if each.total == "custom" else None
+            columns.append((each.name, each.formula and each.formula.text(book), each.total, total))
         filtered = f"{letters(left)}{top}:{letters(right)}{bottom - table.has_totals}"
-        tables.append((table.name, table.area.text(), filtered, table.has_totals, columns))
+        tables.append((table.name, table.area.text(), filtered, table.has_totals, table.is_blank, columns))
     start = sheet.filter and sheet.filter.places("columns")[0]
     comments = {f"{letters(sheet.columns.place(key[1]))}{sheet.rows.place(key[0])}": text for key, text in sheet.comments.items()}
     return {
@@ -222,6 +226,8 @@ class File:
             self.sheet_parts[each.get("name")] = part
             for kind, fact in self.read_sheet(part, each.get("name")).items():
                 facts[kind, each.get("name")] = fact
+        if not any(facts["selected", name] for name in names):  # As when the selected sheet goes. The open tab is selected then.
+            facts["selected", facts["active"]] = True
         return facts
 
     def read_sheet(self, part, name):
@@ -321,12 +327,13 @@ class File:
         root = self.root(part)
         columns = []
         for each in root.iter("{*}tableColumn"):
-            formula = each.findtext("{*}calculatedColumnFormula")
-            columns.append((each.get("name"), formula and normal(formula), each.get("totalsRowFunction")))
+            formula, total = (each.findtext("{*}" + name) for name in ("calculatedColumnFormula", "totalsRowFormula"))
+            columns.append((each.get("name"), formula and normal(formula), each.get("totalsRowFunction"), total and normal(total)))
         numbers = [each.get("id") for each in root.iter("{*}tableColumn")]
         if len(set(numbers)) < len(numbers) or int(root.find("{*}tableColumns").get("count")) != len(numbers):
             columns.append("wrong numbers of columns")
-        return root.get("name"), root.get("ref"), root.find("{*}autoFilter").get("ref"), root.get("totalsRowCount") == "1", columns
+        filtered = root.find("{*}autoFilter").get("ref")
+        return root.get("name"), root.get("ref"), filtered, root.get("totalsRowCount") == "1", root.get("insertRow") == "1", columns
 
     def read_drawings(self, part, facts):
         relations = self.related(part)
@@ -393,10 +400,11 @@ def contents(book):
 
 
 def check_parts(before, after, old, new, edits):
-    """The parts that nothing touched."""
+    """The parts that nothing touched, and those that go."""
     one, other = contents(before), contents(after)
     kinds = {edit["op"] for edit, answer in edits if answer is None}
     gone = {part for sheet in before.sheets if sheet.number not in {each.number for each in after.sheets} for part in parts_of(sheet)}
+    gone -= {new.sheet_parts[each.name] for each in after.sheets if each.number is None}  # A new sheet may take a free name.
     free = {"xl/workbook.xml", "xl/sharedStrings.xml"}
     if kinds & {"addSheet", "removeSheet"}:
         free |= {"[Content_Types].xml", "xl/_rels/workbook.xml.rels"}

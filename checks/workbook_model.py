@@ -221,15 +221,17 @@ class Cell:
 
 
 class Column:
-    """A column of a table."""
+    """A column of a table. Its total is a function such as sum, or custom when the cell has a formula of its own."""
 
     def __init__(self, name, identity, formula=None, total=None):
         self.name, self.identity, self.formula, self.total = name, identity, formula, total
 
 
 class Table:
-    def __init__(self, name, area, columns, has_totals):
-        self.name, self.area, self.columns, self.has_totals = name, area, columns, has_totals
+    """One that is blank has no data: its only row is the place of the first record."""
+
+    def __init__(self, name, area, columns, has_totals, is_blank=False):
+        self.name, self.area, self.columns, self.has_totals, self.is_blank = name, area, columns, has_totals, is_blank
 
     @property
     def sheet(self):
@@ -406,6 +408,10 @@ class Book:
         old = sheet.at(row, column)
         cell.style = old.style if old else sheet.style_for_new(column)
         sheet.cells[sheet.key(row, column)] = cell
+        if cell.value is not None or cell.formula:
+            for table in sheet.tables:
+                if intersect((row, row, column, column), (*table.data(), *table.area.box()[2:])):
+                    table.is_blank = False
         self.drop_results([(sheet, (row, row, column, column))])
 
     def insertRows(self, sheet, place, count):
@@ -513,6 +519,8 @@ class Book:
         for table in sheet.tables:
             if change.kind == "columns" and table.area.is_split_by(change):
                 inside.append((table, change.place - table.area.places("columns")[0]))
+            if change.kind == "rows" and table.area.is_split_by(change):
+                table.is_blank = False
         new = getattr(sheet, change.kind).insert(change.place, change.count)
         index = 1 if change.kind == "rows" else 0
         if change.place <= sheet.frozen[index]:
@@ -703,13 +711,15 @@ class Book:
     # Tables
 
     def addRows(self, table, rows):
-        """After the last row of data. What covers all the data grows, and the totals go down."""
+        """After the last row of data. What covers all the data grows, and the totals go down.
+        The first record of a blank table fills its row."""
         table = self.table(table)
-        sheet, count = table.sheet, len(rows)
+        fills = table.is_blank
+        sheet, count = table.sheet, len(rows) - fills
         first, last = table.data()
         left, right = table.area.places("columns")
         below = (last + 1, last + count, left, right)
-        needs_room = table.has_totals or self.is_used(sheet, below)
+        needs_room = count > 0 and (table.has_totals or self.is_used(sheet, below))
         change = Change(sheet, "rows", True, last + 1, count)
         if needs_room and any(each is not table and each.area.is_split_by(change) for each in sheet.tables):
             raise Refusal("the table beside would be cut")
@@ -736,7 +746,9 @@ class Book:
         above = [(sheet.at(last, column), sheet.style_for_new(column)) for column in range(left, right + 1)]
         if needs_room:
             self.insert(change)
-        new = sheet.rows.ids[last : last + count]
+        table.is_blank = False
+        new = sheet.rows.ids[last - fills : last + count]
+        filled = []
         for area in [each.area for each in covering] + areas:
             area.ends["rows"] = area.ends["rows"][0], new[-1]
         if not table.has_totals:
@@ -745,7 +757,7 @@ class Book:
             for column, (model, style), value in zip(table.columns, above, values):
                 formula = None
                 if value is None and column.formula:
-                    formula = self.column_formula(table, column, last + 1 + index)
+                    formula = self.column_formula(table, column, last + 1 - fills + index)
                 key = new[index], column.identity
                 if model:
                     style = model.style
@@ -754,9 +766,11 @@ class Book:
                 elif value is None and not formula:
                     continue
                 sheet.cells[key] = Cell(value=value, formula=formula, style=style)
-        strict = [(sheet, (last + 1, last + count, left, right))]
-        self.drop_results(strict)
-        self.drop_results([(sheet, self.stripe(change))], unsure=True)
+                if fills and index == 0 and (value is not None or formula):
+                    place = sheet.columns.place(column.identity)
+                    filled.append((sheet, (last, last, place, place)))
+        self.drop_results(filled + ([(sheet, (last + 1, last + count, left, right))] if count else []))
+        self.drop_results([(sheet, (last + 1 - fills, last + count, 1, LAST_COLUMN))], unsure=True)
 
     @staticmethod
     def column_formula(table, column, row):
