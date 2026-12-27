@@ -521,7 +521,7 @@ def check(task):
     outcomes = Counter((edit["op"], "refused" if answer else "made") for edit, answer in zip(edits, wanted))
     if isinstance(answers, str):
         return number, outcomes, [answers]
-    problems = []
+    problems = list(book.wrong_columns())
     for index, (edit, one, other) in enumerate(zip(edits, wanted, answers), 1):
         if (one is None) != (other is None):
             shown = {key: value for key, value in edit.items() if key[0] != "_"}

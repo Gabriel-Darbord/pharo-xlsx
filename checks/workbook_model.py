@@ -217,6 +217,7 @@ class Cell:
     def __init__(self, value=None, formula=None, style=0, result=None, array=None, shared=None):
         self.value, self.formula, self.style, self.result = value, formula, style, result
         self.array, self.shared = array, shared
+        self.column = None  # The one of a table that gave the formula.
         self.must_go = self.may_go = formula is not None and result is None
 
 
@@ -602,22 +603,24 @@ class Book:
         """The rules and the columns of tables with their new formulas. A column counts as a rule for
         its cells below the header. What goes with its cells needs no formula."""
         found, gone = [], self.gone(change)
-        owners = [(home, rule, rule.areas) for home, rule in self.rules()]
+        owners = [(home, rule, rule.areas, None) for home, rule in self.rules()]
         for home in self.sheets:
             for table in home.tables:
                 first, last = table.data()
+                # The first row of data is the one below the header, and it may be a new one.
+                top = change.new_place(first - 1) + 1 if home is change.sheet and change.kind == "rows" else None
                 for column in table.columns:
                     if column.formula:
                         place = home.columns.place(column.identity)
-                        owners.append((home, column, [Area.at(home, first, place, last, place)]))
-        for home, owner, areas in owners:
+                        owners.append((home, column, [Area.at(home, first, place, last, place)], top))
+        for home, owner, areas, top in owners:
             if home is not change.sheet or any(area.without(change.kind, gone) for area in areas):
                 self.check_formula(owner.formula, change, gone)
-                found.append((owner, self.new_rule(change, home, areas, owner.formula)))
+                found.append((owner, self.new_rule(change, home, areas, owner.formula, top)))
         return found
 
-    def new_rule(self, change, home, areas, formula):
-        """The formula of a rule for its new first cell. Each cell of the rule has to use the same
+    def new_rule(self, change, home, areas, formula, top):
+        """The formula of a rule for its new first cell, which is in the row top when there is one. Each cell of the rule has to use the same
         cells as before, and one text has to be right for all of them."""
         moves, by_rows, gone = home is change.sheet, change.kind == "rows", self.gone(change)
         along, across = (0, 2) if by_rows else (2, 0)
@@ -626,7 +629,7 @@ class Book:
         cells = {each for box in boxes for each in range(box[along], box[along + 1] + 1)}
         kept = [each for each in cells if not moves or change.new_place(each)]
         start = min(box[along] for box in boxes)
-        new_start = min(change.new_place(each) if moves else each for each in kept)
+        new_start = top or min(change.new_place(each) if moves else each for each in kept)
         sideways = min(box[across] for box in kept_boxes) - min(box[across] for box in boxes)
 
         def new_part(part):
@@ -644,6 +647,8 @@ class Book:
             if len(ways) > 1:
                 raise Refusal("the cells of a rule would need different formulas")
             new = ways.pop() + (0 if fixed else new_start)
+            if new < 1:
+                raise Refusal("the formula would use a cell outside the sheet")
             if by_rows:
                 return Seen(sheet, new, row_fixed, column + (0 if column_fixed else sideways), column_fixed)
             return Seen(sheet, row + (0 if row_fixed else sideways), row_fixed, new, column_fixed)
@@ -766,6 +771,7 @@ class Book:
                 elif value is None and not formula:
                     continue
                 sheet.cells[key] = Cell(value=value, formula=formula, style=style)
+                sheet.cells[key].column = column if formula else None
                 if fills and index == 0 and (value is not None or formula):
                     place = sheet.columns.place(column.identity)
                     filled.append((sheet, (last, last, place, place)))
@@ -786,6 +792,18 @@ class Book:
             return Reference(area, (signs, signs), [part.sheet] if part.sheet else [])
 
         return Formula(*(part.copy(part.area.copy()) if isinstance(part, Reference) else in_row(part) for part in column.formula.parts))
+
+    def wrong_columns(self):
+        """The cells whose formula is not the one of their column any more. Both followed each edit on their own."""
+        for sheet in self.sheets:
+            for table in sheet.tables:
+                for row in range(table.data()[0], table.data()[1] + 1):
+                    for column in table.columns:
+                        cell = sheet.cells.get((sheet.rows.ids[row - 1], column.identity))
+                        if cell and cell.column is column:
+                            own, common = cell.formula.text(self), self.column_formula(table, column, row).text(self)
+                            if own != common:
+                                yield f"the model: {sheet.name}, row {row}: {own}, and {common} for the column"
 
     @staticmethod
     def is_used(sheet, box):

@@ -195,7 +195,9 @@ class Maker:
             for column, value in enumerate((f"item {row}", row * 1.5, row), 2):
                 self.set(sheet, row, column, Cell(value=value, style=style))
             formula = Book.column_formula(table, columns[3], row)
-            self.set(sheet, row, 5, Cell(formula=formula, result=self.new_result(), style=style))
+            cell = Cell(formula=formula, result=self.new_result(), style=style)
+            cell.column = columns[3]
+            self.set(sheet, row, 5, cell)
         if totals:
             self.set(sheet, bottom, 2, Cell(value="All"))
             columns[3].total = "sum"

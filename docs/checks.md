@@ -51,6 +51,7 @@ one that is not true any more. So a library that refuses more than it should doe
 cell, row, column and sheet an identity of its own. It says what must be in the file at the end, which edits must be
 refused, and which results of formulas must be gone. A script reads the XML of the file for this, and compares
 what openpyxl 3.1.5 and Apache POI 5.5.1 read too. The parts that the model says are the same must have the same bytes.
+In the model, the cells of a table must also still have the formula of their column.
 
 **The same edits with Apache POI.** POI moves rows and columns, and renames, moves and removes sheets, in 700 simple
 workbooks. The library makes the same edits, and POI reads both. POI leaves some things that the library does.
