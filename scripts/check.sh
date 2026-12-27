@@ -28,7 +28,7 @@ work=$(cd "$work" && pwd)
 originals=$work/originals
 # The two workbooks of plant_faults.py are in each sample.
 find "$all" -maxdepth 1 -name '*.xls[xm]' | LC_ALL=C sort |
-  awk -v every="$every" 'NR % every == 0 || /\/(45544|56644)\.xlsx$/' |
+  awk -v every="$every" 'NR % every == 0 || /\/(45544\.xlsx|ExcelWithAttachments\.xlsm)$/' |
   while IFS= read -r file; do ln -s "$file" "$originals/"; done
 echo "$(find "$originals" -type l | wc -l | tr -d ' ') workbooks"
 

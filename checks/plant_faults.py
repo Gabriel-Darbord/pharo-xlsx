@@ -19,8 +19,8 @@ from pathlib import Path
 HERE = Path(__file__).parent
 WORKBOOK = "45544.xlsx"
 SHEET = "xl/worksheets/sheet1.xml"
-# This one has a chart, and the area to print of a sheet.
-WORKBOOK_WITH_DRAWING = "56644.xlsx"
+# Its first sheet has a drawing below and right of the edits, and three names of its own.
+WORKBOOK_WITH_DRAWING = "ExcelWithAttachments.xlsm"
 
 
 def change_once(text, pattern, change):
