@@ -408,6 +408,8 @@ def check_parts(before, after, old, new, edits):
     free = {"xl/workbook.xml", "xl/sharedStrings.xml"}
     if kinds & {"addSheet", "removeSheet"}:
         free |= {"[Content_Types].xml", "xl/_rels/workbook.xml.rels"}
+    # The library writes no quotes that a name does not need. This shows when a sheet gets its first name back.
+    names = {edit["name"] for edit, answer in edits if answer is None and edit["op"] == "renameSheet"} & {sheet.name for sheet in before.sheets}
     for name, data in old.parts.items():
         if name in gone and name in new.parts:
             yield f"the part {name} is still there"
@@ -419,10 +421,16 @@ def check_parts(before, after, old, new, edits):
             continue
         elif name.startswith("xl/worksheets/sheet") and has_lost_results(name, old, new):
             continue
-        elif new.parts[name] != data:
+        elif new.parts[name] != data and without_quotes(new.parts[name], names) != without_quotes(data, names):
             yield f"the part {name} changed"
     if "addSheet" not in kinds and new.parts.keys() - old.parts.keys():
         yield f"new parts: {new.parts.keys() - old.parts.keys()}"
+
+
+def without_quotes(data, names):
+    for name in names:
+        data = data.replace(f"'{name}'!".encode(), f"{name}!".encode())
+    return data
 
 
 def parts_of(sheet):
