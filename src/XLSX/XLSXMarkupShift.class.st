@@ -108,6 +108,15 @@ XLSXMarkupShift >> isMoved [
 	^ shift movesCellsOf: sheet
 ]
 
+{ #category : 'private' }
+XLSXMarkupShift >> newFormulaArea [
+	"The cells of the column afterwards. New rows between the headers and the first row of data are data too."
+
+	| rows |
+	rows := self dataRowsOf: (shift area: self tableArea).
+	^ (shift area: formulaArea) withRowsFrom: rows firstRow to: rows lastRow
+]
+
 { #category : 'accessing' }
 XLSXMarkupShift >> place [
 	"For the errors."
@@ -201,6 +210,13 @@ XLSXMarkupShift >> setPlan: aPlan document: aDocument sheet: aSheet [
 	sheet := aSheet
 ]
 
+{ #category : 'private' }
+XLSXMarkupShift >> tableArea [
+	"The area of the table, whose part I read, or nil when it cannot be read."
+
+	^ XLSXArea from: (document root attributeAt: #ref ifAbsent: [ '' ]) ifInvalid: [ nil ]
+]
+
 { #category : 'visiting' }
 XLSXMarkupShift >> visit: anElement [
 	"Plan the edits for the element and what is in it. Answer whether it has to go, because its cells are lost."
@@ -276,10 +292,13 @@ XLSXMarkupShift >> visitChildrenOf: anElement [
 XLSXMarkupShift >> visitColumnFormula: anElement [
 	"The formula that Excel writes in the new rows of a table. It is written for the first row of data."
 
+	| formula |
 	anElement text ifEmpty: [ ^ false ].
+	formula := XLSXRelativeFormula text: anElement text sheet: sheet areas: { formulaArea }.
 	plan
-		setText: (((XLSXRelativeFormula text: anElement text sheet: sheet areas: { formulaArea }) shiftedBy: shift) ifNil: [
-				 shift refuseFormula: anElement text of: 'a table' in: plan ])
+		setText: ((self isMoved
+				  ifTrue: [ formula shiftedBy: shift to: self newFormulaArea ]
+				  ifFalse: [ formula shiftedBy: shift ]) ifNil: [ shift refuseFormula: anElement text of: 'a table' in: plan ])
 		of: anElement
 		in: document.
 	^ false
@@ -417,8 +436,7 @@ XLSXMarkupShift >> visitTableColumns: anElement [
 	"The columns of a table have no address, but the order of the cells. A column goes with its cells."
 
 	| area gone |
-	area := XLSXArea from: (document root attributeAt: #ref ifAbsent: [ '' ]) ifInvalid: [ ^ false ].
-	area := self dataRowsOf: area.
+	area := self dataRowsOf: (self tableArea ifNil: [ ^ false ]).
 	gone := OrderedCollection new.
 	anElement elements withIndexDo: [ :each :index |
 			formulaArea := area withColumnsFrom: area firstColumn + index - 1 to: area firstColumn + index - 1.

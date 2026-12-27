@@ -23,6 +23,23 @@ XLSXTableGrowthTest >> blankTableWith: aString [
 ]
 
 { #category : 'support' }
+XLSXTableGrowthTest >> bookWithColumnFormula: aString more: anotherString rows: anArray to: aNumber [
+	"A table A:B from the row 1, with more attributes. The formula is the one of the column B, and its cells double the column A in these rows of data."
+
+	^ self
+		  bookWithTable:
+			  ('ref="A1:B{1}" {2}><tableColumns count="2"><tableColumn id="1" name="a"/><tableColumn id="2" name="b"><calculatedColumnFormula>{3}</calculatedColumnFormula></tableColumn></tableColumns>'
+				   format: {
+						   aNumber.
+						   anotherString.
+						   aString })
+		  rows: (String streamContents: [ :stream |
+					   anArray do: [ :row |
+						   stream nextPutAll: ('<row r="{1}"><c r="A{1}"><v>{1}</v></c><c r="B{1}"><f>A{1}*2</f></c></row>' format: { row }) ] ])
+		  more: ''
+]
+
+{ #category : 'support' }
 XLSXTableGrowthTest >> bookWithTable: aTable rows: rows more: aString [
 	"The table is in the file of the only sheet, Data."
 
@@ -196,6 +213,28 @@ XLSXTableGrowthTest >> testCalculatedColumnsAndTotals [
 ]
 
 { #category : 'tests' }
+XLSXTableGrowthTest >> testColumnFormulaAfterNewFirstRow [
+	"The formula of a column is for the first row of data, and a new row below the headers becomes this row. A table without headers does not take a new row before its first one."
+
+	#( #( '' #( 2 3 ) 3 2 'A2*2' ) #( '' #( 2 3 ) 3 1 'A3*2' ) #( 'totalsRowCount="1"' #( 2 3 ) 4 2 'A2*2' )
+	   #( 'headerRowCount="0"' #( 1 2 3 ) 3 1 'A2*2' ) ) do: [ :each |
+			| book sheet |
+			book := self
+				        bookWithColumnFormula: ('A{1}*2' format: { each second first })
+				        more: each first
+				        rows: each second
+				        to: each third.
+			book sheets first insertRows: 1 before: each fourth.
+			book := self reread: book.
+			sheet := book sheets first.
+			self assert: ((self textOf: 'xl/tables/table1.xml' in: book) includesSubstring:
+					 ('<calculatedColumnFormula>{1}</calculatedColumnFormula>' format: { each last })).
+			sheet tables first addRow: #( 5 ).
+			self assert: (sheet formulaAt: 'B4') equals: 'A4*2'.
+			self assert: (sheet formulaAt: 'B5') equals: 'A5*2' ]
+]
+
+{ #category : 'tests' }
 XLSXTableGrowthTest >> testColumnFormulaOfTheRowAbove [
 	"The formula of a column is for the rows of data, and not for the totals, which move away."
 
@@ -346,6 +385,21 @@ XLSXTableGrowthTest >> testRefusals [
 	sheet at: 'A4' put: nil.
 	sheet tables first addRow: #( 1 ).
 	self assert: (self rereadSheet: sheet) tables first area asString equals: 'A1:C4'
+]
+
+{ #category : 'tests' }
+XLSXTableGrowthTest >> testRefusesColumnFormulaOutsideTheSheet [
+	"The only row uses the headers above it. Two new rows between them would need a formula that uses the row 0."
+
+	| sheet |
+	sheet := (self
+		          bookWithColumnFormula: 'N(B1)'
+		          more: ''
+		          rows: #( 2 )
+		          to: 2) sheets first.
+	self deny: (sheet planToInsertRows: 1 before: 2) isPossible.
+	self assert: (sheet planToInsertRows: 1 before: 1) isPossible.
+	self assert: (sheet planToInsertRows: 1 before: 3) isPossible
 ]
 
 { #category : 'tests' }

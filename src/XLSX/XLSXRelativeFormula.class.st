@@ -2,6 +2,8 @@
 I am one formula that a rule gives to all the cells of some areas, as a conditional format does. The formula is written for the first of these cells. The others read it as if it was copied to them.
 
 	(XLSXRelativeFormula text: 'A2>A1' sheet: sheet areas: areas) shiftedBy: shift	""the new text, or nil when no single text is right for all cells""
+
+The formula of a column of a table is written for the first row of data. This may be a new row, which was in none of the areas: shiftedBy:to: takes the area as it is afterwards.
 "
 Class {
 	#name : 'XLSXRelativeFormula',
@@ -124,6 +126,22 @@ XLSXRelativeFormula >> shiftedBy: aShift [
 	(along = 0 and: [ across = 0 ]) ifFalse: [
 		tokens := tokens collect: [ :each | axis across copy: (axis copy: each by: along) by: across ] ].
 	^ shift textOf: tokens in: sheet
+]
+
+{ #category : 'moving' }
+XLSXRelativeFormula >> shiftedBy: aShift to: anArea [
+	"The text for the first cell of the area, which is where the cells are afterwards. A new cell may be the first one there. Answer nil when no text is right, or when it would use a cell outside the sheet."
+
+	| text axis distance words |
+	text := (self shiftedBy: aShift) ifNil: [ ^ nil ].
+	axis := shift axis.
+	distance := (axis firstOf: anArea) - (self placeOf: (self firstKeptOf: areas first)).
+	distance = 0 ifTrue: [ ^ text ].
+	words := XLSXFormulaScanner tokensOf: text.
+	words select: [ :each | each isReference and: [ axis isRelative: each ] ] thenDo: [ :each |
+			each corners do: [ :corner |
+				((axis isFixedIn: corner) or: [ (axis numberOf: corner) + distance between: 1 and: axis maximum ]) ifFalse: [ ^ nil ] ] ].
+	^ XLSXFormulaScanner textOf: (words collect: [ :each | axis copy: each by: distance ])
 ]
 
 { #category : 'private' }
