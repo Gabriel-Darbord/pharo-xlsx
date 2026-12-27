@@ -219,6 +219,33 @@ XLSXTableGrowthTest >> testResults [
 ]
 
 { #category : 'tests' }
+XLSXTableGrowthTest >> testResultsOfAWholeTable [
+	"The name of the table alone means its data. A change elsewhere keeps the result, and a change in the data removes it."
+
+	| book |
+	book := self
+		        bookWithTable: 'ref="A1:A2"><tableColumns count="1"><tableColumn id="1" name="a"/></tableColumns>'
+		        rows:
+		        '<row r="1"><c r="A1" t="str"><v>a</v></c><c r="C1"><f>SUM(Sales)</f><v>1</v></c></row><row r="2"><c r="A2"><v>1</v></c></row>'
+		        more: ''.
+	book sheets first at: 'E5' put: 7.
+	self assert: (self reread: book) sheets first rows first values equals: #( 'a' nil 1 ).
+	book sheets first at: 'A2' put: 2.
+	self assert: (self reread: book) sheets first rows first values equals: #( 'a' nil nil )
+]
+
+{ #category : 'tests' }
+XLSXTableGrowthTest >> testRowsBeforeTheTotals [
+	"The rows are added by the sheet, between the data and the totals. The filter follows the data."
+
+	| book text |
+	book := self totalsBook.
+	book sheets first insertRows: 2 before: 4.
+	text := self textOf: 'xl/tables/table1.xml' in: book.
+	self assert: (text includesSubstring: 'ref="A1:D6" totalsRowCount="1"><autoFilter ref="A1:D5"/>')
+]
+
+{ #category : 'tests' }
 XLSXTableGrowthTest >> testStylesOfTheLastRow [
 	"The last cell has no format for a date, so the new one gets one."
 

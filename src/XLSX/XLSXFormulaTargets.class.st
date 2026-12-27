@@ -120,10 +120,10 @@ XLSXFormulaTargets >> addFunction: aToken [
 
 { #category : 'adding' }
 XLSXFormulaTargets >> addName: aToken [
-	"The words true and false, and the variables of LET and LAMBDA, read no cell."
+	"The words true and false, and the variables of LET and LAMBDA, read no cell. A table alone means all its data."
 
 	((#( 'true' 'false' ) includes: aToken text asLowercase) or: [ aToken isVariable ]) ifTrue: [ ^ true ].
-	^ self addName: aToken text ifAbsent: [ false ]
+	^ self addName: aToken text ifAbsent: [ self addTable: aToken text ]
 ]
 
 { #category : 'private' }

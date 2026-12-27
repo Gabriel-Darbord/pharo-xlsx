@@ -108,6 +108,24 @@ XLSXColumnMoveTest >> testCommentsGoWithTheirCells [
 ]
 
 { #category : 'tests' }
+XLSXColumnMoveTest >> testDrawingThatLosesItsEnd [
+	"The column of the end is removed. The drawing then ends where that column started, without its old offset."
+
+	| book text |
+	book := self
+		        workbookWithDrawing: ((self
+				          anchor: ''
+				          from: 2
+				          offset: 0
+				          to: 5
+				          offset: 0) copyReplaceAll: '<d:col>4</d:col><d:colOff>0' with: '<d:col>4</d:col><d:colOff>900')
+		        chart: 'Data!$A$1'.
+	book sheets first removeColumnsFrom: 'E' to: 'F'.
+	text := self textOf: 'xl/drawings/drawing1.xml' in: book.
+	self assert: (text includesSubstring: '<d:to><d:col>4</d:col><d:colOff>0</d:colOff>')
+]
+
+{ #category : 'tests' }
 XLSXColumnMoveTest >> testDrawingsFollow [
 	"The drawing goes from the column B to the start of the column E."
 

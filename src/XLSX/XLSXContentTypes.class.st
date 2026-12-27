@@ -7,7 +7,9 @@ Class {
 	#name : 'XLSXContentTypes',
 	#superclass : 'Object',
 	#instVars : [
-		'part'
+		'part',
+		'overrides',
+		'overridesRoot'
 	],
 	#category : 'XLSX-Package',
 	#package : 'XLSX',
@@ -45,11 +47,21 @@ XLSXContentTypes >> document [
 { #category : 'private' }
 XLSXContentTypes >> overrideFor: aPartName [
 
-	| wanted |
-	wanted := '/' , aPartName.
-	^ (self document root elementsNamed: #Override)
-		  detect: [ :each | (each attributeAt: #PartName ifAbsent: [ '' ]) urlDecoded sameAs: wanted ]
-		  ifNone: [ nil ]
+	^ self overrides at: ('/' , aPartName) asLowercase ifAbsent: [ nil ]
+]
+
+{ #category : 'private' }
+XLSXContentTypes >> overrides [
+	"The elements by the name of their part, in lowercase. The document has another root after each edit. The first element for a part counts."
+
+	| root |
+	root := self document root.
+	overridesRoot == root ifTrue: [ ^ overrides ].
+	overrides := Dictionary new.
+	(root elementsNamed: #Override) do: [ :each |
+		overrides at: (each attributeAt: #PartName ifAbsent: [ '' ]) urlDecoded asLowercase ifAbsentPut: [ each ] ].
+	overridesRoot := root.
+	^ overrides
 ]
 
 { #category : 'editing' }

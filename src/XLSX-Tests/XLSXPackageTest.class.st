@@ -66,6 +66,22 @@ XLSXPackageTest >> testContentTypes [
 ]
 
 { #category : 'tests' }
+XLSXPackageTest >> testContentTypesFollowTheParts [
+	"The types are looked up again after each change."
+
+	| package types |
+	package := self package.
+	types := package contentTypes.
+	self assert: (types typeOf: 'xl/new part.xml') equals: 'application/xml'.
+	package addPartNamed: 'xl/new part.xml' contentType: 'new' contents: '<a/>' utf8Encoded.
+	self assert: (types typeOf: 'XL/New Part.xml') equals: 'new'.
+	types setTypeOf: 'xl/new part.xml' to: 'other'.
+	self assert: (types typeOf: 'xl/new part.xml') equals: 'other'.
+	types removeTypeOf: 'xl/new part.xml'.
+	self assert: (types typeOf: 'xl/new part.xml') equals: 'application/xml'
+]
+
+{ #category : 'tests' }
 XLSXPackageTest >> testErrorNamesThePart [
 
 	| package |

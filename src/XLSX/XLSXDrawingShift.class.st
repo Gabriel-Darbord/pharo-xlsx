@@ -52,6 +52,13 @@ XLSXDrawingShift >> isLost: anElement [
 		  (anElement elementNamed: axis oldNumberName) isNotNil and: [ (shift placeOf: (self oldNumberOf: anElement)) isNil ] ]
 ]
 
+{ #category : 'testing' }
+XLSXDrawingShift >> losesItsEnd: ends [
+	"Whether the row or the column where the drawing ends goes, and others stay under it."
+
+	^ (shift placeOf: ends second) isNil and: [ (shift placesFrom: ends first to: ends second) isNotNil ]
+]
+
 { #category : 'private' }
 XLSXDrawingShift >> move: numbers by: aNumber [
 	"The drawing stays in the sheet, even when it is larger than what is left there."
@@ -115,7 +122,7 @@ XLSXDrawingShift >> placesWithSameSize: ends [
 XLSXDrawingShift >> planAnchor: anElement [
 	"The rows and the columns of an anchor count from 0, and its offsets go from their start."
 
-	| from to ends new |
+	| from to ends new isFixed |
 	(self isFixed: anElement) ifTrue: [ ^ self ].
 	from := anElement elementNamed: #from.
 	from ifNil: [ ^ self ].
@@ -123,15 +130,15 @@ XLSXDrawingShift >> planAnchor: anElement [
 	ends := {
 		        (self numberOf: from).
 		        (self numberOf: (to ifNil: [ from ])) }.
-	new := (to isNil or: [ self hasFixedSize: anElement ])
+	isFixed := to isNil or: [ self hasFixedSize: anElement ].
+	new := isFixed
 		       ifTrue: [ self placesWithSameSize: ends ]
 		       ifFalse: [ self placesOf: ends endingInside: (self offsetOf: to) > 0 ].
 	self setNumber: new first of: from.
 	(shift placeOf: ends first) ifNil: [ self clearOffsetOf: from ].
 	to ifNil: [ ^ self ].
 	self setNumber: new second of: to.
-	(new second - new first < (ends second - ends first) and: [ (shift placeOf: ends second) isNil ]) ifTrue: [
-		self clearOffsetOf: to ]
+	(isFixed not and: [ self losesItsEnd: ends ]) ifTrue: [ self clearOffsetOf: to ]
 ]
 
 { #category : 'planning' }

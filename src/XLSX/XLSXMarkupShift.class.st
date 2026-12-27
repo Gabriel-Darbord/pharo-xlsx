@@ -109,6 +109,20 @@ XLSXMarkupShift >> placeAttributeOf: anElement [
 	^ self class placeAttributes detect: [ :each | each first == anElement name ] ifFound: [ :each | each second ] ifNone: [ nil ]
 ]
 
+{ #category : 'private' }
+XLSXMarkupShift >> placesOf: anElement from: aString [
+	"The filter of a table covers all but the totals, so it ends with the data, even when rows come between the two."
+
+	| root totals area |
+	root := document root.
+	(anElement name == #autoFilter and: [ root name == #table ]) ifFalse: [ ^ shift areasIn: aString ].
+	totals := root integerAt: #totalsRowCount ifAbsent: [ 0 ].
+	area := XLSXArea from: (root attributeAt: #ref ifAbsent: [ '' ]) ifInvalid: [ ^ shift areasIn: aString ].
+	(area withRowsFrom: area firstRow to: area lastRow - totals) printString = aString ifFalse: [ ^ shift areasIn: aString ].
+	area := (shift area: area) ifNil: [ ^ '' ].
+	^ (area withRowsFrom: area firstRow to: area lastRow - totals) printString
+]
+
 { #category : 'planning' }
 XLSXMarkupShift >> planColumnsOfFilter: anElement [
 	"The filter counts its columns from 0. The rows that a condition hides would stay hidden without it, so its column cannot go."
@@ -297,7 +311,7 @@ XLSXMarkupShift >> visitLink: anElement [
 
 { #category : 'visiting' }
 XLSXMarkupShift >> visitPlaceOf: anElement [
-	"Answer whether the element goes with its cells."
+	"The element has an attribute with places, or none."
 
 	| attribute old new |
 	attribute := (self placeAttributeOf: anElement) ifNil: [
@@ -305,7 +319,7 @@ XLSXMarkupShift >> visitPlaceOf: anElement [
 			             ^ false ].
 	old := (anElement attributeAt: attribute) ifNil: [ ^ false ].
 	anElement name == #autoFilter ifTrue: [ shift axis planFilter: anElement with: self ].
-	new := shift areasIn: old.
+	new := self placesOf: anElement from: old.
 	new ifEmpty: [
 			anElement name == #dimension ifFalse: [
 					(self class neededNames includes: anElement name) ifFalse: [ ^ true ].
