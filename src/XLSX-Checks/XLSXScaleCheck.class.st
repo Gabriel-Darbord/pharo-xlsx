@@ -69,7 +69,10 @@ XLSXScaleCheck >> log: aString [
 XLSXScaleCheck >> make: anEdit onSheet: aString of: aNumber refused: aBoolean [
 
 	| name reason measure |
-	name := aString , '-' , aNumber printString.
+	name := '{1}-{2}' format: {
+			        aString.
+			        aNumber }.
+	reason := nil.
 	measure := XLSXMeasure of: [
 			           | workbook |
 			           workbook := XLSXWorkbook fromFile: folder / (name , '.xlsx').

@@ -10,8 +10,10 @@
 - Refuse broken, encrypted and dangerous files with an error that says what is wrong.
 - Put and clear values and formulas, and change styles. The parts that an edit does not touch are
   written back byte for byte.
-- Add and remove rows and sheets. The formulas, names, tables, charts and comments that name a moved
+- Add and remove rows, columns and sheets, rename a sheet and give it another place. The formulas, names, tables, charts and comments that name a moved
   cell follow, or the change is refused.
+- Add rows to a table, with its totals, its filter and the formulas of its columns.
+- Ask for the plan of an edit: whether it is possible, why not, and which parts it changes.
 - Remove the results of formulas that may be wrong after an edit, and ask Excel to compute them.
 - Write new workbooks with styles, formats, widths, frozen rows, filters, tables, links, merged cells
   and formulas.

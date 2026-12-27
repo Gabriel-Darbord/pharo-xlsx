@@ -52,6 +52,8 @@ file when you close it.
   its result.
 - The library stops following the cells of formulas when a workbook has too many long ones. Each edit
   then removes the results of the formulas that are left.
+- When rows, columns or sheets move, the results of functions that ask for a place go too, such as `ROW`
+  and `SHEET`.
 - A function of a macro may read cells that its formula does not name. The library cannot see this,
   and keeps the result.
 
@@ -72,38 +74,105 @@ sheet formulaAt: 'B6'. "=> 'SUM(B2:B4)'"
 ```
 
 What is below moves, and all that names a cell follows: formulas of every sheet, names, tables,
-merged cells, links, comments, conditional formats, validations, charts and drawings. New rows are
+merged cells, comments, conditional formats, validations, charts and drawings. New rows are
 empty and have no style.
 
-A change is refused with an `XLSXEditError`, and nothing changes, when there is no right answer:
+## Columns
 
 ```smalltalk
-[ sheet removeRow: 3 ] on: XLSXEditError do: [ :error | error messageText ]
+sheet insertColumns: 1 before: 'C'.
+sheet at: 'C1' put: 'Tax'.
+sheet formulaAt: 'D6'. "=> 'B3*2'"
+sheet removeColumn: 'C'.
+sheet formulaAt: 'C6'. "=> 'B3*2'"
 ```
 
-The formula in `C6` needs the cell `B3`, so row 3 cannot go. These changes are refused:
+A column has a number or its letters. Columns follow the rules of the rows, and have a few of their own:
 
-- A formula, a name or a chart would lose the cells that it names. Excel would write `#REF!`.
-- The rows cross an array formula, a data table or a pivot table, or hold the headers of a table
-  or of a filter.
-- A formula names the same cells of several sheets, and the change would make it wrong.
-- The sheet has something whose places the library does not know how to move.
+- The widths, the hidden columns, the groups and the styles of columns move with their columns. A new column
+  between two that share one width in the file has it too. Another new column has the normal width.
+- A new column inside a table gets a name, such as `Column1`, and its cell in the header has it too.
+- A filter keeps its conditions on the columns that they were on. A column with a condition cannot go.
 
-The texts inside a formula do not follow. `INDIRECT("A5")` names the same address after the
-change, as in Excel.
+A range that gets new cells inside it grows. New cells before its first cell or after its last one stay
+out, as in Excel. So `SUM(B2:C2)` does not take a new column `D`, even when it comes just before the total:
+write the new formula of the total too.
 
 ## Sheets
 
 ```smalltalk
-notes := book addSheetNamed: 'Notes'.
-notes at: 'A1' put: 'Prices of May'.
-book removeSheet: notes.
-book sheets size. "=> 1"
+may := book addSheetNamed: 'May'.
+may addRows: #( #( 'Day' 'Sales' ) #( 1 20 ) #( 2 30 ) ).
+summary := book addSheetNamed: 'Summary'.
+summary at: 'A1' putFormula: 'SUM(May!B2:B3)'.
+book renameSheet: may to: 'June''s sales'.
+summary formulaAt: 'A1'. "=> 'SUM(''June''''s sales''!B2:B3)'"
+book moveSheet: summary to: 1.
+book sheets first name. "=> 'Summary'"
+book removeSheet: summary.
+book sheets size. "=> 2"
 ```
 
-`removeSheet:` removes the comments, the drawings and the names of the sheet too. It is refused when
-another sheet uses the sheet, when it is the last one that can be seen, and in a workbook with
-macros, because a macro may name it.
+- `renameSheet:to:` changes the name in the formulas of all the sheets, in names, charts, links, validations and
+  pivot tables. A text in a formula stays, and so does a sheet with the same name in another workbook. A
+  name that differs only by its capital letters is a new name.
+- `moveSheet:to:` counts hidden sheets too. The open tab, the areas to print and the names of one sheet stay
+  with their sheets.
+- `removeSheet:` removes the comments, the drawings and the names of the sheet too.
+
+## Tables
+
+```smalltalk
+sheet := book addSheetNamed: 'Stock'.
+sheet addRows: #( #( 'Product' 'Count' ) #( 'tea' 3 ) ).
+stock := sheet addTableNamed: 'Stock' area: 'A1:B2'.
+sheet at: 'D1' putFormula: 'SUM(Stock[Count])'.
+stock addRow: #( 'milk' 5 ).
+stock addDictionaries: { { 'Product' -> 'rice'. 'Count' -> 2 } asDictionary }.
+stock area asString. "=> 'A1:B4'"
+```
+
+A table does not grow when you write below it. `addRow:`, `addRows:` and `addDictionaries:` make it grow:
+
+- The row of the totals moves down, and so does what is below the table when there is no room. The filter
+  takes the new rows.
+- A column with a formula gives it to the new cells, unless you give a value. The new cells have the styles of
+  the last row.
+- A reference such as `Stock[Count]` needs no change. A formula, a chart or a rule that uses all the rows of a
+  column takes the new ones.
+- To add many rows, `addRows:` is much faster than `addRow:` for each.
+
+## When an edit is refused
+
+A change of rows, columns, sheets or tables is refused with an `XLSXEditError` when there is no right answer.
+Nothing has changed then, and the workbook can be used as before.
+
+```smalltalk
+sheet := book sheetNamed: 'Sales'.
+[ sheet removeRow: 3 ] on: XLSXEditError do: [ :error | error messageText ]
+```
+
+The formula in `C6` needs the cell `B3`, so row 3 cannot go. A plan says so without trying:
+
+```smalltalk
+plan := sheet planToRemoveRowsFrom: 3 to: 3.
+plan isPossible. "=> false"
+plan := sheet planToInsertColumns: 1 before: 'B'.
+plan isPossible. "=> true"
+(plan placeOf: 'B6') asString. "=> 'C6'"
+plan run.
+sheet formulaAt: 'D6'. "=> 'C3*2'"
+```
+
+`refusal` gives the reason, or nil. `partNames` gives the parts of the file whose places or names change. These
+messages make plans:
+
+- of a sheet: `planToInsertRows:before:`, `planToRemoveRowsFrom:to:`, `planToInsertColumns:before:` and
+  `planToRemoveColumnsFrom:to:`;
+- of a workbook: `planToRenameSheet:to:`, `planToMoveSheet:to:` and `planToRemoveSheet:`;
+- of a table: `planToAddRows:`.
+
+[What is refused](support.md#what-is-refused) has the reasons.
 
 ## Styles
 
