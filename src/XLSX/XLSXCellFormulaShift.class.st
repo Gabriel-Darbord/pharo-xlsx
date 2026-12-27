@@ -32,6 +32,28 @@ XLSXCellFormulaShift >> addToItsGroup: aCell [
 	(groups at: formula ifAbsentPut: [ OrderedCollection new ]) add: aCell
 ]
 
+{ #category : 'planning' }
+XLSXCellFormulaShift >> checkAreaOf: aCell [
+	"Without the area I cannot tell which cells the formula fills. A damaged file can give one that no sheet has."
+
+	aCell formulaObject area ifNil: [
+			plan refuse: ('the array formula of the cell {1} of the sheet {2} has no area that a sheet can have' format: {
+						 aCell reference.
+						 sheet name printString }) ]
+]
+
+{ #category : 'planning' }
+XLSXCellFormulaShift >> checkArrayOf: aCell movesTo: anArea [
+	"An area that goes to the end of the sheet goes there afterwards too. So an array would get a cell more or lose one."
+
+	| area |
+	area := aCell formulaObject area.
+	(area numberOfRows = anArea numberOfRows and: [
+			 area numberOfColumns = anArea numberOfColumns and: [
+				 (anArea firstRow = area firstRow and: [ anArea firstColumn = area firstColumn ]) = ((self placeOf: aCell) = aCell reference) ] ])
+		ifFalse: [ plan refuse: ('the array formula of {1} goes to the end of the sheet, and cannot move' format: { area }) ]
+]
+
 { #category : 'private' }
 XLSXCellFormulaShift >> is: aString of: aCell rightFor: cells texts: texts [
 	"Whether copying the formula of the cell to the others gives them the texts that they need."
@@ -52,22 +74,23 @@ XLSXCellFormulaShift >> isConcerned [
 
 	self isMoved ifTrue: [ ^ true ].
 	sheet formulaCellsDo: [ :cell |
-		(cell formulaObject tokensAt: cell reference) do: [ :each | (each shiftedBy: shift in: sheet) == each ifFalse: [ ^ true ] ] ].
+		(cell formulaObject tokensAt: cell reference) do: [ :each | (shift word: each ofCell: cell) == each ifFalse: [ ^ true ] ] ].
 	^ false
 ]
 
 { #category : 'testing' }
 XLSXCellFormulaShift >> isMoved [
 
-	^ sheet == shift sheet
+	^ shift movesCellsOf: sheet
 ]
 
-{ #category : 'private' }
+{ #category : 'accessing' }
 XLSXCellFormulaShift >> placeOf: aCell [
 	"Where the cell goes, or nil when it is lost."
 
-	self isMoved ifFalse: [ ^ aCell reference ].
-	^ (shift row: aCell row number) ifNotNil: [ :row | XLSXReference row: row column: aCell column ]
+	^ self isMoved
+		  ifTrue: [ shift placeOfCell: aCell reference ]
+		  ifFalse: [ aCell reference ]
 ]
 
 { #category : 'planning' }
@@ -79,15 +102,20 @@ XLSXCellFormulaShift >> planArrayOf: aCell [
 	self isMoved ifFalse: [
 			formula isDataTable ifTrue: [ ^ self ].
 			text := self textOf: aCell.
-			text = aCell formula ifFalse: [ plan performLater: [ aCell takeFormula: (formula withText: text area: formula area) ] ].
-			^ self ].
+			text = aCell formula ifTrue: [ ^ self ].
+			self checkAreaOf: aCell.
+			^ self take: (formula withText: text area: formula area) in: aCell ].
 	formula isDataTable ifTrue: [
 		plan refuse: ('the cell {1} holds a data table, which this library does not move' format: { aCell reference }) ].
-	(shift splits: formula area) ifTrue: [ plan refuse: ('the rows cross the array formula of {1}' format: { formula area }) ].
+	self checkAreaOf: aCell.
+	(shift splits: formula area) ifTrue: [
+			plan refuse: ('the {1} cross the array formula of {2}' format: {
+						 shift axis nouns.
+						 formula area }) ].
 	area := (shift area: formula area) ifNil: [ ^ self ].
+	self checkArrayOf: aCell movesTo: area.
 	text := self textOf: aCell.
-	(text = aCell formula and: [ area = formula area ]) ifFalse: [
-		plan performLater: [ aCell takeFormula: (formula withText: text area: area) ] ]
+	(text = aCell formula and: [ area = formula area ]) ifFalse: [ self take: (formula withText: text area: area) in: aCell ]
 ]
 
 { #category : 'planning' }
@@ -95,11 +123,11 @@ XLSXCellFormulaShift >> planCell: aCell [
 
 	| formula text |
 	formula := aCell formulaObject.
-	(formula isDataTable or: [ formula isArray and: [ formula area isNotNil ] ]) ifTrue: [ ^ self planArrayOf: aCell ].
+	(formula isDataTable or: [ formula isArray ]) ifTrue: [ ^ self planArrayOf: aCell ].
 	formula isShared ifTrue: [ ^ self addToItsGroup: aCell ].
 	(self placeOf: aCell) ifNil: [ ^ self ].
 	text := self textOf: aCell.
-	text = aCell formula ifFalse: [ plan performLater: [ aCell takeFormula: (formula withText: text area: nil) ] ]
+	text = aCell formula ifFalse: [ self take: (formula withText: text area: nil) in: aCell ]
 ]
 
 { #category : 'planning' }
@@ -108,7 +136,7 @@ XLSXCellFormulaShift >> planCells: cells sharing: aFormula [
 
 	| kept first texts text |
 	kept := cells select: [ :each | (self placeOf: each) isNotNil ].
-	kept ifEmpty: [ ^ plan performLater: [ sheet sharedFormulas remove: aFormula ] ].
+	kept ifEmpty: [ ^ plan changeSheet: sheet with: [ sheet sharedFormulas remove: aFormula ] ].
 	first := kept detect: [ :each | each formulaObject == aFormula ] ifNone: [ kept first ].
 	texts := kept collect: [ :each | self textOf: each ].
 	(kept size = cells size and: [
@@ -127,7 +155,7 @@ XLSXCellFormulaShift >> planCells: cells sharing: aFormula [
 					first: first
 					text: text ]
 		ifFalse: [
-				plan performLater: [
+				plan changeSheet: sheet with: [
 						kept with: texts do: [ :cell :each | cell takeFormula: (XLSXFormula text: each) ].
 						sheet sharedFormulas remove: aFormula ] ]
 ]
@@ -160,10 +188,17 @@ XLSXCellFormulaShift >> shareAgain: aFormula by: cells first: aCell text: aStrin
 	formula
 		setCell: (self placeOf: aCell);
 		setExtent: area.
-	plan performLater: [
+	plan changeSheet: sheet with: [
 			aCell takeFormula: formula.
 			sheet sharedFormulas replace: aFormula with: formula.
 			cells do: [ :each | each == aCell ifFalse: [ each formulaObject setMaster: formula ] ] ]
+]
+
+{ #category : 'planning' }
+XLSXCellFormulaShift >> take: aFormula in: aCell [
+	"The cell changes only when all is planned."
+
+	plan changeSheet: sheet with: [ aCell takeFormula: aFormula ]
 ]
 
 { #category : 'private' }
@@ -176,8 +211,12 @@ XLSXCellFormulaShift >> text: tokens from: aReference to: anotherReference [
 { #category : 'private' }
 XLSXCellFormulaShift >> textOf: aCell [
 
-	^ (shift textOf: (aCell formulaObject tokensAt: aCell reference) in: sheet) ifNil: [
-			  plan refuseFormula: aCell formula of: ('the cell {1} of the sheet {2}' format: {
-						   aCell reference.
-						   sheet name printString }) ]
+	| old new |
+	old := aCell formulaObject tokensAt: aCell reference.
+	new := (shift textOf: old ofCell: aCell) ifNil: [
+			       plan refuseFormula: aCell formula of: ('the cell {1} of the sheet {2}' format: {
+						        aCell reference.
+						        sheet name printString }) ].
+	new size > XLSXFormula maximumSize ifTrue: [ plan checkSizeOf: new from: (XLSXFormulaScanner textOf: old) ].
+	^ new
 ]

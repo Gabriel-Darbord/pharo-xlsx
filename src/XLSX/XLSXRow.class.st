@@ -20,7 +20,9 @@ Class {
 		'hasFormulas',
 		'isChanged',
 		'changedAttributes',
-		'sourceNumber'
+		'sourceNumber',
+		'columnShifts',
+		'removedRanges'
 	],
 	#category : 'XLSX-Model',
 	#package : 'XLSX',
@@ -117,7 +119,7 @@ XLSXRow >> cellToEditAt: aColumn [
 XLSXRow >> cells [
 	"The cells that the file has, from left to right. A row of a sheet in memory reads its cells when they are asked for."
 
-	^ cells ifNil: [ cells := sheet readCellsOf: self ]
+	^ cells ifNil: [ cells := self cellsToWrite ]
 ]
 
 { #category : 'initialization' }
@@ -130,7 +132,7 @@ XLSXRow >> cells: aCollection [
 XLSXRow >> cellsToWrite [
 	"My cells, without keeping them when nobody changed one."
 
-	^ cells ifNil: [ sheet readCellsOf: self ]
+	^ cells ifNil: [ self readCells ]
 ]
 
 { #category : 'accessing' }
@@ -139,17 +141,24 @@ XLSXRow >> changedAttributes [
 	^ changedAttributes ifNil: [ #(  ) ]
 ]
 
+{ #category : 'moving' }
+XLSXRow >> columnShifts [
+	"The moves of columns since the file was read. A cell that nobody asked for makes them when it is read."
+
+	^ columnShifts ifNil: [ #(  ) ]
+]
+
 { #category : 'accessing' }
 XLSXRow >> contentStart [
 	^ contentStart
 ]
 
-{ #category : 'enumerating' }
+{ #category : 'accessing' }
 XLSXRow >> formulaCellsDo: aBlock [
 	"The cells are not kept when the row did not keep them before."
 
 	hasFormulas ifFalse: [ ^ self ].
-	(cells ifNil: [ sheet readCellsOf: self ]) select: [ :each | each hasFormula ] thenDo: aBlock
+	self cellsToWrite select: [ :each | each hasFormula ] thenDo: aBlock
 ]
 
 { #category : 'testing' }
@@ -164,6 +173,13 @@ XLSXRow >> hasFormulas: aBoolean [
 	hasFormulas := aBoolean
 ]
 
+{ #category : 'testing' }
+XLSXRow >> hasNewAddresses [
+	"Whether my cells have another address than in the file."
+
+	^ self isMoved or: [ columnShifts isNotNil ]
+]
+
 { #category : 'accessing' }
 XLSXRow >> height [
 	"The height in points, or nil when it is the usual one."
@@ -174,7 +190,7 @@ XLSXRow >> height [
 { #category : 'testing' }
 XLSXRow >> isChanged [
 
-	^ isChanged or: [ self isMoved ]
+	^ isChanged or: [ self hasNewAddresses ]
 ]
 
 { #category : 'testing' }
@@ -204,6 +220,32 @@ XLSXRow >> isNew [
 ]
 
 { #category : 'accessing' }
+XLSXRow >> lastColumn [
+	"The column of my last cell, or 0."
+
+	^ self cellsToWrite ifEmpty: [ 0 ] ifNotEmpty: [ :all | all last column ]
+]
+
+{ #category : 'moving' }
+XLSXRow >> move: someCells by: aShift [
+
+	^ someCells select: [ :each | (aShift placeOf: each column) isNotNil ] thenCollect: [ :each |
+			  each
+				  column: (aShift placeOf: each column);
+				  yourself ]
+]
+
+{ #category : 'moving' }
+XLSXRow >> noteRemoved: someCells [
+	"The writer leaves out these bytes of the file."
+
+	removedRanges := self removedRanges , (someCells reject: [ :each | each isNew ] thenCollect: [ :each |
+			                  {
+				                  (start + each start).
+				                  (start + each stop) } ])
+]
+
+{ #category : 'accessing' }
 XLSXRow >> number [
 	^ number
 ]
@@ -225,6 +267,13 @@ XLSXRow >> printOn: aStream [
 		nextPut: $)
 ]
 
+{ #category : 'private' }
+XLSXRow >> readCells [
+	"The file has the cells where they were before their columns moved."
+
+	^ self columnShifts inject: (sheet readCellsOf: self) into: [ :all :each | self move: all by: each ]
+]
+
 { #category : 'initialization' }
 XLSXRow >> readFrom: aScanner [
 	"Take my place and what the file says of me. The number is known already, and the spans are only a hint for Excel."
@@ -236,6 +285,13 @@ XLSXRow >> readFrom: aScanner [
 			name := (aScanner attributeNameAt: index) localName.
 			(name == #r or: [ name == #spans ]) ifFalse: [
 				attributes := attributes , { (name -> (aScanner attributeValueAt: index)) } ] ]
+]
+
+{ #category : 'accessing' }
+XLSXRow >> removedRanges [
+	"Where the source has the cells that were taken away."
+
+	^ removedRanges ifNil: [ #(  ) ]
 ]
 
 { #category : 'initialization' }
@@ -250,6 +306,19 @@ XLSXRow >> setSheet: aSheet number: anInteger [
 { #category : 'accessing' }
 XLSXRow >> sheet [
 	^ sheet
+]
+
+{ #category : 'moving' }
+XLSXRow >> shiftColumns: aShift [
+	"Take the cells away that are lost, and give the others their new columns."
+
+	| all kept |
+	all := self cellsToWrite.
+	(all isEmpty or: [ all last column < aShift first ]) ifTrue: [ ^ self ].
+	self noteRemoved: (all select: [ :each | (aShift placeOf: each column) isNil ]).
+	kept := self move: all by: aShift.
+	cells ifNotNil: [ cells := kept ].
+	columnShifts := self columnShifts , { aShift }
 ]
 
 { #category : 'accessing' }

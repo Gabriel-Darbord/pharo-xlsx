@@ -53,6 +53,13 @@ XLSXCell >> column [
 	^ column
 ]
 
+{ #category : 'accessing' }
+XLSXCell >> column: aColumn [
+	"The row moves me."
+
+	column := aColumn
+]
+
 { #category : 'private' }
 XLSXCell >> dateValue [
 	"A date in text, such as 2024-01-31T12:00:00, or a time alone. It has no time zone, so the offset is zero."

@@ -46,9 +46,15 @@ XLSXFormulaScanner class >> translate: aString byRows: rows columns: columns [
 XLSXFormulaScanner >> add: aSymbol upTo: stop [
 	"Add the word from the current place, which takes at least one character."
 
+	self add: aSymbol upTo: stop prefix: nil
+]
+
+{ #category : 'private' }
+XLSXFormulaScanner >> add: aSymbol upTo: stop prefix: aPrefix [
+
 	| end |
 	end := (stop max: position) min: source size.
-	tokens add: (XLSXFormulaToken kind: aSymbol text: (source copyFrom: position to: end)).
+	tokens add: (XLSXFormulaToken kind: aSymbol text: (source copyFrom: position to: end) prefix: aPrefix).
 	position := end + 1
 ]
 
@@ -112,16 +118,17 @@ XLSXFormulaScanner >> isWordCharacter: aCharacter [
 XLSXFormulaScanner >> scanAfterPrefixTo: mark [
 	"The exclamation mark is at my argument. After it there is a reference, a name or an error."
 
-	| stop |
-	(self scanReferenceFrom: mark + 1 prefix: (source copyFrom: position to: mark)) ifTrue: [ ^ self ].
+	| prefix stop |
+	prefix := source copyFrom: position to: mark.
+	(self scanReferenceFrom: mark + 1 prefix: prefix) ifTrue: [ ^ self ].
 	(self characterAt: mark + 1) = $# ifTrue: [
 			self class errorCodes
 				detect: [ :each | source hasXLSXText: each at: mark + 1 ]
-				ifFound: [ :code | ^ self add: #error upTo: mark + code size ] ].
+				ifFound: [ :code | ^ self add: #error upTo: mark + code size prefix: prefix ] ].
 	stop := self endOfWordFrom: mark + 1.
-	(self characterAt: stop + 1) = $( ifTrue: [ ^ self add: #function upTo: stop ].
-	(self characterAt: stop + 1) = $[ ifTrue: [ ^ self add: #table upTo: (self endOfBracketsFrom: stop + 1) ].
-	self add: #name upTo: stop
+	(self characterAt: stop + 1) = $( ifTrue: [ ^ self add: #function upTo: stop prefix: prefix ].
+	(self characterAt: stop + 1) = $[ ifTrue: [ ^ self add: #table upTo: (self endOfBracketsFrom: stop + 1) prefix: prefix ].
+	self add: #name upTo: stop prefix: prefix
 ]
 
 { #category : 'scanning' }

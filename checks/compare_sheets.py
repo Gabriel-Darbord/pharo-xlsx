@@ -1,8 +1,8 @@
-"""Compare workbooks where XLSXEditCheck added or removed a sheet with the original ones.
+"""Compare workbooks where XLSXOperationCheck added or removed a sheet with the original ones.
 
     python -I compare_sheets.py ORIGINALS EDITED
 
-EDITED is the folder that XLSXEditCheck wrote, with the file sheets.tsv. In the
+EDITED is the folder that XLSXOperationCheck wrote, with the file operations.tsv. In the
 copy, the other sheets must have all that openpyxl reads in the original: values,
 formulas, formats, names, tables, links and comments. A result of a formula may
 only be the old one or absent. A part that says nothing of the sheets has the same
@@ -10,18 +10,16 @@ bytes, a part that is gone was used by the removed sheet only, and no relation
 leads to a part that is not there.
 """
 
-import posixpath
 import re
 import sys
 import warnings
 from collections import Counter
 from multiprocessing import Pool
 from pathlib import Path
-from urllib.parse import unquote
 from xml.etree import ElementTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from compare_rows import Same, describe, load, members  # noqa: E402
+from compare_moves import Same, describe, load, members, targets  # noqa: E402
 
 MAY_CHANGE = re.compile(
     r"^/\[content_types\]\.xml$|/calcchain\.xml$|/_rels/workbook[^/]*\.rels$|/workbook[^/]*\.xml$", re.IGNORECASE
@@ -31,29 +29,13 @@ TYPE = re.compile(rb' t="(?:str|b|e|n|inlineStr)"')
 SPACE = re.compile(rb"\s+")
 
 
-def targets(parts):
-    """The relations of a package: each part with those that it leads to."""
-    found = {}
-    for name, data in parts.items():
-        folder, _, base = name.rpartition("_rels/")
-        if not base.endswith(".rels") or data == b"damaged":
-            continue
-        source = folder + base[: -len(".rels")]
-        for each in ElementTree.fromstring(data):
-            if each.get("TargetMode", "Internal").lower() == "internal":
-                target = unquote(each.get("Target", "").partition("#")[0])
-                path = posixpath.normpath(posixpath.join("/" + folder, target))
-                found.setdefault(source.lower(), set()).add(path.lstrip("/").lower())
-    return found
-
-
 def reachable(relations):
     found, pending = set(), [""]
     while pending:
         name = pending.pop()
         if name not in found:
             found.add(name)
-            pending.extend(relations.get(name, ()))
+            pending.extend(relations.get(name, {}).values())
     return found
 
 
@@ -70,7 +52,7 @@ def check_archives(old, new):
         yield f"relations that cannot be read: {error}"
         return
     for source, names in after.items():
-        for name in names - new_names - (before.get(source, set()) - old_names):
+        for name in set(names.values()) - new_names - (set(before.get(source, {}).values()) - old_names):
             yield f"{source} leads to {name}, which is not there"
     unused_before = old_names - reachable(before)
     for name in new_names - reachable(after) - unused_before:
@@ -84,6 +66,11 @@ def check_archives(old, new):
                 yield f"the part {name} changed"
 
 
+def without_order(found):
+    """This script looks at the order of the sheets itself. Another one is active when the active one goes."""
+    return {key: value for key, value in found.items() if key[0] not in ("order", "active")}
+
+
 def check(task):
     original, copy, kind, sheet = task
     warnings.simplefilter("ignore")
@@ -94,8 +81,8 @@ def check(task):
         return original.name, kind, "not read by openpyxl", problems
     try:
         after = load(copy)
-        expected = describe(*before, Same())[0]
-        found = describe(*after, Same())[0]
+        expected = without_order(describe(*before, Same())[0])
+        found = without_order(describe(*after, Same())[0])
     except Exception as error:
         return original.name, kind, "compared", problems + [f"{type(error).__name__}: {error}"]
     names = before[0].sheetnames
@@ -121,9 +108,12 @@ def check(task):
 def main():
     originals, edited = map(Path, sys.argv[1:3])
     counts, tasks = Counter(), []
-    for line in (edited / "sheets.tsv").read_text(encoding="utf-8").splitlines():
-        name, kind, status, sheet = line.split("\t")[:4]
+    for line in (edited / "operations.tsv").read_text(encoding="utf-8").splitlines():
+        name, kind, status, sheet, place = line.split("\t")
+        if kind not in ("sheetAdded", "sheetRemoved"):
+            continue
         counts[kind, status] += 1
+        sheet = place if kind == "sheetAdded" else sheet
         if status == "OK":
             tasks.append((originals / name, edited / kind / name, kind, sheet))
     tasks.sort(key=lambda task: -task[0].stat().st_size)

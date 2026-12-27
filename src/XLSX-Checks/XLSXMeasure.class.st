@@ -13,8 +13,9 @@ Class {
 		'peakSize',
 		'isDone'
 	],
-	#category : 'XLSX-Checks',
-	#package : 'XLSX-Checks'
+	#category : 'XLSX-Checks-Checks',
+	#package : 'XLSX-Checks',
+	#tag : 'Checks'
 }
 
 { #category : 'instance creation' }
@@ -104,5 +105,7 @@ XLSXMeasure >> printOn: aStream [
 		print: duration asMilliSeconds;
 		nextPutAll: ' ms, the image grew by ';
 		print: growth // 1000000;
+		nextPutAll: ' MB, to at most ';
+		print: peakSize // 1000000;
 		nextPutAll: ' MB'
 ]

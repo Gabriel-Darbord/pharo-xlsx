@@ -56,9 +56,9 @@ XLSXTableMaker >> checkName [
 	((XLSXReference from: name ifInvalid: [ nil ]) isNotNil or: [
 		 (name matchesRegex: '[rR][0-9]*([cC][0-9]*)?') or: [ name matchesRegex: '[cC][0-9]*' ] ]) ifTrue: [
 		self refuse: 'its name is also the one of a cell' ].
-	(sheet workbook names anySatisfy: [ :each | each name sameAs: name ]) ifTrue: [
+	(sheet workbook names anySatisfy: [ :each | each name isSameXLSXNameAs: name ]) ifTrue: [
 		self refuse: 'the workbook has this name already' ].
-	(self allTables anySatisfy: [ :each | each name sameAs: name ]) ifTrue: [ self refuse: 'another table has this name' ]
+	(self allTables anySatisfy: [ :each | each name isSameXLSXNameAs: name ]) ifTrue: [ self refuse: 'another table has this name' ]
 ]
 
 { #category : 'private' }

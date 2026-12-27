@@ -14,6 +14,12 @@ Class {
 	#tag : 'Editing'
 }
 
+{ #category : 'accessing' }
+XLSXSheetRemovalPlan >> allSheets [
+
+	^ super allSheets copyWithout: shift sheet
+]
+
 { #category : 'planning' }
 XLSXSheetRemovalPlan >> checkSheet [
 
@@ -72,13 +78,22 @@ XLSXSheetRemovalPlan >> nameElements [
 	^ super nameElements reject: [ :each | (each integerAt: #localSheetId) = self index ]
 ]
 
+{ #category : 'private' }
+XLSXSheetRemovalPlan >> namesOfPartsToChange [
+	"The parts that go, and those that list them."
+
+	^ (self removedParts collect: [ :each | each name ]) , {
+		  workbook part name.
+		  workbook part relationships part name }
+]
+
 { #category : 'planning' }
 XLSXSheetRemovalPlan >> partsWithType: aString do: aBlock [
 
 	(workbook package partsWithType: aString) reject: [ :each | self removedParts includes: each ] thenDo: aBlock
 ]
 
-{ #category : 'editing' }
+{ #category : 'running' }
 XLSXSheetRemovalPlan >> perform [
 
 	| package index |
@@ -95,12 +110,22 @@ XLSXSheetRemovalPlan >> perform [
 		removeCalculationChain
 ]
 
-{ #category : 'errors' }
-XLSXSheetRemovalPlan >> refuseFormula: aString of: aPlace [
+{ #category : 'accessing' }
+XLSXSheetRemovalPlan >> placeOf: anObject [
 
-	self refuse: ('the formula {1} of {2} uses it' format: {
-				 (aString truncateWithElipsisTo: 80) printString.
-				 aPlace })
+	^ nil
+]
+
+{ #category : 'planning' }
+XLSXSheetRemovalPlan >> plan [
+
+	removedParts := nil.
+	self
+		forgetEdits;
+		checkSheet;
+		planSheets;
+		planNames;
+		planAllParts
 ]
 
 { #category : 'editing' }
@@ -130,17 +155,6 @@ XLSXSheetRemovalPlan >> removedParts [
 			  package := workbook package.
 			  kept := package partsReachableFrom: workbook part without: shift sheet part.
 			  removedParts := (package partsReachableFrom: shift sheet part) reject: [ :each | kept includes: each ] ]
-]
-
-{ #category : 'editing' }
-XLSXSheetRemovalPlan >> run [
-
-	self
-		checkSheet;
-		planSheets;
-		planNames;
-		planAllParts;
-		perform
 ]
 
 { #category : 'accessing' }

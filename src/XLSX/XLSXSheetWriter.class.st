@@ -32,7 +32,7 @@ XLSXSheetWriter >> documentOn: aByteArray [
 	^ XLSXDocument on: aByteArray limits: sheet workbook package limits source: sheet part name
 ]
 
-{ #category : 'private' }
+{ #category : 'writing' }
 XLSXSheetWriter >> extendSpansOf: aRow in: aDocument [
 	"The spans tell Excel which columns the row uses. They have to hold them all."
 
@@ -40,10 +40,15 @@ XLSXSheetWriter >> extendSpansOf: aRow in: aDocument [
 	ends := ((aDocument root attributeAt: #spans) ifNil: [ ^ self ]) substrings: ': '.
 	cells := aRow cellsToWrite ifEmpty: [ ^ self ].
 	ends := (ends collect: [ :each | each asInteger ]) copyWithout: nil.
-	ends size = 2 ifFalse: [ ^ self ].
-	first := ends first min: cells first column.
-	last := ends second max: cells last column.
-	(first = ends first and: [ last = ends second ]) ifTrue: [ ^ self ].
+	first := cells first column.
+	last := cells last column.
+	aRow columnShifts ifEmpty: [
+			ends size = 2 ifFalse: [ ^ self ].
+			first := first min: ends first.
+			last := last max: ends second ].
+	ends asArray = {
+		first.
+		last } ifTrue: [ ^ self ].
 	aDocument setAttribute: #spans of: aDocument root to: ('{1}:{2}' format: {
 				 first.
 				 last })
@@ -62,17 +67,15 @@ XLSXSheetWriter >> hasSource: aString at: anOffset [
 XLSXSheetWriter >> moveCell: aCell with: aSplicer [
 	"Give the cell its new address and copy the rest. This is quick, but only for a cell whose address is its first attribute, as most programs write it. Answer whether it was so."
 
-	| column old start |
-	column := XLSXReference nameOfColumn: aCell column.
-	old := '<{1}c r="{2}{3}"' format: {
-			       prefix.
-			       column.
-			       aCell row sourceNumber }.
+	| tag start stop |
+	tag := '<{1}c r="' format: { prefix }.
 	start := aCell row start + aCell start.
-	(self hasSource: old at: start) ifFalse: [ ^ false ].
-	aSplicer copyTo: start + old size - 1 - aCell row sourceNumber decimalDigitLength.
-	writer nextPutAll: aCell row number printString.
-	aSplicer skipTo: start + old size - 1.
+	(self hasSource: tag at: start) ifFalse: [ ^ false ].
+	start := start + tag size.
+	stop := source indexOf: $" asInteger startingAt: start + 1.
+	aSplicer copyTo: start.
+	writer nextPutAll: aCell reference asString.
+	aSplicer skipTo: stop - 1.
 	^ true
 ]
 
@@ -203,14 +206,14 @@ XLSXSheetWriter >> writeCellAt: anAddress style: anInteger content: aContent [
 
 { #category : 'writing' }
 XLSXSheetWriter >> writeChangedCell: aCell [
+	"A cell without an address in the file follows the one before it, which another column does not."
 
 	| start document changes |
 	start := aCell row start.
 	document := self documentOn: (source copyFrom: start + aCell start + 1 to: start + aCell stop).
 	changes := aCell changes.
 	document edit: [
-			(aCell row isMoved and: [ (document root attributeNamed: #r) isNotNil ]) ifTrue: [
-				document setAttribute: #r of: document root to: aCell reference ].
+			aCell row hasNewAddresses ifTrue: [ document setAttribute: #r of: document root to: aCell reference ].
 			(changes includes: #style) ifTrue: [ document setAttribute: #s of: document root to: aCell styleIndex ].
 			(changes includes: #value)
 				ifTrue: [ self replaceContentIn: document of: aCell ]
@@ -232,14 +235,14 @@ XLSXSheetWriter >> writeChangedRow: aRow [
 			^ self writeEnd: 'row' ].
 	self writeTagOf: aRow isEmpty: false.
 	last := aRow contentStart.
-	splicer := self splicerFrom: last removed: #(  ).
+	splicer := self splicerFrom: last removed: aRow removedRanges.
 	cells do: [ :each |
 			each isNew
 				ifTrue: [
 						splicer copyTo: last.
 						self writeNewCell: each ]
 				ifFalse: [
-						(each changes isEmpty and: [ aRow isMoved not or: [ self moveCell: each with: splicer ] ]) ifFalse: [
+						(each changes isEmpty and: [ aRow hasNewAddresses not or: [ self moveCell: each with: splicer ] ]) ifFalse: [
 								splicer copyTo: aRow start + each start.
 								self writeChangedCell: each.
 								splicer skipTo: aRow start + each stop ].

@@ -19,6 +19,10 @@ SCHEMAS = {
     "http://schemas.openxmlformats.org/spreadsheetml/2006/main": "sml.xsd",
     "http://schemas.openxmlformats.org/package/2006/content-types": "opc-contentTypes.xsd",
     "http://schemas.openxmlformats.org/package/2006/relationships": "opc-relationships.xsd",
+    "http://schemas.openxmlformats.org/officeDocument/2006/extended-properties": "shared-documentPropertiesExtended.xsd",
+    "http://schemas.openxmlformats.org/drawingml/2006/main": "dml-main.xsd",
+    "http://schemas.openxmlformats.org/drawingml/2006/chart": "dml-chart.xsd",
+    "http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing": "dml-spreadsheetDrawing.xsd",
 }
 SPACE = "{http://www.w3.org/XML/1998/namespace}space"
 PARSER = etree.XMLParser(resolve_entities=False, no_network=True)
@@ -75,7 +79,7 @@ def main():
     schemas = {space: etree.XMLSchema(etree.parse(str(folder / name))) for space, name in SCHEMAS.items()}
     paths = []
     for argument in map(Path, sys.argv[2:]):
-        paths.extend(sorted(argument.glob("*.xlsx")) if argument.is_dir() else [argument])
+        paths.extend(sorted(argument.glob("*.xls[xm]")) if argument.is_dir() else [argument])
     bad = 0
     for path in paths:
         found = problems(path, schemas)

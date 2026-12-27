@@ -62,6 +62,21 @@ XLSXResultTest >> namesThatUse: aPattern last: aString [
 ]
 
 { #category : 'private' }
+XLSXResultTest >> sheetWithCrossingArrays: aNumber [
+	"The array of each row in the column C also fills all the rows below it."
+
+	^ self sheetWithRows: (String streamContents: [ :stream |
+				   1 to: aNumber do: [ :row |
+						   stream
+						   <<
+							   ('<row r="{1}"><c r="C{1}"><f t="array" ref="C{1}:C{2}">$B$1*A{1}</f><v>2</v></c><c r="D{1}"><v>{1}</v></c></row>'
+								    format: {
+										    row.
+										    (aNumber + 1) }) ].
+				   stream << ('<row r="{1}"><c r="C{1}"><v>2</v></c></row>' format: { (aNumber + 1) }) ])
+]
+
+{ #category : 'private' }
 XLSXResultTest >> sheetWithShared: aFormula inRows: aNumber [
 	"The cells of the column H share the formula, and each has a result."
 
@@ -431,6 +446,24 @@ XLSXResultTest >> testRemovesTheOrderOfTheCalculation [
 	workbook := self reread: workbook.
 	self assert: (workbook package partNamed: 'xl/calcChain.xml') isNil.
 	self assertEmpty: (workbook part relationships ofType: 'calcChain')
+]
+
+{ #category : 'tests' }
+XLSXResultTest >> testRemovesTheResultsOfArraysThatCrossEachOther [
+	"No program writes such a file. The areas are looked at once, and the cells outside of those that changed keep their values."
+
+	| sheet |
+	sheet := self sheetWithCrossingArrays: 6000.
+	sheet at: 'A6000' put: 3.
+	self assert: (sheet at: 'C5999') equals: 2.
+	self assert: (sheet at: 'C6000') isNil.
+	sheet at: 'A3001' put: 3.
+	self assert: (sheet at: 'C3000') equals: 2.
+	#( 3001 3002 5999 ) do: [ :each | self assert: (sheet at: 'C' , each printString) isNil ].
+	sheet at: 'B1' put: 3.
+	self assert: (sheet at: 'C6001') isNil.
+	1 to: 6001 do: [ :each | self assert: (sheet at: 'C' , each printString) isNil ].
+	self assert: (sheet at: 'D7') equals: 7
 ]
 
 { #category : 'tests' }

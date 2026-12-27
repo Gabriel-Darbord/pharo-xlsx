@@ -207,7 +207,18 @@ XLSXArea >> setFirstRow: top column: left lastRow: bottom column: right [
 	lastColumn := right
 ]
 
-{ #category : 'accessing' }
+{ #category : 'converting' }
+XLSXArea >> withColumnsFrom: left to: right [
+	"The same rows in other columns."
+
+	^ self class
+		  firstRow: firstRow
+		  column: left
+		  lastRow: lastRow
+		  column: right
+]
+
+{ #category : 'converting' }
 XLSXArea >> withRowsFrom: top to: bottom [
 	"The same columns in other rows."
 

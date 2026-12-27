@@ -83,21 +83,24 @@ XLSXDocument >> edit: aBlock [
 
 { #category : 'private' }
 XLSXDocument >> editedBytes [
-	"Edits at the same place are made in the order in which they were asked for, but what is added there comes before what is replaced."
+	"Edits at the same place are made in the order in which they were asked for, but what is added there comes before what is replaced. An edit inside a range that is removed has no effect."
 
-	| sorted position |
+	| sorted position isRemoved |
 	sorted := edits asArray sort: [ :a :b |
 			          a key first < b key first or: [
 					          a key first = b key first and: [
 						          a key last < b key last or: [ a key last = b key last and: [ a value second <= b value second ] ] ] ] ].
 	position := 0.
+	isRemoved := false.
 	^ ByteArray streamContents: [ :stream |
 			  sorted do: [ :each |
-					  each key first < position ifTrue: [ self error: 'Two edits share bytes' ].
-					  stream
-						  next: each key first - position putAll: bytes startingAt: position + 1;
-						  nextPutAll: each value first utf8Encoded.
-					  position := each key last ].
+					  (isRemoved and: [ each key last <= position and: [ each key first < position ] ]) ifFalse: [
+							  each key first < position ifTrue: [ self error: 'Two edits share bytes' ].
+							  stream
+								  next: each key first - position putAll: bytes startingAt: position + 1;
+								  nextPutAll: each value first utf8Encoded.
+							  position := each key last.
+							  isRemoved := each value first isEmpty ] ].
 			  stream next: bytes size - position putAll: bytes startingAt: position + 1 ]
 ]
 
@@ -244,6 +247,13 @@ XLSXDocument >> setText: aString of: anElement [
 	anElement isEmptyElement
 		ifTrue: [ self add: escaped to: anElement ]
 		ifFalse: [ self replaceFrom: anElement contentStart to: anElement contentStop with: escaped ]
+]
+
+{ #category : 'accessing' }
+XLSXDocument >> source [
+	"What the bytes are, such as the name of a part, or nil."
+
+	^ source
 ]
 
 { #category : 'accessing' }

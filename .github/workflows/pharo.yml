@@ -51,4 +51,4 @@ jobs:
         shell: bash
         env:
           EVERY: ${{ inputs.every }}
-        timeout-minutes: 40
+        timeout-minutes: 90

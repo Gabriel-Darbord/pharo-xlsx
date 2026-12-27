@@ -15,7 +15,8 @@ Class {
 		'always',
 		'nameTokens',
 		'numberOfWords',
-		'maximumNumberOfWords'
+		'maximumNumberOfWords',
+		'ordered'
 	],
 	#category : 'XLSX-Editing',
 	#package : 'XLSX',
@@ -54,6 +55,7 @@ XLSXDependencies >> addCell: aCell [
 	numberOfWords := numberOfWords + targets numberOfWords.
 	isKnown ifFalse: [ ^ always add: dependent ].
 	targets dependsOnPlaces ifTrue: [ bound add: dependent ].
+	targets dependsOnOrder ifTrue: [ ordered add: dependent ].
 	targets areas do: [ :each |
 		numberOfWords := numberOfWords
 		                 + ((indexes at: each key ifAbsentPut: [ XLSXDependentIndex new ]) add: each value value: dependent) ]
@@ -89,6 +91,14 @@ XLSXDependencies >> keyOf: aString in: aSheet [
 		  aString asLowercase }
 ]
 
+{ #category : 'adding' }
+XLSXDependencies >> noteNewOrder [
+	"The sheets have another order, so the formulas that use many sheets count as those that depend on places."
+
+	bound addAll: ordered.
+	ordered := OrderedCollection new
+]
+
 { #category : 'initialization' }
 XLSXDependencies >> setWorkbook: aWorkbook maximumNumberOfWords: anInteger [
 
@@ -97,6 +107,7 @@ XLSXDependencies >> setWorkbook: aWorkbook maximumNumberOfWords: anInteger [
 	indexes := IdentityDictionary new.
 	always := OrderedCollection new.
 	bound := OrderedCollection new.
+	ordered := OrderedCollection new.
 	nameTokens := IdentityDictionary new.
 	numberOfWords := 0.
 	names := Dictionary new.

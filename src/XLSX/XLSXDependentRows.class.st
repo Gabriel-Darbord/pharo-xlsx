@@ -21,7 +21,9 @@ Class {
 XLSXDependentRows >> from: first to: last put: anObject [
 
 	| level block |
-	first = last ifTrue: [ ^ (rows at: first ifAbsentPut: [ OrderedCollection new: 1 ]) add: anObject ].
+	first = last ifTrue: [
+			(rows at: first ifAbsentPut: [ OrderedCollection new: 1 ]) add: anObject.
+			^ self ].
 	level := (first - 1 bitXor: last - 1) highBit.
 	block := first - 1 bitShift: level negated.
 	((blocks at: level) at: block ifAbsentPut: [ XLSXDependentRanges middle: (block bitShift: level) + (1 bitShift: level - 1) + 1 ])
@@ -34,8 +36,8 @@ XLSXDependentRows >> from: first to: last put: anObject [
 XLSXDependentRows >> initialize [
 
 	super initialize.
-	rows := Dictionary new.
-	blocks := (1 to: 20) collect: [ :level | Dictionary new ]
+	rows := XLSXNumberedValues new.
+	blocks := (1 to: 20) collect: [ :level | XLSXNumberedValues new ]
 ]
 
 { #category : 'testing' }
@@ -44,23 +46,14 @@ XLSXDependentRows >> isEmpty [
 	^ rows isEmpty and: [ blocks allSatisfy: [ :each | each isEmpty ] ]
 ]
 
-{ #category : 'private' }
-XLSXDependentRows >> keysOf: aDictionary from: first to: last [
-	"The keys between the two numbers. I try the numbers or the keys, whichever are fewer."
-
-	^ last - first < aDictionary size
-		  ifTrue: [ (first to: last) select: [ :each | aDictionary includesKey: each ] ]
-		  ifFalse: [ aDictionary keys select: [ :each | each between: first and: last ] ]
-]
-
 { #category : 'removing' }
 XLSXDependentRows >> takeFrom: first to: last do: aBlock [
 	"Evaluate the block with the value of each range that has one of these rows, and forget the range. A value may come more than once."
 
-	(self keysOf: rows from: first to: last) do: [ :each | (rows removeKey: each) do: aBlock ].
+	(rows keysFrom: first to: last) do: [ :each | (rows removeKey: each) do: aBlock ].
 	blocks withIndexDo: [ :ranges :level |
-			ranges ifNotEmpty: [
-					(self keysOf: ranges from: (first - 1 bitShift: level negated) to: (last - 1 bitShift: level negated)) do: [ :key |
+			ranges isEmpty ifFalse: [
+					(ranges keysFrom: (first - 1 bitShift: level negated) to: (last - 1 bitShift: level negated)) do: [ :key |
 							| found |
 							found := ranges at: key.
 							found takeFrom: first to: last do: aBlock.

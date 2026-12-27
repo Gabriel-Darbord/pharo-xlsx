@@ -9,8 +9,9 @@ write new ones. All of it is Pharo code, without any native library.
 - **An edit keeps what it does not touch.** Change one cell, and the charts, the
   pictures, the formats, the comments and the macros stay. Their parts of the file
   are written back byte for byte.
-- **Formulas stay right.** When rows move, the formulas, names, tables and charts
-  follow. When something cannot follow, the change is refused and nothing changes.
+- **Formulas stay right.** Add and remove rows and columns, rename and move sheets, add
+  rows to a table: the formulas, names, tables and charts follow. When something
+  cannot follow, the change is refused and nothing changes.
 - **It reads and writes large sheets row by row.** The rows do not stay in memory.
 - **It writes new workbooks** with styles, formats, widths, frozen rows, filters,
   tables, links and formulas.
@@ -54,7 +55,8 @@ This loads the group `default`, without the tests. The other groups are:
 
 - [Reading](docs/reading.md): values, dates, formulas, large sheets, the inspector,
   errors and limits.
-- [Editing](docs/editing.md): cells, rows, sheets and styles.
+- [Editing](docs/editing.md): cells, rows, columns, sheets, tables and
+  styles, and when an edit is refused.
 - [Writing](docs/writing.md): new workbooks, collections of rows and dictionaries,
   tables, large sheets.
 - [What is kept and what is not supported](docs/support.md)
@@ -67,7 +69,9 @@ This loads the group `default`, without the tests. The other groups are:
 - **It does not compute formulas.** It gives the last result that the file holds. A
   result that may be wrong after an edit is removed, and Excel computes it again when
   it opens the file.
-- **It does not run macros.** It keeps them.
+- **It does not run macros.** It keeps them, and does not know which cells and sheets
+  they name.
+- **It does not open other workbooks** that a formula names.
 - It reads and writes `.xlsx` and `.xlsm` files, not `.xls`, `.xlsb` or `.ods`.
 - It does not make charts, pictures, comments or pivot tables. It keeps those of a
   file.
@@ -81,6 +85,8 @@ This loads the group `default`, without the tests. The other groups are:
   has read, the charts, comments, macros and styles are lost, and most formulas too.
 - [gt4excel](https://github.com/feenkcom/gt4excel) shows the cells of a workbook in
   Glamorous Toolkit.
+- [Pharo-Spreadsheet](https://github.com/pharo-contributions/Pharo-Spreadsheet) is a widget:
+  a grid that a user edits in the image. It is not about files of Excel.
 - [openxml-pharo-implementation](https://github.com/sormgabriel/openxml-pharo-implementation)
   is for files of Word.
 

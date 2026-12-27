@@ -6,8 +6,9 @@ I do the part of the checks that needs Pharo: I read, change and write workbooks
 Class {
 	#name : 'XLSXCheckRun',
 	#superclass : 'Object',
-	#category : 'XLSX-Checks',
-	#package : 'XLSX-Checks'
+	#category : 'XLSX-Checks-Checks',
+	#package : 'XLSX-Checks',
+	#tag : 'Checks'
 }
 
 { #category : 'private' }
@@ -15,6 +16,15 @@ XLSXCheckRun class >> checkGrowthOf: aMeasure named: aString [
 
 	self log: aString , ': {1}' with: aMeasure printString.
 	aMeasure growth > 200000000 ifTrue: [ self error: aString , ' needs too much memory' ]
+]
+
+{ #category : 'checking' }
+XLSXCheckRun class >> editsIn: aFolder [
+	"Make the edits that checks/random_edits.py wrote, and those of the large sheets of checks/make_scale.py."
+
+	self step: 'make random edits' do: [ XLSXSequenceCheck editFolder: aFolder / 'sequences' to: aFolder / 'sequences-edited' ].
+	self step: 'make single edits' do: [ XLSXSequenceCheck editFolder: aFolder / 'simple' to: aFolder / 'simple-edited' ].
+	self step: 'edit large sheets' do: [ XLSXScaleCheck on: aFolder / 'scale' ]
 ]
 
 { #category : 'checking' }
@@ -38,14 +48,11 @@ XLSXCheckRun class >> log: aPattern with: anObject [
 
 { #category : 'checking' }
 XLSXCheckRun class >> on: originals in: aFolder [
-	"The originals are workbooks of any kind. The folder gets dumps, edited copies, random workbooks and a large one."
+	"The originals are workbooks of any kind. The folder gets dumps, edited copies and random workbooks."
 
-	| edited |
-	edited := aFolder / 'edited'.
 	self step: 'read' do: [ XLSXDump dumpFolder: originals to: aFolder / 'dumps' / 'pharo' ].
-	self step: 'edit cells' do: [ XLSXEditCheck editFolder: originals to: edited ].
-	self step: 'move rows' do: [ XLSXEditCheck moveRowsIn: originals to: edited ].
-	self step: 'change sheets' do: [ XLSXEditCheck changeSheetsIn: originals to: edited ].
+	self step: 'edit cells' do: [ XLSXEditCheck editFolder: originals to: aFolder / 'edited' ].
+	self step: 'move rows, columns and sheets' do: [ XLSXOperationCheck on: originals to: aFolder / 'operations' ].
 	self step: 'write 200 random workbooks' do: [ XLSXRandomWorkbook write: 200 to: aFolder / 'random' seed: 1 ]
 ]
 

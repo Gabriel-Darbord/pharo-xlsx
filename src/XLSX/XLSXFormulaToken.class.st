@@ -6,7 +6,8 @@ Class {
 	#superclass : 'Object',
 	#instVars : [
 		'kind',
-		'text'
+		'text',
+		'prefix'
 	],
 	#category : 'XLSX-Formulas',
 	#package : 'XLSX',
@@ -14,9 +15,10 @@ Class {
 }
 
 { #category : 'instance creation' }
-XLSXFormulaToken class >> kind: aSymbol text: aString [
+XLSXFormulaToken class >> kind: aSymbol text: aString prefix: aPrefix [
+	"The prefix is the start of the text that names a sheet, or nil."
 
-	^ self new setKind: aSymbol text: aString
+	^ self new setKind: aSymbol text: aString prefix: aPrefix
 ]
 
 { #category : 'visiting' }
@@ -27,6 +29,13 @@ XLSXFormulaToken >> addTargetsTo: targets [
 	kind == #table ifTrue: [ ^ targets addTable: text ].
 	kind == #function ifTrue: [ ^ targets addFunction: self ].
 	^ kind ~~ #operator or: [ text ~= ':' ]
+]
+
+{ #category : 'testing' }
+XLSXFormulaToken >> isExternal [
+	"Whether I am of another workbook, as [1]Sheet1!A1 is. The number 0 means this one."
+
+	^ prefix isNotNil and: [ (prefix includes: $[) and: [ (XLSXFormulaReference namesThisWorkbook: prefix) not ] ]
 ]
 
 { #category : 'testing' }
@@ -83,6 +92,13 @@ XLSXFormulaToken >> movedByRows: rows columns: columns [
 	^ self
 ]
 
+{ #category : 'accessing' }
+XLSXFormulaToken >> prefix [
+	"What names the sheet, up to the exclamation mark, or nil."
+
+	^ prefix
+]
+
 { #category : 'printing' }
 XLSXFormulaToken >> printOn: aStream [
 
@@ -96,10 +112,25 @@ XLSXFormulaToken >> printOn: aStream [
 ]
 
 { #category : 'initialization' }
-XLSXFormulaToken >> setKind: aSymbol text: aString [
+XLSXFormulaToken >> setKind: aSymbol text: aString prefix: aPrefix [
 
 	kind := aSymbol.
+	text := aString.
+	prefix := aPrefix
+]
+
+{ #category : 'initialization' }
+XLSXFormulaToken >> setPrefix: aPrefix text: aString [
+
+	prefix := aPrefix.
 	text := aString
+]
+
+{ #category : 'accessing' }
+XLSXFormulaToken >> sheetNames [
+	"The names before the exclamation mark: none, one, or the two ends of Sheet1:Sheet3!A1."
+
+	^ prefix ifNil: [ #(  ) ] ifNotNil: [ XLSXFormulaReference sheetNamesIn: prefix ]
 ]
 
 { #category : 'moving' }
@@ -110,6 +141,46 @@ XLSXFormulaToken >> shiftedBy: aShift in: aSheet [
 ]
 
 { #category : 'accessing' }
+XLSXFormulaToken >> tableHeaders [
+	"The headers of the columns that I name, in lower case. In Sales[[#Totals],[Price]:[Tax]] they are price and tax. An apostrophe comes before a letter that would mean something else."
+
+	| headers name isEscaped |
+	kind == #table ifFalse: [ ^ #(  ) ].
+	headers := OrderedCollection new.
+	name := WriteStream on: String new.
+	isEscaped := false.
+	(text allButFirst: (text indexOf: $[) - 1) do: [ :each |
+			isEscaped not & (each = $')
+				ifTrue: [ isEscaped := true ]
+				ifFalse: [
+						isEscaped not & ('[]' includes: each)
+							ifTrue: [
+									each = $] ifTrue: [ headers add: name contents asLowercase ].
+									name reset ]
+							ifFalse: [ (isEscaped not and: [ name position = 0 and: [ each = $@ ] ]) ifFalse: [ name nextPut: each ] ].
+						isEscaped := false ] ].
+	^ headers reject: [ :each | each isAllSeparators or: [ #( '#all' '#data' '#headers' '#totals' '#this row' ) includes: each ] ]
+]
+
+{ #category : 'accessing' }
+XLSXFormulaToken >> tableName [
+	"The table that I name, in lower case. It is empty in a formula of the table itself, such as [@Price]."
+
+	^ ((prefix ifNil: [ text ] ifNotNil: [ text allButFirst: prefix size ]) copyUpTo: $[) asLowercase
+]
+
+{ #category : 'accessing' }
 XLSXFormulaToken >> text [
 	^ text
+]
+
+{ #category : 'converting' }
+XLSXFormulaToken >> withSheetNames: names [
+	"The same word of other sheets."
+
+	| newPrefix |
+	newPrefix := XLSXFormulaReference prefixFor: names like: prefix.
+	^ self copy
+		  setPrefix: newPrefix text: newPrefix , (text allButFirst: prefix size);
+		  yourself
 ]

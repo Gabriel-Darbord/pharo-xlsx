@@ -109,9 +109,17 @@ XLSXSheet >> arrayAreaAtRow: aRow column: aColumn [
 
 	arrayAreas ifNil: [ ^ nil ].
 	arrayIndex ifNil: [
-			arrayIndex := XLSXAreaIndex new.
+			arrayIndex := XLSXCoverIndex new.
 			arrayAreas do: [ :each | arrayIndex add: each value: each ] ].
 	^ arrayIndex valueAtRow: aRow column: aColumn
+]
+
+{ #category : 'accessing' }
+XLSXSheet >> arrayAreas [
+	"The areas that one array formula or data table fills. I know them once I keep my rows."
+
+	self rows.
+	^ arrayAreas ifNil: [ #(  ) ]
 ]
 
 { #category : 'collections' }
@@ -306,16 +314,39 @@ XLSXSheet >> copyStyleFrom: anAddress to: anArea [
 	area firstColumn to: area lastColumn do: [ :column | self styleAt: (XLSXReference row: row column: column) put: style ] ]
 ]
 
-{ #category : 'editing' }
+{ #category : 'private' }
 XLSXSheet >> dropResultsIn: anArea [
-	"The formula at the start of the area may have another result now. When it is no longer there, the area keeps its values."
 
-	| cell |
-	cell := self cellAt: anArea first.
-	(cell isNotNil and: [ cell hasFormula and: [ cell resultArea = anArea ] ]) ifFalse: [ ^ self ].
-	anArea isOneCell ifTrue: [ ^ cell dropResult ].
 	(self rowsIn: anArea) do: [ :row |
 		row cells select: [ :each | each column between: anArea firstColumn and: anArea lastColumn ] thenDo: [ :each | each dropResult ] ]
+]
+
+{ #category : 'private' }
+XLSXSheet >> dropResultsInCrossing: someAreas [
+	"Look at each cell once, because areas that cross each other could make me look at the same cells many times."
+
+	| index |
+	index := XLSXCoverIndex new.
+	someAreas do: [ :each | index add: each value: each ].
+	self rows do: [ :row |
+		row cells select: [ :each | (index valueAtRow: row number column: each column) isNotNil ] thenDo: [ :each | each dropResult ] ]
+]
+
+{ #category : 'private' }
+XLSXSheet >> dropResultsInEach: someAreas [
+	"The formula at the start of each area may have another result now. When it is no longer there, the area keeps its values."
+
+	| areas numberOfRows |
+	areas := OrderedCollection new.
+	numberOfRows := 0.
+	someAreas select: [ :each | self isResultArea: each ] thenDo: [ :each |
+			each isOneCell
+				ifTrue: [ (self cellAt: each first) dropResult ]
+				ifFalse: [
+						areas add: each.
+						numberOfRows := numberOfRows + (each numberOfRows min: self rows size) ] ].
+	numberOfRows <= self rows size ifTrue: [ ^ areas do: [ :each | self dropResultsIn: each ] ].
+	self dropResultsInCrossing: areas
 ]
 
 { #category : 'private' }
@@ -458,18 +489,18 @@ XLSXSheet >> initialize [
 	isChanged := false
 ]
 
-{ #category : 'editing' }
+{ #category : 'editing columns' }
+XLSXSheet >> insertColumns: aNumber before: aColumn [
+	"Add empty columns before a column such as 'C' or 3. What is on the right goes further, and all that names a cell follows. The new columns have no style and no width, unless they are in the middle of columns that have one together. An error is signaled, and nothing changes, when something cannot follow."
+
+	(self planToInsertColumns: aNumber before: aColumn) run
+]
+
+{ #category : 'editing rows' }
 XLSXSheet >> insertRows: aNumber before: aRow [
 	"Add empty rows. What is below goes down, and all that names a cell follows: formulas, names, tables, charts, comments. The new rows have no style: see #copyStyleFrom:to:. An error is signaled, and nothing changes, when something cannot follow."
 
-	self checkIsWorksheet.
-	self checkRow: aRow.
-	(aNumber isInteger and: [ aNumber > 0 ]) ifFalse: [ XLSXValueError signal: 'The number of rows to add must be 1 or more.' ].
-	(self rows isNotEmpty and: [ rows last number >= aRow and: [ rows last number + aNumber > XLSXReference maximumRow ] ]) ifTrue: [
-			XLSXEditError signal: ('No row was added to the sheet {1}: its last row, {2}, would leave the sheet.' format: {
-						 name printString.
-						 rows last number }) ].
-	(XLSXShiftPlan for: (XLSXRowInsertion sheet: self first: aRow count: aNumber)) run
+	(self planToInsertRows: aNumber before: aRow) run
 ]
 
 { #category : 'testing' }
@@ -490,6 +521,22 @@ XLSXSheet >> isLoaded [
 	"Whether I keep my rows, because somebody asked for one or changed one."
 
 	^ rows isNotNil
+]
+
+{ #category : 'testing' }
+XLSXSheet >> isNamed: aString [
+	"Upper and lower case are the same in the names of sheets."
+
+	^ name isSameXLSXNameAs: aString
+]
+
+{ #category : 'private' }
+XLSXSheet >> isResultArea: anArea [
+	"Whether the formula that fills the area is still there."
+
+	| cell |
+	cell := self cellAt: anArea first.
+	^ cell isNotNil and: [ cell hasFormula and: [ cell resultArea = anArea ] ]
 ]
 
 { #category : 'testing' }
@@ -578,7 +625,7 @@ XLSXSheet >> mergedAreas [
 XLSXSheet >> mergedIndex [
 
 	mergedIndex ifNil: [
-			mergedIndex := XLSXAreaIndex new.
+			mergedIndex := XLSXCoverIndex new.
 			self mergedAreas do: [ :each | mergedIndex add: each value: each ] ].
 	^ mergedIndex
 ]
@@ -586,6 +633,13 @@ XLSXSheet >> mergedIndex [
 { #category : 'accessing' }
 XLSXSheet >> name [
 	^ name
+]
+
+{ #category : 'initialization' }
+XLSXSheet >> name: aString [
+	"See XLSXWorkbook>>#renameSheet:to:, which changes the file too."
+
+	name := aString
 ]
 
 { #category : 'accessing' }
@@ -620,6 +674,73 @@ XLSXSheet >> passOnFormulaOf: aCell [
 	followers allButFirst do: [ :each | each formulaObject setMaster: first formulaObject ]
 ]
 
+{ #category : 'private' }
+XLSXSheet >> planToInsert: aNumber before: aPlace along: anAxis [
+
+	(aNumber isInteger and: [ aNumber > 0 ]) ifFalse: [
+		XLSXValueError signal: ('The number of {1} to add must be 1 or more.' format: { anAxis nouns }) ].
+	^ XLSXShiftPlan for: (XLSXInsertion
+			   sheet: self
+			   axis: anAxis
+			   first: aPlace
+			   count: aNumber)
+]
+
+{ #category : 'editing columns' }
+XLSXSheet >> planToInsertColumns: aNumber before: aColumn [
+	"The same edit, which says why it is not possible or which parts it changes, and is made only when it runs."
+
+	| column |
+	self checkIsWorksheet.
+	column := XLSXReference columnFrom: aColumn.
+	^ self planToInsert: aNumber before: column along: XLSXAxis columns
+]
+
+{ #category : 'editing rows' }
+XLSXSheet >> planToInsertRows: aNumber before: aRow [
+	"The same edit, which says why it is not possible or which parts it changes, and is made only when it runs."
+
+	self checkIsWorksheet.
+	self checkRow: aRow.
+	^ self planToInsert: aNumber before: aRow along: XLSXAxis rows
+]
+
+{ #category : 'editing columns' }
+XLSXSheet >> planToRemoveColumnsFrom: aColumn to: anotherColumn [
+	"See #planToInsertColumns:before:."
+
+	self checkIsWorksheet.
+	^ self
+		  planToRemoveFrom: (XLSXReference columnFrom: aColumn)
+		  to: (XLSXReference columnFrom: anotherColumn)
+		  along: XLSXAxis columns
+]
+
+{ #category : 'private' }
+XLSXSheet >> planToRemoveFrom: aPlace to: anotherPlace along: anAxis [
+
+	aPlace <= anotherPlace ifFalse: [
+			XLSXValueError signal: ('The {1} {2} is after the {1} {3}.' format: {
+						 anAxis noun.
+						 (anAxis nameOf: aPlace).
+						 (anAxis nameOf: anotherPlace) }) ].
+	^ XLSXShiftPlan for: (XLSXRemoval
+			   sheet: self
+			   axis: anAxis
+			   first: aPlace
+			   count: anotherPlace - aPlace + 1)
+]
+
+{ #category : 'editing rows' }
+XLSXSheet >> planToRemoveRowsFrom: aRow to: anotherRow [
+	"See #planToInsertRows:before:."
+
+	self checkIsWorksheet.
+	self checkRow: aRow.
+	self checkRow: anotherRow.
+	^ self planToRemoveFrom: aRow to: anotherRow along: XLSXAxis rows
+]
+
 { #category : 'printing' }
 XLSXSheet >> printOn: aStream [
 
@@ -641,24 +762,30 @@ XLSXSheet >> relationship [
 	^ relationship
 ]
 
+{ #category : 'editing columns' }
+XLSXSheet >> removeColumn: aColumn [
+
+	self removeColumnsFrom: aColumn to: aColumn
+]
+
+{ #category : 'editing columns' }
+XLSXSheet >> removeColumnsFrom: aColumn to: anotherColumn [
+	"Remove the columns, such as from 'C' to 'D', with their cells and their comments. What is on the right takes their place, and all that names a cell follows. An error is signaled, and nothing changes, when a formula, a name or a chart needs one of the columns."
+
+	(self planToRemoveColumnsFrom: aColumn to: anotherColumn) run
+]
+
 { #category : 'editing' }
 XLSXSheet >> removeRow: aRow [
 
 	self removeRowsFrom: aRow to: aRow
 ]
 
-{ #category : 'editing' }
+{ #category : 'editing rows' }
 XLSXSheet >> removeRowsFrom: aRow to: anotherRow [
 	"Remove the rows with their cells and their comments. What is below goes up, and all that names a cell follows. An error is signaled, and nothing changes, when a formula, a name or a chart needs one of the rows."
 
-	self checkIsWorksheet.
-	self checkRow: aRow.
-	self checkRow: anotherRow.
-	aRow <= anotherRow ifFalse: [
-			XLSXValueError signal: ('The row {1} is after the row {2}.' format: {
-						 aRow.
-						 anotherRow }) ].
-	(XLSXShiftPlan for: (XLSXRowRemoval sheet: self first: aRow count: anotherRow - aRow + 1)) run
+	(self planToRemoveRowsFrom: aRow to: anotherRow) run
 ]
 
 { #category : 'accessing' }
@@ -749,7 +876,26 @@ XLSXSheet >> sharedFormulas [
 	^ sharedFormulas ifNil: [ sharedFormulas := XLSXSharedFormulas new ]
 ]
 
-{ #category : 'private' }
+{ #category : 'moving' }
+XLSXSheet >> shiftAreas: aShift [
+	"What I remember of the places of my cells."
+
+	extent := extent ifNotNil: [ aShift area: extent ].
+	arrayAreas := arrayAreas ifNotNil: [ (arrayAreas collect: [ :each | aShift area: each ]) copyWithout: nil ].
+	arrayIndex := mergedIndex := nil
+]
+
+{ #category : 'moving' }
+XLSXSheet >> shiftColumns: aShift [
+	"Take the cells away that are lost, and give the others their new columns. The formulas and the rest are already right."
+
+	self beChanged.
+	rows do: [ :each | each shiftColumns: aShift ].
+	columnStyles := nil.
+	self shiftAreas: aShift
+]
+
+{ #category : 'moving' }
 XLSXSheet >> shiftRows: aShift [
 	"Take the rows away that are lost, and give the others their new numbers. The formulas and the rest are already right."
 
@@ -758,7 +904,7 @@ XLSXSheet >> shiftRows: aShift [
 	kept := OrderedCollection new: rows size.
 	removedRanges := OrderedCollection withAll: self removedRanges.
 	rows do: [ :each |
-			(aShift row: each number)
+			(aShift placeOf: each number)
 				ifNil: [
 						each isNew ifFalse: [
 								removedRanges add: {
@@ -768,9 +914,7 @@ XLSXSheet >> shiftRows: aShift [
 						each number: number.
 						kept add: each ] ].
 	rows := kept.
-	extent := extent ifNotNil: [ aShift area: extent ].
-	arrayAreas := arrayAreas ifNotNil: [ (arrayAreas collect: [ :each | aShift area: each ]) copyWithout: nil ].
-	arrayIndex := mergedIndex := nil
+	self shiftAreas: aShift
 ]
 
 { #category : 'accessing' }

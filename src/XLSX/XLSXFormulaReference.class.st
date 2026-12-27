@@ -9,7 +9,6 @@ Class {
 	#name : 'XLSXFormulaReference',
 	#superclass : 'XLSXFormulaToken',
 	#instVars : [
-		'prefix',
 		'first',
 		'last'
 	],
@@ -29,6 +28,34 @@ XLSXFormulaReference class >> from: aString ifInvalid: aBlock [
 		  ifFalse: [ aBlock value ]
 ]
 
+{ #category : 'names of sheets' }
+XLSXFormulaReference class >> isRowAndColumn: aString [
+	"Whether the string is an address in the other notation of Excel, such as R1C1, RC or R5."
+
+	| rest |
+	rest := aString asLowercase reject: [ :each | each isDigit ].
+	^ (#( 'r' 'c' 'rc' ) includes: rest) and: [ aString first isLetter ]
+]
+
+{ #category : 'names of sheets' }
+XLSXFormulaReference class >> namesThisWorkbook: aPrefix [
+	"Excel writes [0] for the workbook itself."
+
+	^ (aPrefix beginsWith: '[0]') or: [ aPrefix beginsWith: '''[0]' ]
+]
+
+{ #category : 'names of sheets' }
+XLSXFormulaReference class >> needsQuotes: aSheetName [
+	"Quotes are never wrong. Without them, a name such as A1, R1C1 or TRUE would mean something else."
+
+	| isPlain |
+	isPlain := aSheetName allSatisfy: [ :each |
+		           (XLSXFormulaCorner isLetter: each) or: [ (each between: $0 and: $9) or: [ each = $_ ] ] ].
+	^ (isPlain and: [ aSheetName isNotEmpty and: [ (aSheetName first between: $0 and: $9) not ] ]) not or: [
+			  (XLSXFormulaCorner cellFrom: aSheetName) isNotNil or: [
+				  (self isRowAndColumn: aSheetName) or: [ #( 'true' 'false' ) includes: aSheetName asLowercase ] ] ]
+]
+
 { #category : 'instance creation' }
 XLSXFormulaReference class >> prefix: aString first: aCorner last: anotherCorner text: aText [
 	"The second corner is nil for one cell."
@@ -40,13 +67,28 @@ XLSXFormulaReference class >> prefix: aString first: aCorner last: anotherCorner
 		  text: aText
 ]
 
-{ #category : 'accessing' }
+{ #category : 'names of sheets' }
+XLSXFormulaReference class >> prefixFor: names like: aPrefix [
+	"What a formula writes before a cell of these sheets. The other prefix says whether the workbook is named too."
+
+	| start text |
+	start := (self namesThisWorkbook: aPrefix)
+		         ifTrue: [ '[0]' ]
+		         ifFalse: [ '' ].
+	text := start , (':' join: names).
+	^ (names anySatisfy: [ :each | self needsQuotes: each ])
+		  ifTrue: [ '''{1}''!' format: { (text copyReplaceAll: '''' with: '''''') } ]
+		  ifFalse: [ text , '!' ]
+]
+
+{ #category : 'names of sheets' }
 XLSXFormulaReference class >> sheetNamesIn: aPrefix [
 	"The prefix ends with an exclamation mark, as in 'My sheet'!"
 
 	| names |
 	names := aPrefix allButLast.
 	(names isNotEmpty and: [ names first = $' ]) ifTrue: [ names := names allButFirst allButLast copyReplaceAll: '''''' with: '''' ].
+	(self namesThisWorkbook: aPrefix) ifTrue: [ names := names allButFirst: 3 ].
 	^ $: split: names
 ]
 
@@ -95,20 +137,6 @@ XLSXFormulaReference >> first [
 ]
 
 { #category : 'testing' }
-XLSXFormulaReference >> hasRelativeRow [
-	"Whether copying the formula to another row changes me."
-
-	^ self corners anySatisfy: [ :each | each row isNotNil and: [ each rowIsFixed not ] ]
-]
-
-{ #category : 'testing' }
-XLSXFormulaReference >> isExternal [
-	"Whether the reference is to another workbook, such as [1]Sheet1!A1."
-
-	^ prefix isNotNil and: [ prefix includes: $[ ]
-]
-
-{ #category : 'testing' }
 XLSXFormulaReference >> isReference [
 
 	^ true
@@ -132,11 +160,6 @@ XLSXFormulaReference >> movedByRows: rows columns: columns [
 	^ self withFirst: (first movedByRows: rows columns: columns) last: (last ifNotNil: [ last movedByRows: rows columns: columns ])
 ]
 
-{ #category : 'accessing' }
-XLSXFormulaReference >> prefix [
-	^ prefix
-]
-
 { #category : 'initialization' }
 XLSXFormulaReference >> setPrefix: aString first: aCorner last: anotherCorner text: aText [
 
@@ -151,13 +174,6 @@ XLSXFormulaReference >> setPrefix: aString first: aCorner last: anotherCorner te
 XLSXFormulaReference >> sheetName [
 
 	^ self sheetNames ifEmpty: [ nil ] ifNotEmpty: [ :names | names first ]
-]
-
-{ #category : 'accessing' }
-XLSXFormulaReference >> sheetNames [
-	"The names before the exclamation mark: none, one, or the two ends of Sheet1:Sheet3!A1."
-
-	^ prefix ifNil: [ #(  ) ] ifNotNil: [ self class sheetNamesIn: prefix ]
 ]
 
 { #category : 'moving' }
