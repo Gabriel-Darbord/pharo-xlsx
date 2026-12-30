@@ -370,13 +370,16 @@ XLSXResultTest >> testGivesUpAfterTooManyWords [
 
 { #category : 'tests' }
 XLSXResultTest >> testGivesUpAfterTooManyWordsInOneWorkbook [
-	"The first formulas are followed. The others may read any cell."
+	"The first formulas are followed. The others may read any cell, and may use NOW."
 
 	| sheet dependents |
 	sheet := self sheetWithShared: 'A1+B1' inRows: 100.
 	dependents := (XLSXDependencies on: sheet workbook maximumNumberOfWords: 50)
 		              dependentsOf: { (sheet -> (XLSXArea from: 'Z1')) }
-		              placesMoved: false.
+		              placesMoved: false
+		              toggledRows: #(  ).
+	self assert: (dependents collect: [ :each | each reference row ] as: Array) equals: (12 to: 100) asArray.
+	dependents := (XLSXDependencies on: sheet workbook maximumNumberOfWords: 50) volatileDependents.
 	self assert: (dependents collect: [ :each | each reference row ] as: Array) equals: (12 to: 100) asArray
 ]
 
@@ -449,21 +452,30 @@ XLSXResultTest >> testRemovesTheOrderOfTheCalculation [
 ]
 
 { #category : 'tests' }
-XLSXResultTest >> testRemovesTheResultsOfArraysThatCrossEachOther [
-	"No program writes such a file. The areas are looked at once, and the cells outside of those that changed keep their values."
+XLSXResultTest >> testRemovesTheResultsInsideAnArray [
+	"The file is wrong: another formula is in the area of the array. It loses its result with the array, and so does what reads it."
 
 	| sheet |
-	sheet := self sheetWithCrossingArrays: 6000.
-	sheet at: 'A6000' put: 3.
-	self assert: (sheet at: 'C5999') equals: 2.
-	self assert: (sheet at: 'C6000') isNil.
-	sheet at: 'A3001' put: 3.
-	self assert: (sheet at: 'C3000') equals: 2.
-	#( 3001 3002 5999 ) do: [ :each | self assert: (sheet at: 'C' , each printString) isNil ].
-	sheet at: 'B1' put: 3.
-	self assert: (sheet at: 'C6001') isNil.
-	1 to: 6001 do: [ :each | self assert: (sheet at: 'C' , each printString) isNil ].
-	self assert: (sheet at: 'D7') equals: 7
+	sheet := self sheetWithRows:
+		         '<row r="1"><c r="A1"><f t="array" ref="A1:A3">$D$1:$D$3</f><v>1</v></c><c r="D1"><v>1</v></c></row><row r="2"><c r="A2"><f t="array" ref="A2:B2">{5,6}</f><v>5</v></c><c r="B2"><v>6</v></c><c r="C2"><f>B2+1</f><v>7</v></c></row><row r="3"><c r="A3"><v>0</v></c><c r="C3"><f>1+1</f><v>2</v></c></row>'.
+	sheet at: 'D1' put: 4.
+	#( 'A1' 'A2' 'A3' 'B2' 'C2' ) do: [ :each | self assert: (sheet at: each) isNil ].
+	self assert: (sheet at: 'C3') equals: 2
+]
+
+{ #category : 'tests' }
+XLSXResultTest >> testRemovesTheResultsOfArraysThatCrossEachOther [
+	"No program writes such a file. The areas are looked at once. The arrays share their last cell, so they lose their results together, and the cells outside of them keep their values."
+
+	#( 'A6000' 'A3001' 'B1' ) do: [ :address |
+			| sheet |
+			sheet := self sheetWithCrossingArrays: 6000.
+			sheet at: 'C6002' put: 5.
+			self assert: (sheet at: 'C1') equals: 2.
+			sheet at: address put: 3.
+			1 to: 6001 do: [ :each | self assert: (sheet at: 3 @ each) isNil ].
+			self assert: (sheet at: 'C6002') equals: 5.
+			self assert: (sheet at: 'D7') equals: 7 ]
 ]
 
 { #category : 'tests' }

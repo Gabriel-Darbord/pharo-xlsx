@@ -55,6 +55,17 @@ XLSXSheetWriter >> extendSpansOf: aRow in: aDocument [
 ]
 
 { #category : 'private' }
+XLSXSheetWriter >> has: aDocument resultOf: aCell [
+	"The text of a number may be another one for the same number."
+
+	| element |
+	element := (aDocument root elementNamed: #v) ifNil: [ ^ false ].
+	(aDocument root attributeAt: #t ifAbsent: [ 'n' ]) = aCell type ifFalse: [ ^ false ].
+	element text = aCell text ifTrue: [ ^ true ].
+	^ aCell type == #n and: [ (XLSXNumberParser numberFrom: element text) = aCell number ]
+]
+
+{ #category : 'private' }
 XLSXSheetWriter >> hasSource: aString at: anOffset [
 	"The string has only ASCII characters."
 
@@ -101,7 +112,7 @@ XLSXSheetWriter >> removeAttributes: names in: aDocument [
 XLSXSheetWriter >> removeResultIn: aDocument [
 
 	self remove: #( v is ) in: aDocument.
-	self removeAttributes: #( t vm ) in: aDocument
+	self removeAttributes: #( vm ) in: aDocument
 ]
 
 { #category : 'private' }
@@ -136,6 +147,22 @@ XLSXSheetWriter >> replaceFormulaIn: aDocument of: aCell [
 				formula area
 					ifNil: [ aDocument removeAttribute: #ref of: element ]
 					ifNotNil: [ :area | aDocument setAttribute: #ref of: element to: area ] ]
+]
+
+{ #category : 'private' }
+XLSXSheetWriter >> replaceResultIn: aDocument of: aCell [
+	"The formula and what this library does not know stay as they are. So does a result that is the same as in the file."
+
+	(aCell text isNotNil and: [ self has: aDocument resultOf: aCell ]) ifTrue: [ ^ self ].
+	self removeResultIn: aDocument.
+	aCell type == #n
+		ifTrue: [ self removeAttributes: #( t ) in: aDocument ]
+		ifFalse: [ aDocument setAttribute: #t of: aDocument root to: aCell type ].
+	aCell text ifNil: [ ^ self ].
+	aDocument
+		add: (XLSXXMLWriter bytesFrom: [ :stream | self writeTextOf: aCell on: stream ]) utf8Decoded
+		to: aDocument root
+		before: #( extLst )
 ]
 
 { #category : 'initialization' }
@@ -218,7 +245,7 @@ XLSXSheetWriter >> writeChangedCell: aCell [
 			(changes includes: #value)
 				ifTrue: [ self replaceContentIn: document of: aCell ]
 				ifFalse: [
-						(changes includes: #result) ifTrue: [ self removeResultIn: document ].
+						(changes includes: #result) ifTrue: [ self replaceResultIn: document of: aCell ].
 						(changes includes: #formula) ifTrue: [ self replaceFormulaIn: document of: aCell ] ] ].
 	writer nextPutBytes: document bytes
 ]
@@ -260,12 +287,9 @@ XLSXSheetWriter >> writeContentOf: aCell on: aWriter [
 				nextPutText: aCell formula.
 			self writeEnd: 'f' on: aWriter ].
 	aCell text ifNil: [ ^ self ].
-	aCell type == #inlineStr ifTrue: [ ^ self writeString: aCell text on: aWriter ].
-	self writeStart: 'v' on: aWriter.
-	aWriter
-		nextPutAll: '>';
-		nextPutText: aCell text.
-	self writeEnd: 'v' on: aWriter
+	aCell type == #inlineStr
+		ifTrue: [ self writeString: aCell text on: aWriter ]
+		ifFalse: [ self writeTextOf: aCell on: aWriter ]
 ]
 
 { #category : 'private' }
@@ -396,4 +420,14 @@ XLSXSheetWriter >> writeTagOf: aRow isEmpty: aBoolean [
 	aBoolean ifTrue: [ ^ writer nextPutBytes: document bytes ].
 	writer nextPutBytes: document bytes from: 1 to: document bytes size - 2.
 	writer nextPutAll: '>'
+]
+
+{ #category : 'private' }
+XLSXSheetWriter >> writeTextOf: aCell on: aWriter [
+
+	self writeStart: 'v' on: aWriter.
+	aWriter
+		nextPutAll: '>';
+		nextPutText: aCell text.
+	self writeEnd: 'v' on: aWriter
 ]

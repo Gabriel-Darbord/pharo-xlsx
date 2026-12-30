@@ -13,7 +13,8 @@ Class {
 		'name',
 		'formula',
 		'sheetIndex',
-		'isHidden'
+		'isHidden',
+		'isMacro'
 	],
 	#category : 'XLSX-Model',
 	#package : 'XLSX',
@@ -35,6 +36,13 @@ XLSXName >> formula [
 { #category : 'accessing' }
 XLSXName >> isHidden [
 	^ isHidden
+]
+
+{ #category : 'testing' }
+XLSXName >> isMacro [
+	"Whether I am a function or a macro that somebody wrote, and no area, formula or value."
+
+	^ isMacro
 ]
 
 { #category : 'accessing' }
@@ -59,7 +67,8 @@ XLSXName >> setWorkbook: aWorkbook element: anElement [
 	name := anElement attributeAt: #name ifAbsent: [ '' ].
 	formula := anElement text.
 	sheetIndex := anElement integerAt: #localSheetId.
-	isHidden := anElement booleanAt: #hidden
+	isHidden := anElement booleanAt: #hidden.
+	isMacro := #( #function #vbProcedure #xlm ) anySatisfy: [ :each | anElement booleanAt: each ]
 ]
 
 { #category : 'accessing' }

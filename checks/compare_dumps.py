@@ -1,6 +1,6 @@
 """Compare what this library and openpyxl read in the same workbooks.
 
-    python -I checks/compare_dumps.py PHARO OPENPYXL [POI [KNOWN]]
+    python -I checks/compare_dumps.py [--computed] PHARO OPENPYXL [POI [KNOWN]]
 
 PHARO, OPENPYXL and POI are folders of dumps. Where the first two differ, the
 third is the judge. A workbook that openpyxl cannot open is compared with POI.
@@ -8,6 +8,10 @@ KNOWN is the file known-differences.tsv: a line has a workbook, the kind of the
 difference, the program that reads the same as POI
 (pharo, openpyxl or neither) and the reason. A difference that is not in it
 makes the check fail, and so does a line of it that is no longer true.
+
+--computed is for workbooks that were changed and computed, whose values are not those that KNOWN was
+made for. What openpyxl alone reads in another way is then accepted, such as the number -3 with a format
+of dates, or an empty text. A line of KNOWN that is no longer true is accepted too.
 """
 
 import struct
@@ -120,14 +124,16 @@ def judge(kind, places, one, other, poi):
 
 
 def main():
-    folders = [Path(each) for each in sys.argv[1:4]]
+    computed = "--computed" in sys.argv
+    arguments = [each for each in sys.argv[1:] if each != "--computed"]
+    folders = [Path(each) for each in arguments[:3]]
     known = {}
-    if len(sys.argv) > 4:
-        for line in Path(sys.argv[4]).read_text(encoding="utf-8").splitlines():
+    if len(arguments) > 3:
+        for line in Path(arguments[3]).read_text(encoding="utf-8").splitlines():
             if line and not line.startswith("#"):
                 workbook, kind, verdict, reason = line.split("\t")
                 known[workbook, kind] = verdict
-    totals, new, cells, alike, with_poi, seen = Counter(), 0, 0, 0, 0, set()
+    totals, new, cells, alike, with_poi, alone_wrong, seen = Counter(), 0, 0, 0, 0, 0, set()
     paths = sorted(folders[1].iterdir())
     for path in paths:
         one, other = Reading(folders[0] / path.name), Reading(path)
@@ -146,17 +152,22 @@ def main():
             if known.get((workbook, kind)) == verdict:
                 seen.add((workbook, kind))
                 continue
+            if computed and verdict == "pharo":
+                alone_wrong += 1
+                continue
             new += 1
             print(f"{workbook}\t{kind}\t{verdict}\t{len(places)} places")
             for place in places[:3]:
                 texts = [str(each.facts.get(kind.removeprefix("POI "), {}).get(place))[:150] for each in (one, other, poi) if each]
                 print("   ", place, " / ".join(texts))
     names = {path.name[: -len(".txt")] for path in paths}
-    stale = [key for key in known if key not in seen and key[0] in names]
+    stale = [key for key in known if key not in seen and key[0] in names and not computed]
     for workbook, kind in stale:
         print(f"{workbook}: {kind} is in the file of the known differences and is not true any more")
     print(f"{len(paths)} workbooks, {cells} cells: {alike} read the same, {len(seen)} known differences, {new} new")
     print(f"    {with_poi} of them are compared with POI alone, because openpyxl cannot open them")
+    if computed:
+        print(f"    {alone_wrong} differences more, where POI reads the same as this library")
     for text, count in sorted(totals.items()):
         print(f"    {text}: {count}")
     sys.exit(1 if new or stale else 0)

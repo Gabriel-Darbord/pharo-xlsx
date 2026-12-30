@@ -55,12 +55,15 @@ XLSXRow >> attributeAt: aSymbol [
 XLSXRow >> attributeAt: aSymbol put: anObject [
 	"Give the row an attribute of the format, such as ht, or remove it with nil."
 
+	| wasHidden |
 	self beChanged.
+	wasHidden := self isHidden.
 	attributes := attributes reject: [ :each | each key == aSymbol ].
 	anObject ifNotNil: [ attributes := attributes , { (aSymbol -> anObject asString) } ].
 	changedAttributes := (changedAttributes ifNil: [ Set new ])
 		                     add: aSymbol;
-		                     yourself
+		                     yourself.
+	self isHidden = wasHidden ifFalse: [ sheet workbook rowToggled: self ]
 ]
 
 { #category : 'accessing' }
@@ -178,6 +181,14 @@ XLSXRow >> hasNewAddresses [
 	"Whether my cells have another address than in the file."
 
 	^ self isMoved or: [ columnShifts isNotNil ]
+]
+
+{ #category : 'testing' }
+XLSXRow >> hasResultsFrom: aColumn to: anotherColumn [
+	"Whether each of these cells has a value."
+
+	^ (aColumn to: anotherColumn) allSatisfy: [ :column |
+		  (self cellAt: column) ifNil: [ false ] ifNotNil: [ :cell | cell hasResult ] ]
 ]
 
 { #category : 'accessing' }

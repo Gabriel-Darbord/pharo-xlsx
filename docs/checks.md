@@ -6,7 +6,7 @@ on Pharo 14, and a sample on Pharo 13 and 15.
 
 ## Run them
 
-They need Java 17, Maven, Python 3.12, and an image with the group `Checks`.
+They need Java 17, Maven, Python 3.12, Docker, and an image with the group `Computation-Checks`.
 
 ```sh
 scripts/fetch-poi-files.sh
@@ -15,7 +15,8 @@ python3 -m venv venv && venv/bin/pip install -r checks/requirements.txt
 PYTHON=venv/bin/python PHARO="pharo Pharo.image" scripts/check.sh work
 ```
 
-`scripts/check.sh work 10` takes one file out of ten, and a tenth of the random edits.
+`scripts/check.sh work 10` takes one file out of ten, and a tenth of the random edits. Without Docker, `LIBREOFFICE=no`
+leaves out the comparison with LibreOffice.
 
 The files of POI are fetched at one commit, and the schemas come from Ecma International with their
 checksums. This repository holds neither.
@@ -62,6 +63,25 @@ workbooks. The library makes the same edits, and POI reads both. POI leaves some
 - It does not give the new name of a sheet to a name that belongs to another sheet.
 - It removes cells that a formula needs, and the formula then has `#REF!`. The library refuses the edit.
 
+<a id="computed-results"></a>
+**Computed results.** The library computes all the formulas of the files of POI, and compares the results with those that
+Excel stored. [known-results.tsv](../checks/known-results.tsv) has each cell that differs, with both results and
+the reason. The numbers may differ in the last digits.
+
+Then three times five inputs of each file change at random, and the library computes what the edits concern. The file that
+it writes is checked in three ways:
+
+- The library opens it and computes all of it. Each result must be the same, or an edit computed too little.
+- LibreOffice opens it, computes all of it, and must find the same results.
+  [known-computed.tsv](../checks/known-computed.tsv) has each cell that differs, with the reason. A cell that has
+  a result in one of the two only is there too. When LibreOffice does what Excel does not, the list says so.
+  One more workbook has a wrong result on purpose: LibreOffice must correct it, which shows that it does not
+  repeat the results of the file.
+- openpyxl and POI read it, and must read the same results as the library. openpyxl alone reads some values in another way,
+  such as a negative number with a format of dates.
+
+LibreOffice runs at one version, in the container of [checks/libreoffice](../checks/libreoffice/Dockerfile).
+
 **Time and memory.** Sheets that double in size have array formulas which all cross each other, or one formula with up to
 10,000 references. The time of an edit may not grow with the square of the size, and the image may not grow by
 200 MB. Array formulas that cover a whole sheet, or cells that no sheet has, must be refused in the same time as small
@@ -74,19 +94,22 @@ nothing more.
 **Schemas.** Each part of the workbooks of the two random checks must be valid for the schemas of ECMA-376.
 
 **Large sheets.** A sheet of 500,000 rows and 10 columns is written and read row by row. The image must not
-grow by 200 MB, and openpyxl must read the same values.
+grow by 200 MB, and openpyxl must read the same values. Another workbook has 200,002 formulas. The image must
+not grow by 500 MB when they are computed, and an edit must take less than a quarter of the time of the whole.
 
 **Planted faults.** The checks must find faults, so `plant_faults.py` plants some, one at a time: a lost
 relationship, a date one day wrong, a wrong shared string, an edit refused without need, a local name with the old number
 of its sheet, a text in a formula that moved as if it were a reference, a drawing left behind, the old formula of the
-totals of a table, a table that says it has no data when it has a record, and a result that is no longer true.
+totals of a table, a table that says it has no data when it has a record, a result that
+is no longer true, a computed result that is one too large, one that is not there, and a LibreOffice that does
+not compute.
 
 **Examples.** The examples of this documentation run, and give the results that are written beside them.
 
 ## What is not checked
 
-Excel and LibreOffice were not available. No file was opened in Excel to see that it gives no
-warning. The schemas and the two other libraries stand in for it.
+Excel was not available. No file was opened in Excel to see that it gives no warning. The schemas and the other
+programs stand in for it. After an edit, nobody knows what Excel would compute: LibreOffice stands in for it too.
 
 ## Two ways to read a large sheet
 

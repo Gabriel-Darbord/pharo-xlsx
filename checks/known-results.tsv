@@ -1,0 +1,641 @@
+# workbook	cell	what the file has	what this library computes	reason
+47804.xlsx	Sheet1!A2	10	-	The width of a column in characters, which CELL of the library of formulas does not know.
+47804.xlsx	Sheet1!B2	11	-	The width of a column in characters, which CELL of the library of formulas does not know.
+47804.xlsx	Sheet1!C2	11	-	The width of a column in characters, which CELL of the library of formulas does not know.
+47804.xlsx	Sheet1!D2	11	-	The width of a column in characters, which CELL of the library of formulas does not know.
+47804.xlsx	Sheet1!E2	10	-	The width of a column in characters, which CELL of the library of formulas does not know.
+47804.xlsx	Sheet1!F2	10	-	The width of a column in characters, which CELL of the library of formulas does not know.
+47804.xlsx	Sheet1!G2	10	-	The width of a column in characters, which CELL of the library of formulas does not know.
+47804.xlsx	Sheet1!H2	10	-	The width of a column in characters, which CELL of the library of formulas does not know.
+47804.xlsx	Sheet1!I2	10	-	The width of a column in characters, which CELL of the library of formulas does not know.
+47813.xlsx	Numbers!C92	6.1257422745431e-17	6.123233995736766e-17	The true result is 0. The number pi is rounded, and so is what remains.
+47813.xlsx	Numbers!B182	1.22514845490862e-16	1.2246467991473532e-16	The true result is 0. The number pi is rounded, and so is what remains.
+47813.xlsx	Numbers!C272	-1.83772268236293e-16	-1.8369701987210297e-16	The true result is 0. The number pi is rounded, and so is what remains.
+47813.xlsx	Numbers!B362	-2.45029690981724e-16	-2.4492935982947064e-16	The true result is 0. The number pi is rounded, and so is what remains.
+47813.xlsx	Numbers!C452	3.06287113727155e-16	3.061616997868383e-16	The true result is 0. The number pi is rounded, and so is what remains.
+47813.xlsx	Numbers!B542	3.67544536472586e-16	3.6739403974420594e-16	The true result is 0. The number pi is rounded, and so is what remains.
+47813.xlsx	Numbers!C632	-4.28801959218017e-16	-4.286263797015736e-16	The true result is 0. The number pi is rounded, and so is what remains.
+52575_main.xlsx	Tabelle1!A1	10	-	Another workbook, which the library does not open.
+52575_main.xlsx	Tabelle1!A2	'POI rocks!'	-	Another workbook, which the library does not open.
+52575_main.xlsx	Tabelle1!A3	true	-	Another workbook, which the library does not open.
+54436.xlsx	Sheet1!A14	3	-	The library of formulas has no function GETPIVOTDATA.
+56502.xlsx	Tabelle1!A4	'pls. update'	-	A macro.
+56574.xlsx	Func!J15	41788	*	The day of the computation.
+56574.xlsx	Func!K15	41788	*	The day of the computation.
+56574.xlsx	Func!J16	41788	*	The day of the computation.
+56574.xlsx	Func!K16	41788	*	The day of the computation.
+56574.xlsx	Func!J17	41788	*	The day of the computation.
+56574.xlsx	Func!K17	41788	*	The day of the computation.
+56574.xlsx	Func!J18	41788	*	The day of the computation.
+56574.xlsx	Func!K18	41788	*	The day of the computation.
+56574.xlsx	Func!J19	41788	*	The day of the computation.
+56574.xlsx	Func!K19	41788	*	The day of the computation.
+56574.xlsx	Func!A20	41788	*	The day of the computation.
+56574.xlsx	Func!A21	41788	*	The day of the computation.
+56574.xlsx	Func!A22	41788	*	The day of the computation.
+56574.xlsx	Func!A23	41788	*	The day of the computation.
+56574.xlsx	Func!A24	41788	*	The day of the computation.
+56574.xlsx	Func!A25	41788	*	The day of the computation.
+56574.xlsx	Func!A26	41788	*	The day of the computation.
+56574.xlsx	Func!A27	41788	*	The day of the computation.
+56574.xlsx	Func!A28	41788	*	The day of the computation.
+56574.xlsx	Func!A29	41788	*	The day of the computation.
+56688_4.xlsx	Sheet1!A2	41823	*	The day of the computation.
+56688_4.xlsx	Sheet1!B2	41885	*	The day of the computation.
+57535.xlsx	Sheet1!E5	1.33333326	1.3332600000000001	A circle that is computed again and again until it changes little. The stored result had more turns.
+57535.xlsx	Sheet1!E6	7.33333326	7.33326	A circle that is computed again and again until it changes little. The stored result had more turns.
+61495-test.xlsm	TEST!B1	'D 0.067'	'D 67.10'	The computer that stored the result had a comma for decimals.
+61495-test.xlsm	TEST!B2	'D 68,20'	'D 0,068'	The computer that stored the result had a comma for decimals.
+DateFormatTests.xlsx	Tests!A11	'02:35:27 p'	'02:35:27 P'	The library of formulas writes A or P for the format a/p, and Excel keeps the small letters.
+DateFormatTests.xlsx	Tests!A17	'2:35:27.00 p'	'2:35:27.00 P'	The library of formulas writes A or P for the format a/p, and Excel keeps the small letters.
+DateFormatTests.xlsx	Tests!A30	'04:05:06 a'	'04:05:06 A'	The library of formulas writes A or P for the format a/p, and Excel keeps the small letters.
+DateFormatTests.xlsx	Tests!A36	'4:5:6.01 a'	'4:5:6.01 A'	The library of formulas writes A or P for the format a/p, and Excel keeps the small letters.
+DateFormatTests.xlsx	Tests!A45	'11 days 2 p'	'11 days 2 P'	The library of formulas writes A or P for the format a/p, and Excel keeps the small letters.
+ElapsedFormatTests.xlsx	Tests!A8	'53:23 @ hour 75'	'53:1 @ hour 75'	In a format with hours or seconds in brackets, the library of formulas reads the parts beside them in another way.
+ElapsedFormatTests.xlsx	Tests!A10	'It was 75 [yes, 75] hours and 23:53'	'It was 75 [yes, 3] hours and 23:53'	In a format with hours or seconds in brackets, the library of formulas reads the parts beside them in another way.
+ElapsedFormatTests.xlsx	Tests!A11	'271433 [yes, 271433] seconds'	'271433 [yes, 53] seconds'	In a format with hours or seconds in brackets, the library of formulas reads the parts beside them in another way.
+ElapsedFormatTests.xlsx	Tests!A18	'4:3 @ hour 02'	'4:1 @ hour 02'	In a format with hours or seconds in brackets, the library of formulas reads the parts beside them in another way.
+ElapsedFormatTests.xlsx	Tests!A21	'7384 [yes, 7384] seconds'	'7384 [yes, 04] seconds'	In a format with hours or seconds in brackets, the library of formulas reads the parts beside them in another way.
+ElapsedFormatTests.xlsx	Tests!A28	'0:0 @ hour 00'	'0:1 @ hour 00'	In a format with hours or seconds in brackets, the library of formulas reads the parts beside them in another way.
+ElapsedFormatTests.xlsx	Tests!A38	'-4:3 @ hour 02'	'-4:1 @ hour 02'	In a format with hours or seconds in brackets, the library of formulas reads the parts beside them in another way.
+ElapsedFormatTests.xlsx	Tests!A41	'-7384 [yes, 7384] seconds'	'-7384 [yes, 04] seconds'	In a format with hours or seconds in brackets, the library of formulas reads the parts beside them in another way.
+ElapsedFormatTests.xlsx	Tests!A48	'-53:23 @ hour 75'	'-53:1 @ hour 75'	In a format with hours or seconds in brackets, the library of formulas reads the parts beside them in another way.
+ElapsedFormatTests.xlsx	Tests!A50	'-It was 75 [yes, 75] hours and 23:53'	'-It was 75 [yes, 3] hours and 23:53'	In a format with hours or seconds in brackets, the library of formulas reads the parts beside them in another way.
+ElapsedFormatTests.xlsx	Tests!A51	'-271433 [yes, 271433] seconds'	'-271433 [yes, 53] seconds'	In a format with hours or seconds in brackets, the library of formulas reads the parts beside them in another way.
+FormatChoiceTests.xlsx	Tests!A3	'10'	'10 Wow'	The library of formulas also uses a format with a condition for a number that does not meet it. Excel then shows the number only.
+FormatChoiceTests.xlsx	Tests!A4	'11'	'11 Wow'	The library of formulas also uses a format with a condition for a number that does not meet it. Excel then shows the number only.
+FormatChoiceTests.xlsx	Tests!A5	'10'	'10 Big'	The library of formulas also uses a format with a condition for a number that does not meet it. Excel then shows the number only.
+FormatChoiceTests.xlsx	Tests!A10	'11'	'11 Wow'	The library of formulas also uses a format with a condition for a number that does not meet it. Excel then shows the number only.
+FormatChoiceTests.xlsx	Tests!A14	'1'	'1 Wow'	The library of formulas also uses a format with a condition for a number that does not meet it. Excel then shows the number only.
+FormatChoiceTests.xlsx	Tests!A16	'11'	'11 Wow'	The library of formulas also uses a format with a condition for a number that does not meet it. Excel then shows the number only.
+FormatChoiceTests.xlsx	Tests!A18	'10'	'10 Wow'	The library of formulas also uses a format with a condition for a number that does not meet it. Excel then shows the number only.
+FormatChoiceTests.xlsx	Tests!A22	'10'	'10 Wow'	The library of formulas also uses a format with a condition for a number that does not meet it. Excel then shows the number only.
+FormatChoiceTests.xlsx	Tests!A24	'10'	'10 Wow'	The library of formulas also uses a format with a condition for a number that does not meet it. Excel then shows the number only.
+FormatChoiceTests.xlsx	Tests!A26	'10'	'10 Wow'	The library of formulas also uses a format with a condition for a number that does not meet it. Excel then shows the number only.
+FormatConditionTests.xlsx	Tests!A3	'10'	'10 Wow'	The library of formulas also uses a format with a condition for a number that does not meet it. Excel then shows the number only.
+FormatConditionTests.xlsx	Tests!A4	'11'	'11 Wow'	The library of formulas also uses a format with a condition for a number that does not meet it. Excel then shows the number only.
+FormatConditionTests.xlsx	Tests!A5	'10'	'10 Big'	The library of formulas also uses a format with a condition for a number that does not meet it. Excel then shows the number only.
+FormatConditionTests.xlsx	Tests!A10	'11'	'11 Wow'	The library of formulas also uses a format with a condition for a number that does not meet it. Excel then shows the number only.
+FormatConditionTests.xlsx	Tests!A14	'1'	'1 Wow'	The library of formulas also uses a format with a condition for a number that does not meet it. Excel then shows the number only.
+FormatConditionTests.xlsx	Tests!A16	'11'	'11 Wow'	The library of formulas also uses a format with a condition for a number that does not meet it. Excel then shows the number only.
+FormatConditionTests.xlsx	Tests!A18	'10'	'10 Wow'	The library of formulas also uses a format with a condition for a number that does not meet it. Excel then shows the number only.
+FormatConditionTests.xlsx	Tests!A32	'-11'	'-11 Wow'	The library of formulas also uses a format with a condition for a number that does not meet it. Excel then shows the number only.
+FormatConditionTests.xlsx	Tests!A34	'-9'	'-9 Wow'	The library of formulas also uses a format with a condition for a number that does not meet it. Excel then shows the number only.
+FormatConditionTests.xlsx	Tests!A40	'10'	'10 Wow'	The library of formulas also uses a format with a condition for a number that does not meet it. Excel then shows the number only.
+FormatConditionTests.xlsx	Tests!A42	'10'	'10 Wow'	The library of formulas also uses a format with a condition for a number that does not meet it. Excel then shows the number only.
+FormatConditionTests.xlsx	Tests!A44	'10'	'10 Wow'	The library of formulas also uses a format with a condition for a number that does not meet it. Excel then shows the number only.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!F128	'[Book1]Sheet1!$C2'	'''[Book1]Sheet1''!$C2'	ADDRESS of the library of formulas puts quotes around the name of a workbook that needs none.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!J136	#VALUE!	true	AND of the library of formulas accepts a number in a text.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!G936	#VALUE!	#N/A	MODE of the library of formulas does not refuse such an argument with #VALUE!.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!H936	#VALUE!	#N/A	MODE of the library of formulas does not refuse such an argument with #VALUE!.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!K936	#VALUE!	#DIV/0!	MODE of the library of formulas does not refuse such an argument with #VALUE!.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!M936	#VALUE!	2	MODE of the library of formulas does not refuse such an argument with #VALUE!.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!J1328	#VALUE!	0	SUMPRODUCT of the library of formulas gives 0 for one cell with a text.
+FormulaEvalTestData_Copy.xlsx	FinanceLibTests!H20	333891.23010253906	333891.2302246094	The last digits. FV is computed in another order.
+GeneralFormatTests.xlsx	Tests!A13	'1.234567891'	'1.2345678912'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A14	'1.234567892'	'1.2345678919'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A18	'1E+11'	'100000000000'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A19	'1.1E+11'	'110000000000'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A20	'1.12E+11'	'112000000000'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A21	'1.123E+11'	'112300000000'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A22	'1.12345E+11'	'112345000000'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A23	'1.12345E+11'	'112345100000'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A24	'1.12346E+11'	'112345900000'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A28	'1E-10'	'0.0000000001'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A29	'1.1E-10'	'0.00000000011'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A30	'1.12E-10'	'0.000000000112'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A31	'1.123E-10'	'0.0000000001123'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A32	'1.12345E-10'	'0.000000000112345'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A33	'1.12345E-10'	'0.0000000001123451'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A34	'1.12346E-10'	'0.0000000001123459'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A47	'-1.234567891'	'-1.2345678912'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A48	'-1.234567892'	'-1.2345678919'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A52	'-1E+11'	'-100000000000'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A53	'-1.1E+11'	'-110000000000'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A54	'-1.12E+11'	'-112000000000'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A55	'-1.123E+11'	'-112300000000'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A56	'-1.12345E+11'	'-112345000000'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A57	'-1.12345E+11'	'-112345100000'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A58	'-1.12346E+11'	'-112345900000'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A62	'-1E-10'	'-0.0000000001'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A63	'-1.1E-10'	'-0.00000000011'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A64	'-1.12E-10'	'-0.000000000112'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A65	'-1.123E-10'	'-0.0000000001123'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A66	'-1.12345E-10'	'-0.000000000112345'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A67	'-1.12345E-10'	'-0.0000000001123451'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+GeneralFormatTests.xlsx	Tests!A68	'-1.12346E-10'	'-0.0000000001123459'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
+HsGetVal.xlsx	Sheet1!B5	'#Missing'	-	A macro.
+HsGetVal.xlsx	Sheet1!C5	'#Missing'	-	A macro.
+LIBRE_OFFICE-128382-0.xlsx	Basic features!D22	43763	*	The time of the computation.
+LIBRE_OFFICE-128382-0.xlsx	Basic features!E22	0.4471643518554629	*	The time of the computation.
+NumberFormatApproxTests.xlsx	Tests!A2	'|1e5|'	'|123,45e-7|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A3	'|1e5|'	'|12e-3|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A4	'|1%e5|'	'|1234567%e-9|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A5	'|1e5%|'	'|1234567e-9%|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A6	'|1|e|5|'	'|12345|e-|7|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A7	'|1.2|e|5|'	'|123456.7|e-|9|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A8	'|12.3457|e|4|'	'|123456.789|e-||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A9	'|123456.789|e|0|'	'|123456.789|e-||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A10	'|123,456.789|e|0|'	'|123,456.789|e-||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A11	'|1|e|5|'	'|12345|e-|7|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A12	'|1.2|e|5|'	'|123456.7|e-|9|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A13	'|0012.3457|e|4|'	'|123456.7890|e-|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A14	'|0123456.7890|e|0|'	'|0123456.7890|e-|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A15	'|0,123,456.7890|e|0|'	'|0,123,456.7890|e-|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A16	'|1|e|5|'	'|12345|e-|7|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A17	'|1.2|e|5|'	'|123456.7|e-|9|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A18	'|  12.3457|e|4|'	'|123456.789 |e-| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A19	'| 123456.789 |e|0|'	'| 123456.789 |e-| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A20	'|  123,456.789 |e|0|'	'| 123,456.789 |e-| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A21	'|1e+5|'	'|123,45e+7|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A22	'|1e+5|'	'|12e+3|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A23	'|1%e+5|'	'|1234567%e+9|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A24	'|1e+5%|'	'|1234567e+9%|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A25	'|1|e|+5|'	'|12345|e+|7|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A26	'|1.2|e|+5|'	'|123456.7|e+|9|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A27	'|12.3457|e|+4|'	'|123456.789|e+||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A28	'|123456.789|e|+0|'	'|123456.789|e+||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A29	'|123,456.789|e|+0|'	'|123,456.789|e+||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A30	'|1|e|+5|'	'|12345|e+|7|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A31	'|1.2|e|+5|'	'|123456.7|e+|9|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A32	'|0012.3457|e|+4|'	'|123456.7890|e+|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A33	'|0123456.7890|e|+0|'	'|0123456.7890|e+|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A34	'|0,123,456.7890|e|+0|'	'|0,123,456.7890|e+|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A35	'|1|e|+5|'	'|12345|e+|7|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A36	'|1.2|e|+5|'	'|123456.7|e+|9|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A37	'|  12.3457|e|+4|'	'|123456.789 |e+| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A38	'| 123456.789 |e|+0|'	'| 123456.789 |e+| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A39	'|  123,456.789 |e|+0|'	'| 123,456.789 |e+| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A41	'|1.2|E|+5|'	'|1.2|E+|5|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A42	'|1e-5|'	'|e-|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A43	'|1e-5|'	'|e-|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A44	'|1%e-5|'	'|%e-|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A45	'|1e-5%|'	'|e-%|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A46	'|1|e|-5|'	'||e-||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A47	'|1.2|e|-5|'	'|.|e-||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A48	'|1234.5679|e|-8|'	'|.0000|e-|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A49	'|123.4568|e|-7|'	'|.0000|e-|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A50	'|123.4568|e|-7|'	'|.0000|e-|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A51	'|1|e|-5|'	'|0|e-|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A52	'|1.2|e|-5|'	'|0.0|e-|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A53	'|1234.5679|e|-8|'	'|0000.0000|e-|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A54	'|0000123.4568|e|-7|'	'|0000000.0000|e-|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A55	'|0,000,123.4568|e|-7|'	'|0,000,000.0000|e-|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A56	'|1|e|-5|'	'| |e-| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A57	'|1.2|e|-5|'	'| . |e-| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A58	'|1234.5679|e|-8|'	'|    .0000|e-|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A59	'|    123.4568|e|-7|'	'|       .0000|e-|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A60	'|      123.4568|e|-7|'	'|       .0000|e-|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A61	'|1e-5|'	'|e+|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A62	'|1e-5|'	'|e+|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A63	'|1%e-5|'	'|%e+|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A64	'|1e-5%|'	'|e+%|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A65	'|1|e|-5|'	'||e+||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A66	'|1.2|e|-5|'	'|.|e+||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A67	'|1.2346|e|-4|'	'|.0001|e+|2|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A68	'|1.2346|e|-4|'	'|.0001|e+|2|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A69	'|123.4568|e|-6|'	'|.0001|e+|2|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A70	'|1.2346|e|-4|'	'|.0001|e+|2|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A71	'|12.3457|e|-5|'	'|.0001|e+|2|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A72	'|1234.5679|e|-7|'	'|.0001|e+|2|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A73	'|1.2346|e|-5|'	'|.0000|e+|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A74	'|12.3457|e|-6|'	'|.0000|e+|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A75	'|12.3457|e|-6|'	'|.0000|e+|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A76	'|1234.5679|e|-8|'	'|.0000|e+|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A77	'|1.2346|e|-5|'	'|.0000|e+|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A78	'|123.4568|e|-7|'	'|.0000|e+|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A79	'|1.2346|e|-6|'	'|.|e+||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A80	'|1.2346|e|-6|'	'|.|e+||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A81	'|1.2346|e|-6|'	'|.|e+||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A82	'|123.4568|e|-8|'	'|.|e+||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A83	'|12345.6789|e|-10|'	'|.|e+||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A84	'|12.3457|e|-7|'	'|.|e+||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A85	'|12.3457|e|-7|'	'|.|e+||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A86	'|1|e|-5|'	'|0|e+|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A87	'|1.2|e|-5|'	'|0.0|e+|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A88	'|1234.5679|e|-8|'	'|0000.0000|e+|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A89	'|0000123.4568|e|-7|'	'|0000000.0000|e+|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A90	'|0,000,123.4568|e|-7|'	'|0,000,000.0000|e+|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A91	'|1|e|-5|'	'| |e+| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A92	'|1.2|e|-5|'	'| . |e+| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A93	'|1234.5679|e|-8|'	'|    .0000|e+|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A94	'|    123.4568|e|-7|'	'|       .0000|e+|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A95	'|      123.4568|e|-7|'	'|       .0000|e+|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A96	'|1.2|E|-5|'	'|1.2|E-|5|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A97	'|1.2|E|-5|'	'|1.2|E-|5|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A98	'|0e0|'	'|e-|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A99	'|0e0|'	'|e-|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A100	'|0%e0|'	'|%e-|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A101	'|0e0%|'	'|e-%|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A102	'|0|e|0|'	'||e-||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A103	'|0.|e|0|'	'|.|e-||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A104	'|0000.|e|0|'	'|.|e-||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A105	'|0000000.|e|0|'	'|.|e-||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A106	'|0,000,000.|e|0|'	'|.|e-||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A107	'|0|e|0|'	'|0|e-|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A108	'|0.0|e|0|'	'|0.0|e-|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A109	'|0000.0000|e|0|'	'|0000.0000|e-|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A110	'|0000000.0000|e|0|'	'|0000000.0000|e-|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A111	'|0,000,000.0000|e|0|'	'|0,000,000.0000|e-|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A112	'|0|e|0|'	'| |e-| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A113	'|0. |e|0|'	'| . |e-| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A114	'|0000.    |e|0|'	'|    .    |e-| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A115	'|0000000.    |e|0|'	'|       .    |e-| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A116	'|0,000,000.    |e|0|'	'|       .    |e-| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A117	'|0e+0|'	'|e+|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A118	'|0e+0|'	'|e+|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A119	'|0%e+0|'	'|%e+|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A120	'|0e+0%|'	'|e+%|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A121	'|0|e|+0|'	'||e+||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A122	'|0.|e|+0|'	'|.|e+||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A123	'|0000.|e|+0|'	'|.|e+||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A124	'|0000000.|e|+0|'	'|.|e+||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A125	'|0,000,000.|e|+0|'	'|.|e+||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A126	'|0|e|+0|'	'|0|e+|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A127	'|0.0|e|+0|'	'|0.0|e+|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A128	'|0000.0000|e|+0|'	'|0000.0000|e+|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A129	'|0000000.0000|e|+0|'	'|0000000.0000|e+|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A130	'|0,000,000.0000|e|+0|'	'|0,000,000.0000|e+|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A131	'|0|e|+0|'	'| |e+| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A132	'|0. |e|+0|'	'| . |e+| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A133	'|0000.    |e|+0|'	'|    .    |e+| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A134	'|0000000.    |e|+0|'	'|       .    |e+| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A135	'|0,000,000.    |e|+0|'	'|       .    |e+| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A136	'|0.|E|0|'	'|.|E||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A137	'|0.|E|+0|'	'|.|E+||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A138	'-|1e5|'	'-|123,45e-7|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A139	'-|1e5|'	'-|12e-3|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A140	'-|1%e5|'	'-|1234567%e-9|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A141	'-|1e5%|'	'-|1234567e-9%|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A142	'-|1|e|5|'	'-|12345|e-|7|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A143	'-|1.2|e|5|'	'-|123456.7|e-|9|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A144	'-|12.3457|e|4|'	'-|123456.789|e-||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A145	'-|123456.789|e|0|'	'-|123456.789|e-||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A146	'-|123,456.789|e|0|'	'-|123,456.789|e-||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A147	'-|1|e|5|'	'-|12345|e-|7|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A148	'-|1.2|e|5|'	'-|123456.7|e-|9|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A149	'-|0012.3457|e|4|'	'-|123456.7890|e-|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A150	'-|0123456.7890|e|0|'	'-|0123456.7890|e-|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A151	'-|0,123,456.7890|e|0|'	'-|0,123,456.7890|e-|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A152	'-|1|e|5|'	'-|12345|e-|7|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A153	'-|1.2|e|5|'	'-|123456.7|e-|9|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A154	'-|  12.3457|e|4|'	'-|123456.789 |e-| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A155	'-| 123456.789 |e|0|'	'-| 123456.789 |e-| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A156	'-|  123,456.789 |e|0|'	'-| 123,456.789 |e-| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A157	'-|1e+5|'	'-|123,45e+7|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A158	'-|1e+5|'	'-|12e+3|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A159	'-|1%e+5|'	'-|1234567%e+9|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A160	'-|1e+5%|'	'-|1234567e+9%|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A161	'-|1|e|+5|'	'-|12345|e+|7|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A162	'-|1.2|e|+5|'	'-|123456.7|e+|9|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A163	'-|12.3457|e|+4|'	'-|123456.789|e+||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A164	'-|123456.789|e|+0|'	'-|123456.789|e+||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A165	'-|123,456.789|e|+0|'	'-|123,456.789|e+||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A166	'-|1|e|+5|'	'-|12345|e+|7|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A167	'-|1.2|e|+5|'	'-|123456.7|e+|9|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A168	'-|0012.3457|e|+4|'	'-|123456.7890|e+|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A169	'-|0123456.7890|e|+0|'	'-|0123456.7890|e+|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A170	'-|0,123,456.7890|e|+0|'	'-|0,123,456.7890|e+|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A171	'-|1|e|+5|'	'-|12345|e+|7|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A172	'-|1.2|e|+5|'	'-|123456.7|e+|9|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A173	'-|  12.3457|e|+4|'	'-|123456.789 |e+| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A174	'-| 123456.789 |e|+0|'	'-| 123456.789 |e+| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A175	'-|  123,456.789 |e|+0|'	'-| 123,456.789 |e+| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A177	'-|1.2|E|+5|'	'-|1.2|E+|5|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A178	'-|1e-5|'	'|e-|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A179	'-|1e-5|'	'|e-|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A180	'-|1%e-5|'	'|%e-|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A181	'-|1e-5%|'	'|e-%|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A182	'-|1|e|-5|'	'||e-||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A183	'-|1.2|e|-5|'	'|.|e-||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A184	'-|1234.5679|e|-8|'	'-|.0000|e-|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A185	'-|123.4568|e|-7|'	'-|.0000|e-|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A186	'-|123.4568|e|-7|'	'-|.0000|e-|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A187	'-|1|e|-5|'	'|0|e-|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A188	'-|1.2|e|-5|'	'|0.0|e-|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A189	'-|1234.5679|e|-8|'	'-|0000.0000|e-|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A190	'-|0000123.4568|e|-7|'	'-|0000000.0000|e-|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A191	'-|0,000,123.4568|e|-7|'	'-|0,000,000.0000|e-|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A192	'-|1|e|-5|'	'| |e-| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A193	'-|1.2|e|-5|'	'| . |e-| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A194	'-|1234.5679|e|-8|'	'-|    .0000|e-|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A195	'-|    123.4568|e|-7|'	'-|       .0000|e-|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A196	'-|      123.4568|e|-7|'	'-|       .0000|e-|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A197	'-|1e-5|'	'|e+|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A198	'-|1e-5|'	'|e+|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A199	'-|1%e-5|'	'|%e+|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A200	'-|1e-5%|'	'|e+%|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A201	'-|1|e|-5|'	'||e+||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A202	'-|1.2|e|-5|'	'|.|e+||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A203	'-|1234.5679|e|-8|'	'-|.0000|e+|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A204	'-|123.4568|e|-7|'	'-|.0000|e+|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A205	'-|123.4568|e|-7|'	'-|.0000|e+|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A206	'-|1|e|-5|'	'|0|e+|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A207	'-|1.2|e|-5|'	'|0.0|e+|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A208	'-|1234.5679|e|-8|'	'-|0000.0000|e+|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A209	'-|0000123.4568|e|-7|'	'-|0000000.0000|e+|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A210	'-|0,000,123.4568|e|-7|'	'-|0,000,000.0000|e+|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A211	'-|1|e|-5|'	'| |e+| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A212	'-|1.2|e|-5|'	'| . |e+| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A213	'-|1234.5679|e|-8|'	'-|    .0000|e+|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A214	'-|    123.4568|e|-7|'	'-|       .0000|e+|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A215	'-|      123.4568|e|-7|'	'-|       .0000|e+|1|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A216	'-|1.2|E|-5|'	'-|1.2|E-|5|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A217	'-|1.2|E|-5|'	'-|1.2|E-|5|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A218	'|1.2|e|+142|'	'|12345678000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.|e+||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A219	'|1.2|e|+142|'	'|12345678000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.|e+||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A220	'|1.2|e|+142|'	'|12345678000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.|e+|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A221	'|1.2|e|+142|'	'|12345678000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.|e+|000|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A222	'|1.2|e|+0142|'	'|12345678000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.|e+|0000|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A223	'|1.2|e|+00142|'	'|12345678000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.|e+|00000|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A224	'|1.2|e|+142|'	'|12345678000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.|e+| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A225	'|1.2|e|+142|'	'|12345678000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.|e+|   |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A226	'|1.2|e|+ 142|'	'|12345678000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.|e+|    |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A227	'|1.2|e|+  142|'	'|12345678000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.|e+|     |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A228	'|0.|e|+0|'	'|.|e+||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A229	'|0.|e|+0|'	'|.|e+||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A230	'|0.|e|+0|'	'|.|e+|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A231	'|0.|e|+000|'	'|.|e+|000|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A232	'|0.|e|+0000|'	'|.|e+|0000|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A233	'|0.|e|+00000|'	'|.|e+|00000|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A234	'|0.|e|+0|'	'|.|e+| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A235	'|0.|e|+  0|'	'|.|e+|   |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A236	'|0.|e|+   0|'	'|.|e+|    |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A237	'|0.|e|+    0|'	'|.|e+|     |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A238	'|1.2|e|-142|'	'|.|e+||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A239	'|1.2|e|-142|'	'|.|e+||'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A240	'|1.2|e|-142|'	'|.|e+|0|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A241	'|1.2|e|-142|'	'|.|e+|000|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A242	'|1.2|e|-0142|'	'|.|e+|0000|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A243	'|1.2|e|-00142|'	'|.|e+|00000|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A244	'|1.2|e|-00142|'	'|.|e+|00000|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A245	'|1.2|e|-142|'	'|.|e+| |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A246	'|1.2|e|-142|'	'|.|e+|   |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A247	'|1.2|e|- 142|'	'|.|e+|    |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A248	'|1.2|e|-  142|'	'|.|e+|     |'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatApproxTests.xlsx	Tests!A250	'3.14e+00'	'3.14e+16'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A27	',1234567'	'1,234,567'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A32	',1234567'	'1,234,567'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A46	'    1,234,567'	'   1,234,567'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A56	'-,1234567'	'-1,234,567'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A61	'-,1234567'	'-1,234,567'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A82	'-    1,234,567'	'-   1,234,567'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A93	'1.2'	'1,234.6'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A97	'-1.2'	'-1,234.6'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A112	'    1,234,567'	'   1,234,567'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A118	'-    1,234,567'	'-   1,234,567'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A122	'|3/4|'	'|:3/4|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A123	'-|3/4|'	'-|:3/4|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A124	'|0|'	'|:   |'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A125	'|1|'	'|1:   |'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A126	'-|1|'	'-|1:   |'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A129	'|--3/4|'	'|--:3/4|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A130	'-|--3/4|'	'-|--:3/4|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A131	'|--0|'	'|--:   |'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A132	'|--1|'	'|--1:   |'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A133	'-|--1|'	'-|--1:   |'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A134	'|23:3=/=4|'	'|:2=/=4|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A135	'-|23:3=/=4|'	'-|:2=/=4|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A136	'|0|'	'|:=/=|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A137	'|1|'	'|:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A138	'-|1|'	'-|:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A139	'|23:3=/=4|'	'|:2=/=4|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A140	'-|23:3=/=4|'	'-|:2=/=4|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A141	'|0      |'	'|:=/= |'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A142	'|1      |'	'|:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A143	'-|1      |'	'-|:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A144	'|23:3=/=4|'	'|:2=/=4|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A145	'-|23:3=/=4|'	'-|:2=/=4|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A146	'|0|'	'|:=/=0|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A147	'|1|'	'|:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A148	'-|1|'	'-|:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A149	'|2:3 3=/=4|'	'|:  2=/=4|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A150	'-|2:3 3=/=4|'	'-|:  2=/=4|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A151	'|:0      |'	'|:   =/=|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A152	'|:1      |'	'|:   =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A153	'-|:1      |'	'-|:   =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A154	'|2:3 3=/=4|'	'|:  2=/=4|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A155	'-|2:3 3=/=4|'	'-|:  2=/=4|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A156	'|:0      |'	'|:   =/= |'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A157	'|:1      |'	'|:   =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A158	'-|:1      |'	'-|:   =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A160	'|2:3  03/004'	'|2:3  03/4  '	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A161	'|   3=/=4|'	'| : 0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A162	'|:0  00/001'	'|:         '	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A163	'|:1  00/001'	'|:1        '	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A165	'|15 /4|'	'| /4|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A166	'-|15 /4|'	'-| /4|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A167	'|3 /4|'	'| /1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A168	'-|3 /4|'	'-| /1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A169	'|0 /1|'	'| /|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A170	'|1 /1|'	'| /1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A171	'-|1 /1|'	'-| /1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A172	'|15 =/=4|'	'| =/=4|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A173	'-|15 =/=4|'	'-| =/=4|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A174	'|0 =/=1|'	'| =/=|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A175	'|1 =/=1|'	'| =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A176	'-|1 =/=1|'	'-| =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A177	'|15 =/=4|'	'| =/=4|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A178	'-|15 =/=4|'	'-| =/=4|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A179	'|0 =/=1|'	'| =/= |'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A180	'|1 =/=1|'	'| =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A181	'-|1 =/=1|'	'-| =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A182	'|15 =/=4|'	'| =/=4|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A183	'-|15 =/=4|'	'-| =/=4|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A184	'|0 =/=1|'	'| =/=0|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A185	'|1 =/=1|'	'| =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A186	'-|1 =/=1|'	'-| =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A187	'|15 =/=4|'	'| =/=4|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A188	'-|15 =/=4|'	'-| =/=4|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A189	'|0 =/=1|'	'| =/=|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A190	'|1 =/=1|'	'| =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A191	'-|1 =/=1|'	'-| =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A192	'|15 =/=4|'	'| =/=4|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A193	'-|15 =/=4|'	'-| =/=4|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A194	'|0 =/=1|'	'| =/= |'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A195	'|1 =/=1|'	'| =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A196	'-|1 =/=1|'	'-| =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A198	'|0|'	'|:=/=|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A199	'|0      |'	'|:=/= |'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A200	'|0|'	'|:=/=0|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A201	'|0      |'	'|: =/=|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A202	'|0      |'	'|: =/= |'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A203	'|0      |'	'|: =/=0|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A204	'|0=/=1|'	'|:0=/=|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A205	'|0=/=1|'	'|:0=/= |'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A206	'|0=/=1|'	'|:0=/=0|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A207	'|0      |'	'| :=/=|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A208	'|0      |'	'| :=/= |'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A209	'|0      |'	'| :=/=0|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A210	'|0      |'	'| : =/=|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A211	'|0      |'	'| : =/= |'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A212	'|0      |'	'| : =/=0|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A213	'|0:0=/=1|'	'| :0=/=|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A214	'|0:0=/=1|'	'| :0=/= |'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A215	'|0:0=/=1|'	'| :0=/=0|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A216	'|0|'	'|0:=/=|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A217	'|0      |'	'|0:=/= |'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A218	'|0|'	'|0:=/=0|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A219	'|0      |'	'|0: =/=|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A220	'|0      |'	'|0: =/= |'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A221	'|0      |'	'|0: =/=0|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A222	'|0:0=/=1|'	'|0:0=/=|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A223	'|0:0=/=1|'	'|0:0=/= |'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A224	'|0:0=/=1|'	'|0:0=/=0|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A225	'|3=/=4|'	'|:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A226	'|3=/=4|'	'|:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A227	'|3=/=4|'	'|:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A228	'| 3=/=4|'	'|: =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A229	'| 3=/=4|'	'|: =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A230	'| 3=/=4|'	'|: =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A231	'|3=/=4|'	'|:0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A232	'|3=/=4|'	'|:0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A233	'|3=/=4|'	'|:0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A234	'|  3=/=4|'	'| :=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A235	'|  3=/=4|'	'| :=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A236	'|  3=/=4|'	'| :=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A237	'|  3=/=4|'	'| : =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A238	'|  3=/=4|'	'| : =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A239	'|  3=/=4|'	'| : =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A240	'|  3=/=4|'	'| :0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A241	'|  3=/=4|'	'| :0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A242	'|  3=/=4|'	'| :0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A243	'|0:3=/=4|'	'|0:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A244	'|0:3=/=4|'	'|0:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A245	'|0:3=/=4|'	'|0:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A246	'|0:3=/=4|'	'|0: =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A247	'|0:3=/=4|'	'|0: =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A248	'|0:3=/=4|'	'|0: =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A249	'|0:3=/=4|'	'|0:0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A250	'|0:3=/=4|'	'|0:0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A251	'|0:3=/=4|'	'|0:0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A252	'|1|'	'|:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A253	'|1      |'	'|:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A254	'|1|'	'|:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A255	'|1      |'	'|: =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A256	'|1      |'	'|: =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A257	'|1      |'	'|: =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A258	'|1:0=/=1|'	'|:0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A259	'|1:0=/=1|'	'|:0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A260	'|1:0=/=1|'	'|:0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A261	'|1      |'	'| :=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A262	'|1      |'	'| :=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A263	'|1      |'	'| :=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A264	'|1      |'	'| : =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A265	'|1      |'	'| : =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A266	'|1      |'	'| : =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A267	'|1:0=/=1|'	'| :0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A268	'|1:0=/=1|'	'| :0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A269	'|1:0=/=1|'	'| :0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A270	'|1|'	'|0:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A271	'|1      |'	'|0:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A272	'|1|'	'|0:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A273	'|1      |'	'|0: =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A274	'|1      |'	'|0: =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A275	'|1      |'	'|0: =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A276	'|1:0=/=1|'	'|0:0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A277	'|1:0=/=1|'	'|0:0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A278	'|1:0=/=1|'	'|0:0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A279	'-|3=/=4|'	'-|:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A280	'-|3=/=4|'	'-|:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A281	'-|3=/=4|'	'-|:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A282	'-| 3=/=4|'	'-|: =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A283	'-| 3=/=4|'	'-|: =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A284	'-| 3=/=4|'	'-|: =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A285	'-|3=/=4|'	'-|:0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A286	'-|3=/=4|'	'-|:0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A287	'-|3=/=4|'	'-|:0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A288	'-|  3=/=4|'	'-| :=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A289	'-|  3=/=4|'	'-| :=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A290	'-|  3=/=4|'	'-| :=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A291	'-|  3=/=4|'	'-| : =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A292	'-|  3=/=4|'	'-| : =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A293	'-|  3=/=4|'	'-| : =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A294	'-|  3=/=4|'	'-| :0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A295	'-|  3=/=4|'	'-| :0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A296	'-|  3=/=4|'	'-| :0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A297	'-|0:3=/=4|'	'-|0:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A298	'-|0:3=/=4|'	'-|0:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A299	'-|0:3=/=4|'	'-|0:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A300	'-|0:3=/=4|'	'-|0: =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A301	'-|0:3=/=4|'	'-|0: =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A302	'-|0:3=/=4|'	'-|0: =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A303	'-|0:3=/=4|'	'-|0:0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A304	'-|0:3=/=4|'	'-|0:0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A305	'-|0:3=/=4|'	'-|0:0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A306	'-|1|'	'-|:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A307	'-|1      |'	'-|:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A308	'-|1|'	'-|:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A309	'-|1      |'	'-|: =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A310	'-|1      |'	'-|: =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A311	'-|1      |'	'-|: =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A312	'-|1:0=/=1|'	'-|:0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A313	'-|1:0=/=1|'	'-|:0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A314	'-|1:0=/=1|'	'-|:0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A315	'-|1      |'	'-| :=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A316	'-|1      |'	'-| :=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A317	'-|1      |'	'-| :=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A318	'-|1      |'	'-| : =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A319	'-|1      |'	'-| : =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A320	'-|1      |'	'-| : =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A321	'-|1:0=/=1|'	'-| :0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A322	'-|1:0=/=1|'	'-| :0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A323	'-|1:0=/=1|'	'-| :0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A324	'-|1|'	'-|0:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A325	'-|1      |'	'-|0:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A326	'-|1|'	'-|0:=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A327	'-|1      |'	'-|0: =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A328	'-|1      |'	'-|0: =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A329	'-|1      |'	'-|0: =/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A330	'-|1:0=/=1|'	'-|0:0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A331	'-|1:0=/=1|'	'-|0:0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+NumberFormatTests.xlsx	Tests!A332	'-|1:0=/=1|'	'-|0:0=/=1|'	The format has a text or signs inside a fraction. The library of formulas does not write such a number as Excel does.
+TextFormatTests.xlsx	Tests!A13	'hi'	'TRUE'	Excel uses the format of texts for TRUE and FALSE, and the library of formulas does not.
+TextFormatTests.xlsx	Tests!A14	'hI'	'TRUE'	Excel uses the format of texts for TRUE and FALSE, and the library of formulas does not.
+TextFormatTests.xlsx	Tests!A15	'hi'	'TRUE'	Excel uses the format of texts for TRUE and FALSE, and the library of formulas does not.
+TextFormatTests.xlsx	Tests!A16	'@TRUE@'	'TRUE'	Excel uses the format of texts for TRUE and FALSE, and the library of formulas does not.
+TextFormatTests.xlsx	Tests!A17	'-TRUE-'	'TRUE'	Excel uses the format of texts for TRUE and FALSE, and the library of formulas does not.
+TextFormatTests.xlsx	Tests!A18	'-TRUE'	'TRUE'	Excel uses the format of texts for TRUE and FALSE, and the library of formulas does not.
+TextFormatTests.xlsx	Tests!A19	'TRUE-'	'TRUE'	Excel uses the format of texts for TRUE and FALSE, and the library of formulas does not.
+TextFormatTests.xlsx	Tests!A20	'-TRUE-TRUE-'	'TRUE'	Excel uses the format of texts for TRUE and FALSE, and the library of formulas does not.
+TextFormatTests.xlsx	Tests!A22	'hi'	'FALSE'	Excel uses the format of texts for TRUE and FALSE, and the library of formulas does not.
+TextFormatTests.xlsx	Tests!A23	'hI'	'FALSE'	Excel uses the format of texts for TRUE and FALSE, and the library of formulas does not.
+TextFormatTests.xlsx	Tests!A24	'hi'	'FALSE'	Excel uses the format of texts for TRUE and FALSE, and the library of formulas does not.
+TextFormatTests.xlsx	Tests!A25	'@FALSE@'	'FALSE'	Excel uses the format of texts for TRUE and FALSE, and the library of formulas does not.
+TextFormatTests.xlsx	Tests!A26	'-FALSE-'	'FALSE'	Excel uses the format of texts for TRUE and FALSE, and the library of formulas does not.
+TextFormatTests.xlsx	Tests!A27	'-FALSE'	'FALSE'	Excel uses the format of texts for TRUE and FALSE, and the library of formulas does not.
+TextFormatTests.xlsx	Tests!A28	'FALSE-'	'FALSE'	Excel uses the format of texts for TRUE and FALSE, and the library of formulas does not.
+TextFormatTests.xlsx	Tests!A29	'-FALSE-FALSE-'	'FALSE'	Excel uses the format of texts for TRUE and FALSE, and the library of formulas does not.
+bug67784.xlsx	Sheet1!A6	0	-	Another workbook, which the library does not open.
+bug67784.xlsx	Sheet1!A7	#NAME?	#VALUE!	FLOOR has too many arguments. Excel would not accept this formula, so another program wrote it.
+bug67784.xlsx	Sheet1!A9	#VALUE!	-	The cell needs its own value.
+clone_sheet.xlsx	Arkusz1!M6	0.2	#VALUE!	The number -4,3 in the formula has a decimal comma. Another program than Excel wrote it.
+clone_sheet.xlsx	Arkusz1!M7	0.8	#VALUE!	The number -4,3 in the formula has a decimal comma. Another program than Excel wrote it.
+clone_sheet.xlsx	Arkusz1!M8	1.6	#VALUE!	The number -4,3 in the formula has a decimal comma. Another program than Excel wrote it.
+clone_sheet.xlsx	Arkusz1!M9	2.8	#VALUE!	The number -4,3 in the formula has a decimal comma. Another program than Excel wrote it.
+clone_sheet.xlsx	Arkusz1!M10	4.3	#VALUE!	The number -4,3 in the formula has a decimal comma. Another program than Excel wrote it.
+clone_sheet.xlsx	Arkusz1!M11	6.6	#VALUE!	The number -4,3 in the formula has a decimal comma. Another program than Excel wrote it.
+clone_sheet.xlsx	Arkusz1!M12	10.4	#VALUE!	The number -4,3 in the formula has a decimal comma. Another program than Excel wrote it.
+clone_sheet.xlsx	Arkusz1!M13	15.3	#VALUE!	The number -4,3 in the formula has a decimal comma. Another program than Excel wrote it.
+clone_sheet.xlsx	Arkusz1!M14	10.8	#VALUE!	The number -4,3 in the formula has a decimal comma. Another program than Excel wrote it.
+clone_sheet.xlsx	Arkusz1!M15	7.3	#VALUE!	The number -4,3 in the formula has a decimal comma. Another program than Excel wrote it.
+clone_sheet.xlsx	Arkusz1!M16	4.8	#VALUE!	The number -4,3 in the formula has a decimal comma. Another program than Excel wrote it.
+clone_sheet.xlsx	Arkusz1!M17	2.3	#VALUE!	The number -4,3 in the formula has a decimal comma. Another program than Excel wrote it.
+clone_sheet.xlsx	Arkusz1!M18	1.3	#VALUE!	The number -4,3 in the formula has a decimal comma. Another program than Excel wrote it.
+clone_sheet.xlsx	Arkusz1!M19	0.8	#VALUE!	The number -4,3 in the formula has a decimal comma. Another program than Excel wrote it.
+clone_sheet.xlsx	Arkusz1!M20	0.3	#VALUE!	The number -4,3 in the formula has a decimal comma. Another program than Excel wrote it.
+clone_sheet.xlsx	Arkusz1!M21	0.3	#VALUE!	The number -4,3 in the formula has a decimal comma. Another program than Excel wrote it.
+link-external-workbook-b.xlsx	Sheet0!A1	30.0	-	Another workbook, which the library does not open.
+ref-56737.xlsx	Refs!E3	'Hello!'	-	Another workbook, which the library does not open.
+ref-56737.xlsx	Refs!G3	'Test A1'	-	Another workbook, which the library does not open.
+ref-56737.xlsx	Refs!I3	142	-	Another workbook, which the library does not open.
+ref2-56737.xlsx	Refs!E3	'Hello!'	-	Another workbook, which the library does not open.
+ref2-56737.xlsx	Refs!G3	'Test A1'	-	Another workbook, which the library does not open.
+ref2-56737.xlsx	Refs!I3	142	-	Another workbook, which the library does not open.
+ref2-56737.xlsx	Refs!E5	'Hello!'	-	Another workbook, which the library does not open.
+ref2-56737.xlsx	Refs!G5	'Test A1'	-	Another workbook, which the library does not open.
+ref2-56737.xlsx	Refs!I5	142	-	Another workbook, which the library does not open.
+testNames.xlsm	Sheet1!B1	'_abc'	-	A macro.
+testNames.xlsm	Sheet1!C1	'_abc2'	-	A macro.
+testNames.xlsm	Sheet1!A5	'defabc'	-	A macro.
+testNames.xlsm	Sheet1!A6	#NAME?	-	A macro that does not exist. The library does not read macros, so it does not know this.

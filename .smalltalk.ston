@@ -8,6 +8,6 @@ SmalltalkCISpec {
     }
   ],
   #testing : {
-    #packages : [ 'XLSX-Tests' ]
+    #packages : [ 'XLSX-Tests', 'XLSX-Computation-Tests' ]
   }
 }

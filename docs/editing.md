@@ -41,11 +41,13 @@ book writeTo: 'sales.xlsx' asFileReference
 
 ## Results of formulas
 
-The library does not compute. After an edit, the last results of some formulas may be wrong:
+The library does not compute by itself. After an edit, the last results of some formulas may be wrong:
 those that read the cell, and those that read these formulas, through names and tables too. The
 library removes these results, and asks Excel to compute the workbook when it opens it. So a
 program does not read an old result as if it were true. Because of this, Excel may ask to save the
 file when you close it.
+
+The group [Computation](computing.md) computes new results in Pharo.
 
 - `SUMIF` and `AVERAGEIF` may read more cells than they name. The library follows these cells too.
 - When the library cannot know which cells a formula reads, as with `INDIRECT`, each edit removes
@@ -54,6 +56,8 @@ file when you close it.
   then removes the results of the formulas that are left.
 - When rows, columns or sheets move, the results of functions that ask for a place go too, such as `ROW`
   and `SHEET`.
+- When a row is hidden or shown again, with its `attributeAt:put:`, the results of `SUBTOTAL` and `AGGREGATE` that
+  read it go.
 - A function of a macro may read cells that its formula does not name. The library cannot see this,
   and keeps the result.
 

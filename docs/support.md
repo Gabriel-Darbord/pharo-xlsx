@@ -10,6 +10,7 @@ same bytes in the new file, compressed as they were.
 | --- | --- |
 | Put or clear a value or a formula | The sheet, only at this cell. The styles, when the cell gets a new one. The workbook, when a formula has to be computed again |
 | Results that may be wrong | The sheets with these formulas, only at the results. The list of the order of calculation is removed, and Excel makes it again |
+| Compute the formulas | The sheets with formulas that get another result, only at the results |
 | Add or remove rows or columns | The sheet, and each part that names its cells: see below |
 | Rename a sheet | The workbook, and each part that names the sheet. The part of the sheet itself only when it names itself |
 | Move a sheet | The workbook |
@@ -107,7 +108,8 @@ be removed.
 
 ## What is not supported
 
-- **Computing formulas, and running macros.**
+- **Running macros.** Computing formulas needs [another group](computing.md), which says
+  [what it cannot compute](computing.md#what-cannot-be-computed).
 - **Files with a password**, and the formats `.xls`, `.xlsb` and `.ods`. They end with a clear error.
 - **Making** charts, pictures, comments, conditional formats, data validations, names, array formulas and
   pivot tables.

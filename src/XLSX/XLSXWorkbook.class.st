@@ -21,7 +21,11 @@ Class {
 		'dependencies',
 		'needsCalculation',
 		'formulasMoved',
-		'orderChanged'
+		'orderChanged',
+		'cellsWithoutResult',
+		'hasOldResults',
+		'toggledRows',
+		'addedSheets'
 	],
 	#category : 'XLSX-Model',
 	#package : 'XLSX',
@@ -75,7 +79,7 @@ XLSXWorkbook class >> on: aPackage [
 XLSXWorkbook >> addSheetNamed: aString [
 	"Add an empty sheet after the others, and answer it."
 
-	| target partName id |
+	| target partName id sheet |
 	self checkSheetName: aString.
 	partName := package unusedNameLike: part folder , 'worksheets/sheet{1}.xml'.
 	package
@@ -86,8 +90,10 @@ XLSXWorkbook >> addSheetNamed: aString [
 	target := partName allButFirst: part folder size.
 	id := part relationships addType: 'worksheet' target: target.
 	self document add: (self sheetElementNamed: aString relationship: id) to: (self document root elementNamed: #sheets).
+	sheet := XLSXSheet new setWorkbook: self element: (self document root elementsAt: #sheets named: #sheet) last.
 	self placesMoved.
-	^ sheets add: (XLSXSheet new setWorkbook: self element: (self document root elementsAt: #sheets named: #sheet) last)
+	(addedSheets ifNil: [ addedSheets := IdentitySet new ]) add: sheet.
+	^ sheets add: sheet
 ]
 
 { #category : 'enumerating' }
@@ -123,6 +129,13 @@ XLSXWorkbook >> askForCalculation [
 					before: self elementNamesAfterCalculation ]
 ]
 
+{ #category : 'private' }
+XLSXWorkbook >> asksForCalculation: anElement [
+	"The program that wrote these settings did not compute all, and leaves it to Excel."
+
+	^ (anElement booleanAt: #fullCalcOnLoad) or: [ (anElement booleanAt: #calcCompleted default: true) not ]
+]
+
 { #category : 'writing' }
 XLSXWorkbook >> bytes [
 	"The whole file."
@@ -137,6 +150,23 @@ XLSXWorkbook >> calendar [
 			  calendar := XLSXCalendar new.
 			  (self document root elementNamed: #workbookPr) ifNotNil: [ :element | calendar startsIn1904: (element booleanAt: #date1904) ].
 			  calendar ]
+]
+
+{ #category : 'accessing' }
+XLSXWorkbook >> cellsWithoutResult [
+	"The formulas that have no value now, because of an edit or because the program that wrote the file did not compute them. I look at all the cells the first time only. What reads one of the cells that I find then has no right value either. A wrong file may have another formula in the area of an array formula, which is then computed each time with it."
+
+	| found |
+	self updateResults.
+	found := cellsWithoutResult
+		         ifNil: [ cellsWithoutResult := self findCellsWithoutResult ]
+		         ifNotNil: [ self forgetCellsWithResult reject: [ :each | each resultArea isOneCell ] ].
+	found ifNotEmpty: [
+			found do: [ :each | self changed: each resultArea in: each sheet ].
+			self
+				updateResults;
+				forgetCellsWithResult ].
+	^ cellsWithoutResult asArray
 ]
 
 { #category : 'editing' }
@@ -213,6 +243,23 @@ XLSXWorkbook >> document [
 ]
 
 { #category : 'private' }
+XLSXWorkbook >> dropResultsOf: dependents [
+
+	| stale |
+	stale := OrderedDictionary new.
+	dependents do: [ :each | (stale at: each sheet ifAbsentPut: [ OrderedCollection new ]) add: each resultArea ].
+	stale keysAndValuesDo: [ :sheet :found | sheet dropResultsInEach: found ]
+]
+
+{ #category : 'editing' }
+XLSXWorkbook >> dropVolatileResults [
+	"Remove the results that may be wrong although no cell changed: those of NOW, RAND and the like, and of what depends on them."
+
+	self updateResults.
+	self dropResultsOf: self dependencies volatileDependents
+]
+
+{ #category : 'private' }
 XLSXWorkbook >> elementNamesAfterCalculation [
 	"The elements that the format wants after the settings of the calculation."
 
@@ -233,6 +280,35 @@ XLSXWorkbook >> ensureView [
 							 (document prefixed: 'workbookView') })
 				to: document root
 				before: #( sheets ) ]
+]
+
+{ #category : 'private' }
+XLSXWorkbook >> findCellsWithoutResult [
+	"A sheet whose rows are made when the workbook is written has no cells to look at."
+
+	| found |
+	found := IdentitySet new.
+	self sheets select: [ :each | each rowSource isNil ] thenDo: [ :sheet |
+			sheet rows do: [ :row |
+					| isMissing |
+					isMissing := false.
+					row formulaCellsDo: [ :each | each needsResult ifTrue: [ isMissing := true ] ].
+					isMissing ifTrue: [ row cells select: [ :each | each needsResult ] thenDo: [ :each | found add: each ] ] ] ].
+	^ found
+]
+
+{ #category : 'private' }
+XLSXWorkbook >> forgetCellsWithResult [
+	"Keep the formulas that still have to be computed, and answer them."
+
+	^ cellsWithoutResult := cellsWithoutResult select: [ :each | each needsResult and: [ each isInSheet ] ]
+]
+
+{ #category : 'private' }
+XLSXWorkbook >> forgetCellsWithoutResult [
+	"The cells that I noted are read again from the file, so they will be other objects."
+
+	cellsWithoutResult := nil
 ]
 
 { #category : 'results' }
@@ -256,7 +332,7 @@ XLSXWorkbook >> forgetSheet: aSheet [
 XLSXWorkbook >> formulaAdded: aCell [
 
 	dependencies ifNotNil: [ dependencies addCell: aCell ].
-	self needsCalculation: true.
+	self resultDropped: aCell.
 	self removeCalculationChain
 ]
 
@@ -272,11 +348,31 @@ XLSXWorkbook >> hasMacros [
 	^ (part relationships partOfType: 'vbaProject') isNotNil
 ]
 
+{ #category : 'testing' }
+XLSXWorkbook >> hasOldResults [
+	"Whether the file says that its results may be wrong: another program changed it and left the computation to Excel."
+
+	^ hasOldResults
+]
+
+{ #category : 'accessing' }
+XLSXWorkbook >> hasOldResults: aBoolean [
+
+	hasOldResults := aBoolean
+]
+
 { #category : 'initialization' }
 XLSXWorkbook >> initialize [
 
 	super initialize.
-	needsCalculation := formulasMoved := orderChanged := false
+	needsCalculation := formulasMoved := orderChanged := hasOldResults := false
+]
+
+{ #category : 'testing' }
+XLSXWorkbook >> isAddedSheet: aSheet [
+	"Whether the sheet was added after the last time that the results were updated."
+
+	^ addedSheets isNotNil and: [ addedSheets includes: aSheet ]
 ]
 
 { #category : 'editing' }
@@ -314,6 +410,12 @@ XLSXWorkbook >> needsCalculation: aBoolean [
 	"Whether Excel has to compute all formulas when it opens the file."
 
 	needsCalculation := aBoolean
+]
+
+{ #category : 'private' }
+XLSXWorkbook >> noteCellWithoutResult: aCell [
+
+	cellsWithoutResult ifNotNil: [ cellsWithoutResult add: aCell ]
 ]
 
 { #category : 'accessing' }
@@ -373,6 +475,12 @@ XLSXWorkbook >> printOn: aStream [
 ]
 
 { #category : 'initialization' }
+XLSXWorkbook >> readCalculation [
+
+	(self document root elementNamed: #calcPr) ifNotNil: [ :element | hasOldResults := self asksForCalculation: element ]
+]
+
+{ #category : 'initialization' }
 XLSXWorkbook >> readSheets [
 
 	sheets := (self document root elementsAt: #sheets named: #sheet) asOrderedCollection collect: [ :each |
@@ -425,6 +533,45 @@ XLSXWorkbook >> renameSheet: aSheet to: aString [
 	(self planToRenameSheet: aSheet to: aString) run
 ]
 
+{ #category : 'editing' }
+XLSXWorkbook >> resultDropped: aCell [
+
+	self needsCalculation: true.
+	self noteCellWithoutResult: aCell
+]
+
+{ #category : 'editing' }
+XLSXWorkbook >> resultsAdded: cells [
+	"These formulas have a result again, which the next edit may make wrong."
+
+	dependencies ifNil: [ ^ self ].
+	cells do: [ :each | dependencies renewCell: each ].
+	dependencies isWorn ifTrue: [ self forgetDependencies ]
+]
+
+{ #category : 'editing' }
+XLSXWorkbook >> resultsComplete [
+	"Each formula has its result, so Excel need not compute the workbook when it opens it, even when the file asked for it before."
+
+	| element |
+	self needsCalculation: false.
+	element := self document root elementNamed: #calcPr.
+	(element isNotNil and: [ self asksForCalculation: element ]) ifFalse: [ ^ self ].
+	self document edit: [ #( fullCalcOnLoad calcCompleted ) do: [ :each | self document removeAttribute: each of: element ] ]
+]
+
+{ #category : 'editing' }
+XLSXWorkbook >> rowToggled: aRow [
+	"The row is hidden now, or shown again. SUBTOTAL and AGGREGATE may have another result."
+
+	toggledRows ifNil: [ toggledRows := OrderedCollection new ].
+	toggledRows add: aRow sheet -> (XLSXArea
+			 firstRow: aRow number
+			 column: 1
+			 lastRow: aRow number
+			 column: XLSXReference maximumColumn)
+]
+
 { #category : 'private' }
 XLSXWorkbook >> setName: aName of: aSheet to: aFormula [
 	"Give the sheet a hidden name of its own, or remove the name when the formula is nil."
@@ -463,7 +610,8 @@ XLSXWorkbook >> setPackage: aPackage [
 	part := aPackage relationships partOfType: 'officeDocument'.
 	part ifNil: [ XLSXFormatError signal: 'The file does not say which of its parts is the workbook.' ].
 	self checkType.
-	self readSheets
+	self readSheets.
+	self readCalculation
 ]
 
 { #category : 'accessing' }
@@ -530,18 +678,17 @@ XLSXWorkbook >> takeOrder: aCollection [
 
 { #category : 'editing' }
 XLSXWorkbook >> updateResults [
-	"Remove the results of the formulas that depend on the cells that changed since the last time. This library does not compute formulas, and an old result is worse than none."
+	"Remove the results of the formulas that depend on the cells that changed since the last time. An old result is worse than none. The package XLSX-Computation can compute new ones."
 
-	| areas stale |
-	(changedAreas isNil and: [ formulasMoved not ]) ifTrue: [ ^ self ].
+	| areas rows |
+	(changedAreas isNil and: [ toggledRows isNil and: [ formulasMoved not ] ]) ifTrue: [ ^ self ].
 	areas := changedAreas ifNil: [ #(  ) ].
-	changedAreas := nil.
+	rows := toggledRows ifNil: [ #(  ) ].
+	changedAreas := toggledRows := nil.
 	orderChanged ifTrue: [ self dependencies noteNewOrder ].
-	stale := OrderedDictionary new.
-	(self dependencies dependentsOf: areas placesMoved: formulasMoved) do: [ :each |
-		(stale at: each sheet ifAbsentPut: [ OrderedCollection new ]) add: each resultArea ].
-	stale keysAndValuesDo: [ :sheet :found | sheet dropResultsInEach: found ].
-	formulasMoved := orderChanged := false
+	self dropResultsOf: (self dependencies dependentsOf: areas placesMoved: formulasMoved toggledRows: rows).
+	formulasMoved := orderChanged := false.
+	addedSheets := nil
 ]
 
 { #category : 'editing' }

@@ -1,5 +1,5 @@
 "
-I am a cell. My value is a number, a string, a boolean, a date, a time, a duration, an XLSXErrorValue or nil. When I have a formula, my value is its last result, which the file holds. This library does not compute formulas.
+I am a cell. My value is a number, a string, a boolean, a date, a time, a duration, an XLSXErrorValue or nil. When I have a formula, my value is its last result, which the file holds, or which the package XLSX-Computation computed. It is nil when an edit made it wrong.
 
 	cell := sheet cellAt: 'B2'.
 	cell value.
@@ -36,7 +36,7 @@ XLSXCell >> booleanValue [
 
 { #category : 'accessing' }
 XLSXCell >> changes [
-	"What the file has to say in another way: my #address, my #style, my #value with the formula, the text of my #formula, or a #result to remove."
+	"What the file has to say in another way: my #address, my #style, my #value with the formula, the text of my #formula, or my #result alone."
 
 	^ changes ifNil: [ #(  ) ]
 ]
@@ -82,7 +82,19 @@ XLSXCell >> dropResult [
 	type := #n.
 	text := nil.
 	self noteChange: #result.
-	self workbook needsCalculation: true
+	self workbook resultDropped: self
+]
+
+{ #category : 'testing' }
+XLSXCell >> fillsCellWithoutResult [
+	"The program that wrote the file may have left out the other cells of an array formula."
+
+	| area rows |
+	area := self resultArea.
+	area isOneCell ifTrue: [ ^ false ].
+	rows := self sheet rowsIn: area.
+	^ rows size < area numberOfRows or: [
+		  rows anySatisfy: [ :each | (each hasResultsFrom: area firstColumn to: area lastColumn) not ] ]
 ]
 
 { #category : 'private' }
@@ -124,9 +136,29 @@ XLSXCell >> formulaObject: aFormula [
 ]
 
 { #category : 'testing' }
+XLSXCell >> hasDynamicArray [
+	"Whether I have an array formula of Excel 365, which fills as many cells as its array needs. The file says so with a word that I do not keep, so I look at the file again."
+
+	| offset |
+	(formula isNotNil and: [ formula isArray and: [ self isNew not ] ]) ifFalse: [ ^ false ].
+	offset := row start.
+	^ ((XLSXDocument
+		    on: (self sheet source copyFrom: offset + start + 1 to: offset + stop)
+		    limits: self workbook package limits
+		    source: self sheet part name) root attributeAt: #cm) isNotNil
+]
+
+{ #category : 'testing' }
 XLSXCell >> hasFormula [
 
 	^ formula isNotNil
+]
+
+{ #category : 'testing' }
+XLSXCell >> hasResult [
+	"Whether I have a value. An empty text is one, but a file may have an empty element in the place of a number."
+
+	^ text isNotNil and: [ text isNotEmpty or: [ type == #str ] ]
 ]
 
 { #category : 'testing' }
@@ -134,6 +166,13 @@ XLSXCell >> isEmpty [
 	"Whether I have no value and no formula, but maybe a style."
 
 	^ text isNil and: [ formula isNil ]
+]
+
+{ #category : 'testing' }
+XLSXCell >> isInSheet [
+	"Whether nobody removed me from my workbook, alone or with my row or my sheet."
+
+	^ (self workbook sheets includes: self sheet) and: [ row isInSheet and: [ (row cellAt: column) == self ] ]
 ]
 
 { #category : 'testing' }
@@ -147,6 +186,13 @@ XLSXCell >> isResult [
 	"Whether a formula gives my value, which may be the array formula of another cell."
 
 	^ formula isNotNil or: [ (row sheet arrayAreaAtRow: row number column: column) isNotNil ]
+]
+
+{ #category : 'testing' }
+XLSXCell >> needsResult [
+	"Whether I have a formula, and I or another cell that it fills has no value."
+
+	^ formula isNotNil and: [ self hasResult not or: [ self fillsCellWithoutResult ] ]
 ]
 
 { #category : 'private' }
@@ -193,9 +239,9 @@ XLSXCell >> reference [
 
 { #category : 'accessing' }
 XLSXCell >> resultArea [
-	"The cells that my formula fills: mine alone, unless it is an array formula or a data table."
+	"The cells that my formula fills: mine alone, unless it is an array formula or a data table. The area of a wrong file may begin at another cell. Its values are not mine then."
 
-	^ formula coversOtherCells
+	^ (formula coversOtherCells and: [ formula beginsAt: self reference ])
 		  ifTrue: [ formula area ]
 		  ifFalse: [ self reference asXLSXArea ]
 ]
@@ -319,6 +365,16 @@ XLSXCell >> takeFormulaText: aString [
 	formula := XLSXFormula text: aString.
 	row hasFormulas: true.
 	self workbook formulaAdded: self
+]
+
+{ #category : 'editing' }
+XLSXCell >> takeResult: aContent [
+	"What my formula gives, or the array formula that fills me. All the rest that the file says of me stays."
+
+	row beChanged.
+	type := aContent type.
+	text := aContent text.
+	self noteChange: #result
 ]
 
 { #category : 'accessing' }

@@ -17,7 +17,9 @@ Class {
 		'followed',
 		'numberOfWords',
 		'isInArgument',
-		'dependsOnOrder'
+		'dependsOnOrder',
+		'isVolatile',
+		'dependsOnHiddenRows'
 	],
 	#category : 'XLSX-Editing',
 	#package : 'XLSX',
@@ -29,6 +31,13 @@ XLSXFormulaTargets class >> functionsThatExtendTheirCells [
 	"The third argument of these functions gives only the first cell. The cells read from there have the shape of the first argument."
 
 	^ #( 'SUMIF' 'AVERAGEIF' )
+]
+
+{ #category : 'accessing' }
+XLSXFormulaTargets class >> functionsThatLeaveOutHiddenRows [
+	"The result of these functions depends on which rows are hidden."
+
+	^ #( 'SUBTOTAL' 'AGGREGATE' )
 ]
 
 { #category : 'accessing' }
@@ -56,6 +65,13 @@ XLSXFormulaTargets class >> maximumNumberOfWords [
 XLSXFormulaTargets class >> of: aDependent in: someDependencies [
 
 	^ self new setDependent: aDependent dependencies: someDependencies
+]
+
+{ #category : 'accessing' }
+XLSXFormulaTargets class >> volatileFunctions [
+	"The result of these functions may be another one each time."
+
+	^ #( 'NOW' 'TODAY' 'RAND' 'RANDBETWEEN' 'RANDARRAY' )
 ]
 
 { #category : 'extending' }
@@ -93,28 +109,30 @@ XLSXFormulaTargets >> addExtendedAreasOf: tokens [
 XLSXFormulaTargets >> addFormulaOfName: aName in: aSheet [
 	"The file writes the formula of a name for the cell A1. The cells of an array formula may each read another cell. The areas of a name are the same each time that the formula uses it."
 
-	| key tokens |
+	| key tokens isKnown |
 	key := {
 		       aName.
 		       aSheet }.
-	(followed includes: key) ifTrue: [ ^ true ].
+	followed at: key ifPresent: [ :known | ^ known ].
 	tokens := dependencies tokensOfName: aName.
+	isKnown := true.
 	(tokens anySatisfy: [ :each | each isRelative ]) ifTrue: [
-			dependent resultArea isOneCell ifFalse: [ ^ false ].
+			isKnown := dependent resultArea isOneCell.
 			dependsOnPlaces := true.
 			tokens := tokens collect: [ :each | each movedByRows: dependent reference row - 1 columns: dependent reference column - 1 ] ].
-	(self addTokens: tokens in: aSheet) ifFalse: [ ^ false ].
-	followed add: key.
-	^ true
+	(self addTokens: tokens in: aSheet) ifFalse: [ isKnown := false ].
+	^ followed at: key put: isKnown
 ]
 
 { #category : 'adding' }
 XLSXFormulaTargets >> addFunction: aToken [
 	"A name of the workbook may be a function too, made with LAMBDA. A SUMIF inside an argument of another one would make me follow the same words again and again, so I give up."
 
+	(aToken isFunctionIn: self class volatileFunctions) ifTrue: [ isVolatile := true ].
 	(aToken isFunctionIn: self class functionsThatReadAnyCell) ifTrue: [ ^ false ].
 	(isInArgument and: [ aToken isFunctionIn: self class functionsThatExtendTheirCells ]) ifTrue: [ ^ false ].
 	(aToken isFunctionIn: self class functionsThatReadPlaces) ifTrue: [ dependsOnPlaces := true ].
+	(aToken isFunctionIn: self class functionsThatLeaveOutHiddenRows) ifTrue: [ dependsOnHiddenRows := true ].
 	^ self addName: aToken text ifAbsent: [ true ]
 ]
 
@@ -128,13 +146,14 @@ XLSXFormulaTargets >> addName: aToken [
 
 { #category : 'private' }
 XLSXFormulaTargets >> addName: aString ifAbsent: aBlock [
-	"A name that uses itself has no cells. The name is out of the list while its own formula is read."
+	"A name that uses itself has no cells. The name is out of the list while its own formula is read. A name of the workbook may stand after the name of any sheet that it has."
 
 	| mark home |
 	mark := aString lastIndexOf: $!.
 	home := mark = 0
 		        ifTrue: [ sheet ]
 		        ifFalse: [ dependencies sheetOfPrefix: (aString first: mark) ].
+	(mark > 0 and: [ home isNil or: [ dependencies isAddedSheet: home ] ]) ifTrue: [ dependsOnPlaces := true ].
 	^ dependencies
 		  withoutName: (aString allButFirst: mark)
 		  in: home
@@ -144,11 +163,13 @@ XLSXFormulaTargets >> addName: aString ifAbsent: aBlock [
 
 { #category : 'adding' }
 XLSXFormulaTargets >> addReference: aReference [
-	"A reference to many sheets counts as many words."
+	"A reference to many sheets counts as many words. A sheet that the workbook does not have may be added later, or was added a moment ago."
 
 	| sheets area |
 	aReference isExternal ifTrue: [ ^ true ].
 	sheets := dependencies sheetsOf: aReference in: sheet.
+	(sheets isEmpty or: [ aReference sheetNames isNotEmpty and: [ sheets anySatisfy: [ :each | dependencies isAddedSheet: each ] ] ])
+		ifTrue: [ dependsOnPlaces := true ].
 	numberOfWords := numberOfWords + (sheets size - 1 max: 0).
 	numberOfWords > self class maximumNumberOfWords ifTrue: [ ^ false ].
 	sheets size > 1 ifTrue: [ dependsOnOrder := true ].
@@ -166,11 +187,17 @@ XLSXFormulaTargets >> addTable: aString [
 
 { #category : 'adding' }
 XLSXFormulaTargets >> addTokens: tokens [
-	"Add the areas that the words of a formula read. Answer false when I cannot know them."
+	"Add the areas that the words of a formula read. Answer false when I cannot know them. I look at the other words too then, because one may be a function such as NOW. When there are too many words, nobody looks at the rest, so it may have such a function."
 
+	| isKnown |
 	numberOfWords := numberOfWords + tokens size.
-	numberOfWords > self class maximumNumberOfWords ifTrue: [ ^ false ].
-	^ (tokens allSatisfy: [ :each | each addTargetsTo: self ]) and: [ self addExtendedAreasOf: tokens ]
+	isKnown := true.
+	tokens do: [ :each |
+			numberOfWords > self class maximumNumberOfWords ifTrue: [
+					isVolatile := true.
+					^ false ].
+			(each addTargetsTo: self) ifFalse: [ isKnown := false ] ].
+	^ isKnown and: [ self addExtendedAreasOf: tokens ]
 ]
 
 { #category : 'adding' }
@@ -198,7 +225,7 @@ XLSXFormulaTargets >> areasOf: tokens ifUnknown: aBlock [
 	allAreas := areas.
 	allFollowed := followed.
 	areas := OrderedCollection new.
-	followed := Set new.
+	followed := Dictionary new.
 	isInArgument := true.
 	^ [
 		  (self addTokens: tokens)
@@ -229,6 +256,13 @@ XLSXFormulaTargets >> argumentsIn: tokens from: start [
 	^ arguments
 ]
 
+{ #category : 'testing' }
+XLSXFormulaTargets >> dependsOnHiddenRows [
+	"Whether the result may change when a row of my areas is hidden or shown again."
+
+	^ dependsOnHiddenRows
+]
+
 { #category : 'accessing' }
 XLSXFormulaTargets >> dependsOnOrder [
 	"Whether the formula reads many sheets one after the other, as TEXTJOIN(""-"",1,May:July!A1) does."
@@ -252,6 +286,13 @@ XLSXFormulaTargets >> extend: anArea givenBy: tokens rows: rows columns: columns
 		  ifFalse: [ anArea grownByRows: rows columns: columns ]
 ]
 
+{ #category : 'testing' }
+XLSXFormulaTargets >> isVolatile [
+	"Whether the result may change although no cell does."
+
+	^ isVolatile
+]
+
 { #category : 'accessing' }
 XLSXFormulaTargets >> numberOfWords [
 	"The words that I read until now."
@@ -266,8 +307,8 @@ XLSXFormulaTargets >> setDependent: aDependent dependencies: someDependencies [
 	dependencies := someDependencies.
 	sheet := aDependent sheet.
 	areas := OrderedCollection new.
-	followed := Set new.
+	followed := Dictionary new.
 	numberOfWords := 0.
 	isInArgument := false.
-	dependsOnPlaces := dependsOnOrder := false
+	dependsOnPlaces := dependsOnOrder := dependsOnHiddenRows := isVolatile := false
 ]

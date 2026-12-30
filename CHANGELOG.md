@@ -15,6 +15,8 @@
 - Add rows to a table, with its totals, its filter and the formulas of its columns.
 - Ask for the plan of an edit: whether it is possible, why not, and which parts it changes.
 - Remove the results of formulas that may be wrong after an edit, and ask Excel to compute them.
+- Compute the formulas of a workbook, with the group `Computation`: all of them, or only those that an edit
+  concerns. Ask which ones have no result, and why.
 - Write new workbooks with styles, formats, widths, frozen rows, filters, tables, links, merged cells
   and formulas.
 - Write a large sheet row by row.
