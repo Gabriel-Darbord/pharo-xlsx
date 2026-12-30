@@ -37,6 +37,15 @@ XLSXComputationSheet >> checkSizeOf: aValue in: aFormulaCell [
 		XLSXComputationStop because: 'the array has another size now than the cells that it fills in the file' ]
 ]
 
+{ #category : 'private - spilling' }
+XLSXComputationSheet >> does: aFormulaCell fillRow: row column: column [
+	"Whether the cell takes its value from this formula. In a wrong file, a cell in the area of an array formula may have a formula of its own, or be in the area of another array."
+
+	(row = aFormulaCell row and: [ column = aFormulaCell column ]) ifTrue: [ ^ true ].
+	(cells cellAtRow: row column: column) ifNotNil: [ :cell | cell hasFormula ifTrue: [ ^ false ] ].
+	^ (self spillAnchorAtRow: row column: column) ifNil: [ true ] ifNotNil: [ :anchor | anchor == aFormulaCell ]
+]
+
 { #category : 'contents' }
 XLSXComputationSheet >> formulaCellAtRow: row column: column [
 	"Also the cells whose result comes from the file."

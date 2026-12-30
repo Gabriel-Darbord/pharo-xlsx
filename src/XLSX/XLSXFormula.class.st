@@ -98,6 +98,13 @@ XLSXFormula >> asXLSXContentIn: aCalendar [
 	^ XLSXContent formula: text
 ]
 
+{ #category : 'testing' }
+XLSXFormula >> beginsAt: aReference [
+	"Whether the first cell of my results is the one with the formula. It is another one in a wrong file only."
+
+	^ area isNil or: [ area first = aReference asXLSXArea first ]
+]
+
 { #category : 'private' }
 XLSXFormula >> checkMasterAt: aReference [
 

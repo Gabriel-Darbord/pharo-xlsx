@@ -107,9 +107,9 @@ XLSXComputationCells >> formulaOf: aCell [
 		           on: SFSyntaxError , XLSXFormatError
 		           do: [ :error | self formulaOf: aCell because: 'the formula cannot be read: ' , error description ].
 	(aCell formulaObject isArray or: [ aCell formulaObject isDataTable ]) ifFalse: [ ^ formula asSingle ].
-	area := aCell resultArea.
-	(area isOneCell and: [ aCell formulaObject coversOtherCells ]) ifTrue: [
+	(aCell formulaObject beginsAt: aCell reference) ifFalse: [
 		^ (self formulaOf: aCell because: 'the cells of the array do not begin at its formula') asSingle ].
+	area := aCell resultArea.
 	(self isTooLarge: area) ifTrue: [ ^ (self formulaOf: aCell because: self reasonAgainstLargeArea) asSingle ].
 	^ formula asArrayOverRows: area numberOfRows columns: area numberOfColumns
 ]

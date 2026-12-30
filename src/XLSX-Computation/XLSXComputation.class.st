@@ -111,10 +111,18 @@ XLSXComputation >> isWhole [
 XLSXComputation >> leaveOut: aFormulaCell in: aSheet [
 	"An old result may be wrong, so it does not stay."
 
-	| cell |
-	cell := aSheet cellAt: aFormulaCell column @ aFormulaCell row.
-	cell isResult ifTrue: [ aSheet dropResultsIn: cell resultArea ].
-	notComputed add: (XLSXMissingResult cell: cell value: (aFormulaCell resultAtRow: aFormulaCell row column: aFormulaCell column))
+	| cell area |
+	cell := aSheet cells cellAtRow: aFormulaCell row column: aFormulaCell column.
+	area := cell resultArea.
+	(aSheet cells sheet rowsIn: area) do: [ :row |
+			row cells
+				select: [ :each |
+						(each column between: area firstColumn and: area lastColumn) and: [
+							aSheet does: aFormulaCell fillRow: row number column: each column ] ]
+				thenDo: [ :each | each dropResult ] ].
+	notComputed add: (XLSXMissingResult
+			 cell: (aSheet cells sheet cellAt: aFormulaCell column @ aFormulaCell row)
+			 value: (aFormulaCell resultAtRow: aFormulaCell row column: aFormulaCell column))
 ]
 
 { #category : 'accessing' }
@@ -173,25 +181,25 @@ XLSXComputation >> setWorkbook: aWorkbook isWhole: aBoolean [
 ]
 
 { #category : 'private' }
-XLSXComputation >> take: aFormulaCell from: someCells [
+XLSXComputation >> take: aFormulaCell from: aSheet [
 
-	| result size |
-	result := aFormulaCell result.
+	| size |
 	size := aFormulaCell formula area ifNil: [ 1 @ 1 ].
 	(aFormulaCell resultAtRow: aFormulaCell row column: aFormulaCell column) sfType == #notComputed ifTrue: [
-		^ self leaveOut: aFormulaCell in: someCells sheet ].
+		^ self leaveOut: aFormulaCell in: aSheet ].
 	computedCount := computedCount + 1.
 	aFormulaCell row to: aFormulaCell row + size y - 1 do: [ :row |
 			aFormulaCell column to: aFormulaCell column + size x - 1 do: [ :column |
-					self
-						put: (self contentFor: (aFormulaCell resultAtRow: row column: column))
-						atRow: row
-						column: column
-						in: someCells ] ]
+					(aSheet does: aFormulaCell fillRow: row column: column) ifTrue: [
+							self
+								put: (self contentFor: (aFormulaCell resultAtRow: row column: column))
+								atRow: row
+								column: column
+								in: aSheet cells ] ] ]
 ]
 
 { #category : 'computing' }
 XLSXComputation >> takeResultsFrom: aComputationWorkbook [
 
-	aComputationWorkbook sheets do: [ :sheet | sheet formulaCellsDo: [ :each | self take: each from: sheet cells ] ]
+	aComputationWorkbook sheets do: [ :sheet | sheet formulaCellsDo: [ :each | self take: each from: sheet ] ]
 ]

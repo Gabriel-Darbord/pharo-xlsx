@@ -24,7 +24,8 @@ Class {
 		'orderChanged',
 		'cellsWithoutResult',
 		'hasOldResults',
-		'toggledRows'
+		'toggledRows',
+		'addedSheets'
 	],
 	#category : 'XLSX-Model',
 	#package : 'XLSX',
@@ -78,7 +79,7 @@ XLSXWorkbook class >> on: aPackage [
 XLSXWorkbook >> addSheetNamed: aString [
 	"Add an empty sheet after the others, and answer it."
 
-	| target partName id |
+	| target partName id sheet |
 	self checkSheetName: aString.
 	partName := package unusedNameLike: part folder , 'worksheets/sheet{1}.xml'.
 	package
@@ -89,8 +90,10 @@ XLSXWorkbook >> addSheetNamed: aString [
 	target := partName allButFirst: part folder size.
 	id := part relationships addType: 'worksheet' target: target.
 	self document add: (self sheetElementNamed: aString relationship: id) to: (self document root elementNamed: #sheets).
+	sheet := XLSXSheet new setWorkbook: self element: (self document root elementsAt: #sheets named: #sheet) last.
 	self placesMoved.
-	^ sheets add: (XLSXSheet new setWorkbook: self element: (self document root elementsAt: #sheets named: #sheet) last)
+	(addedSheets ifNil: [ addedSheets := IdentitySet new ]) add: sheet.
+	^ sheets add: sheet
 ]
 
 { #category : 'enumerating' }
@@ -151,12 +154,18 @@ XLSXWorkbook >> calendar [
 
 { #category : 'accessing' }
 XLSXWorkbook >> cellsWithoutResult [
-	"The formulas that have no value now, because of an edit or because the program that wrote the file did not compute them. I look at all the cells the first time only."
+	"The formulas that have no value now, because of an edit or because the program that wrote the file did not compute them. I look at all the cells the first time only. What reads one of the cells that I find then has no right value either. A wrong file may have another formula in the area of an array formula, which is then computed each time with it."
 
+	| found |
 	self updateResults.
-	cellsWithoutResult := cellsWithoutResult
-		                      ifNil: [ self findCellsWithoutResult ]
-		                      ifNotNil: [ cellsWithoutResult select: [ :each | each needsResult and: [ each isInSheet ] ] ].
+	found := cellsWithoutResult
+		         ifNil: [ cellsWithoutResult := self findCellsWithoutResult ]
+		         ifNotNil: [ self forgetCellsWithResult reject: [ :each | each resultArea isOneCell ] ].
+	found ifNotEmpty: [
+			found do: [ :each | self changed: each resultArea in: each sheet ].
+			self
+				updateResults;
+				forgetCellsWithResult ].
 	^ cellsWithoutResult asArray
 ]
 
@@ -289,6 +298,13 @@ XLSXWorkbook >> findCellsWithoutResult [
 ]
 
 { #category : 'private' }
+XLSXWorkbook >> forgetCellsWithResult [
+	"Keep the formulas that still have to be computed, and answer them."
+
+	^ cellsWithoutResult := cellsWithoutResult select: [ :each | each needsResult and: [ each isInSheet ] ]
+]
+
+{ #category : 'private' }
 XLSXWorkbook >> forgetCellsWithoutResult [
 	"The cells that I noted are read again from the file, so they will be other objects."
 
@@ -350,6 +366,13 @@ XLSXWorkbook >> initialize [
 
 	super initialize.
 	needsCalculation := formulasMoved := orderChanged := hasOldResults := false
+]
+
+{ #category : 'testing' }
+XLSXWorkbook >> isAddedSheet: aSheet [
+	"Whether the sheet was added after the last time that the results were updated."
+
+	^ addedSheets isNotNil and: [ addedSheets includes: aSheet ]
 ]
 
 { #category : 'editing' }
@@ -664,7 +687,8 @@ XLSXWorkbook >> updateResults [
 	changedAreas := toggledRows := nil.
 	orderChanged ifTrue: [ self dependencies noteNewOrder ].
 	self dropResultsOf: (self dependencies dependentsOf: areas placesMoved: formulasMoved toggledRows: rows).
-	formulasMoved := orderChanged := false
+	formulasMoved := orderChanged := false.
+	addedSheets := nil
 ]
 
 { #category : 'editing' }

@@ -241,11 +241,9 @@ XLSXCell >> reference [
 XLSXCell >> resultArea [
 	"The cells that my formula fills: mine alone, unless it is an array formula or a data table. The area of a wrong file may begin at another cell. Its values are not mine then."
 
-	| own |
-	own := self reference asXLSXArea.
-	^ (formula coversOtherCells and: [ formula area first = own first ])
+	^ (formula coversOtherCells and: [ formula beginsAt: self reference ])
 		  ifTrue: [ formula area ]
-		  ifFalse: [ own ]
+		  ifFalse: [ self reference asXLSXArea ]
 ]
 
 { #category : 'accessing' }

@@ -23,6 +23,36 @@ XLSXMissingResultTest >> assert: aFormula in: aSheet isMissingBecause: aString [
 ]
 
 { #category : 'tests' }
+XLSXMissingResultTest >> testArrayAroundAnotherFormula [
+	"The file is wrong. The formula inside keeps its own result, also for a formula that comes later."
+
+	| sheet |
+	sheet := self sheetWithRows:
+		         '<row r="1"><c r="A1"><f t="array" ref="A1:A3">FOO()</f><v>1</v></c></row><row r="2"><c r="A2"><f>1+1</f><v>2</v></c></row><row r="3"><c r="A3"><v>3</v></c></row>'.
+	sheet at: 'B1' putFormula: 'A2+1'.
+	sheet workbook computeAll.
+	sheet at: 'B2' putFormula: 'A2+2'.
+	self assert: sheet workbook compute notComputed size equals: 1.
+	self assert: (#( 'A1' 'A2' 'A3' 'B1' 'B2' ) collect: [ :each | sheet at: each ]) equals: #( nil 2 nil 3 4 )
+]
+
+{ #category : 'tests' }
+XLSXMissingResultTest >> testArrayOfOneCellThatIsNotItsFormula [
+
+	#( 'A1' 'A1:A1' ) do: [ :each |
+			| sheet |
+			sheet := self sheetWithRows:
+				         ('<row r="1"><c r="A1"><v>123</v></c><c r="B1"><f t="array" ref="{1}">A1*2</f></c><c r="C1"><f>B1+1</f></c></row>'
+					          format: { each }).
+			self
+				assert: (sheet workbook computeAll notComputed collect: [ :missing | missing printString ])
+				equals:
+				#( 'Sheet1!B1: the cells of the array do not begin at its formula'
+				   'Sheet1!C1: reads Sheet1!B1, where the cells of the array do not begin at its formula' ).
+			self assert: (sheet at: 'A1') equals: 123 ]
+]
+
+{ #category : 'tests' }
 XLSXMissingResultTest >> testArrayThatDoesNotBeginAtItsFormula [
 	"The file is wrong. The values around the formula are not its results, so they stay."
 
@@ -37,6 +67,19 @@ XLSXMissingResultTest >> testArrayThatDoesNotBeginAtItsFormula [
 		assert: (self rowsOf: (self rereadSheet: sheet))
 		equals:
 		'<row r="1"><c r="A1"><v>7</v></c><c r="B1"><f t="array" ref="A1:A2">{1;2}</f></c></row><row r="2"><c r="B2"><v>789</v></c></row>'
+]
+
+{ #category : 'tests' }
+XLSXMissingResultTest >> testArrayWithoutAllItsResults [
+	"What reads the array loses its result with it."
+
+	| sheet |
+	sheet := self sheetWithRows:
+		         '<row r="1"><c r="A1"><f t="array" ref="A1:A2">FOO()</f><v>1</v></c><c r="B1"><f>A1+1</f><v>2</v></c><c r="C1"><f>B1+1</f></c></row>'.
+	self assert: sheet workbook compute notComputed size equals: 3.
+	self
+		assert: (self rowsOf: (self rereadSheet: sheet))
+		equals: '<row r="1"><c r="A1"><f t="array" ref="A1:A2">FOO()</f></c><c r="B1"><f>A1+1</f></c><c r="C1"><f>B1+1</f></c></row>'
 ]
 
 { #category : 'tests' }

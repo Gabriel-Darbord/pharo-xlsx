@@ -20,7 +20,8 @@ Class {
 		'volatile',
 		'numberOfCells',
 		'numberOfRenewals',
-		'rowIndexes'
+		'rowIndexes',
+		'arrays'
 	],
 	#category : 'XLSX-Editing',
 	#package : 'XLSX',
@@ -49,7 +50,13 @@ XLSXDependencies class >> on: aWorkbook maximumNumberOfWords: anInteger [
 
 { #category : 'adding' }
 XLSXDependencies >> addCell: aCell [
-	"After too many words, I no longer look at the formulas: a small file can hold a long formula that very many cells share. Such a formula may use NOW too."
+
+	self noteArrayAround: (self addFormulaOf: aCell)
+]
+
+{ #category : 'adding' }
+XLSXDependencies >> addFormulaOf: aCell [
+	"Answer the dependent. After too many words, I no longer look at the formulas: a small file can hold a long formula that very many cells share. Such a formula may use NOW too."
 
 	| dependent targets isKnown |
 	numberOfCells := numberOfCells + 1.
@@ -66,7 +73,24 @@ XLSXDependencies >> addCell: aCell [
 	targets dependsOnPlaces ifTrue: [ bound add: dependent ].
 	targets dependsOnOrder ifTrue: [ ordered add: dependent ].
 	self note: dependent at: targets areas in: indexes.
-	targets dependsOnHiddenRows ifTrue: [ self note: dependent at: targets areas in: rowIndexes ]
+	targets dependsOnHiddenRows ifTrue: [ self note: dependent at: targets areas in: rowIndexes ].
+	^ dependent
+]
+
+{ #category : 'adding' }
+XLSXDependencies >> addFormulasOf: aSheet [
+	"The formula of an array comes before all the others in its area. I look at the areas when I know them all, because each new one makes the index sort them again. No edit makes an array formula."
+
+	| index others |
+	others := OrderedCollection new.
+	aSheet formulaCellsDo: [ :cell |
+			| dependent |
+			dependent := self addFormulaOf: cell.
+			dependent resultArea isOneCell ifFalse: [
+					index := arrays at: aSheet ifAbsentPut: [ XLSXCoverIndex new ].
+					index add: dependent resultArea value: dependent ].
+			index ifNotNil: [ others add: dependent ] ].
+	others do: [ :each | self noteArrayAround: each ]
 ]
 
 { #category : 'accessing' }
@@ -105,6 +129,13 @@ XLSXDependencies >> follow: pending into: found [
 ]
 
 { #category : 'testing' }
+XLSXDependencies >> isAddedSheet: aSheetOrNil [
+	"Whether the workbook has the sheet only since its last results. A formula that names it did not find it then."
+
+	^ workbook isAddedSheet: aSheetOrNil
+]
+
+{ #category : 'testing' }
 XLSXDependencies >> isWorn [
 	"Whether it is better to make another object like me. Each renewal leaves something of the old places behind."
 
@@ -125,6 +156,20 @@ XLSXDependencies >> note: aDependent at: areas in: someIndexes [
 	areas do: [ :each |
 			numberOfWords := numberOfWords
 			                 + ((someIndexes at: each key ifAbsentPut: [ XLSXDependentIndex new ]) add: each value value: aDependent) ]
+]
+
+{ #category : 'private' }
+XLSXDependencies >> noteArrayAround: aDependent [
+	"In a wrong file, an array formula fills cells that have another formula, or that another array fills. These formulas share their cells, so they lose their results together."
+
+	| sheet area |
+	sheet := aDependent sheet.
+	area := aDependent resultArea.
+	area isOneCell ifTrue: [
+			| index |
+			index := arrays at: sheet ifAbsent: [ ^ self ].
+			(index valueAtRow: area firstRow column: area firstColumn) ifNil: [ ^ self ] ].
+	self note: aDependent at: { (sheet -> area) } in: indexes
 ]
 
 { #category : 'adding' }
@@ -154,6 +199,7 @@ XLSXDependencies >> setWorkbook: aWorkbook maximumNumberOfWords: anInteger [
 	maximumNumberOfWords := anInteger.
 	indexes := IdentityDictionary new.
 	rowIndexes := IdentityDictionary new.
+	arrays := IdentityDictionary new.
 	always := OrderedCollection new.
 	bound := OrderedCollection new.
 	ordered := OrderedCollection new.
@@ -164,7 +210,7 @@ XLSXDependencies >> setWorkbook: aWorkbook maximumNumberOfWords: anInteger [
 	workbook names do: [ :each | names at: (self keyOf: each name in: each sheet) put: each ].
 	tables := Dictionary new.
 	workbook sheets do: [ :sheet | sheet tables do: [ :each | tables at: each name asLowercase put: sheet -> each area ] ].
-	workbook sheets do: [ :sheet | sheet formulaCellsDo: [ :cell | self addCell: cell ] ]
+	workbook sheets do: [ :sheet | self addFormulasOf: sheet ]
 ]
 
 { #category : 'accessing' }

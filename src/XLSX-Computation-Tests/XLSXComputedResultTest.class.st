@@ -20,6 +20,19 @@ XLSXComputedResultTest >> assert: aFormula isWritten: aString [
 ]
 
 { #category : 'tests' }
+XLSXComputedResultTest >> testArrayAroundAnotherFormula [
+	"The file is wrong, but each formula has its own result, whatever is computed first."
+
+	#( compute computeAll ) do: [ :each |
+			| sheet |
+			sheet := self sheetWithRows:
+				         '<row r="1"><c r="A1"><f t="array" ref="A1:A3">{1;42;3}</f><v>1</v></c><c r="B1"><f>A2+1</f></c></row><row r="2"><c r="A2"><f>1+1</f><v>2</v></c></row>'.
+			self assert: (sheet workbook perform: each) isComplete.
+			self assert: (#( 'A1' 'A2' 'A3' 'B1' ) collect: [ :address | sheet at: address ]) equals: #( 1 2 3 3 ).
+			self assert: sheet workbook compute computedCount equals: 0 ]
+]
+
+{ #category : 'tests' }
 XLSXComputedResultTest >> testArrayWithoutAllItsResults [
 	"The other cell of the array has no value in the file, or is not there."
 
@@ -32,6 +45,24 @@ XLSXComputedResultTest >> testArrayWithoutAllItsResults [
 			self assert: (sheet at: 'A2') equals: 2.
 			self assert: (sheet at: 'B1') equals: 3.
 			self assert: sheet workbook compute computedCount equals: 0 ]
+]
+
+{ #category : 'tests' }
+XLSXComputedResultTest >> testArraysThatCrossEachOther [
+	"The file is wrong. What an edit computes is what a computation of all gives."
+
+	| sheet addresses results |
+	addresses := #( 'B1' 'A2' 'B2' 'C1' ).
+	sheet := self sheetWithRows:
+		         '<row r="1"><c r="B1"><f t="array" ref="B1:B2">D1:D2</f></c><c r="C1"><f>B2+1</f></c><c r="D1"><v>1</v></c></row><row r="2"><c r="A2"><f t="array" ref="A2:B2">D3:E3</f></c><c r="D2"><v>2</v></c></row><row r="3"><c r="D3"><v>3</v></c><c r="E3"><v>4</v></c></row>'.
+	self assert: sheet workbook compute isComplete.
+	#( 'D1' 'D2' 'D3' 'E3' ) do: [ :each |
+			sheet at: each put: (sheet at: each) + 10.
+			self assert: sheet workbook compute isComplete.
+			results := addresses collect: [ :address | sheet at: address ].
+			self assert: (sheet at: 'C1') equals: (sheet at: 'B2') + 1.
+			sheet workbook computeAll.
+			self assert: (addresses collect: [ :address | sheet at: address ]) equals: results ]
 ]
 
 { #category : 'tests' }
@@ -275,6 +306,18 @@ XLSXComputedResultTest >> testReaderSeesTheValueOfTheFile [
 ]
 
 { #category : 'tests' }
+XLSXComputedResultTest >> testReadersOfCellsWithoutResult [
+	"The file has results that another program computed from cells that have none in the file."
+
+	| sheet |
+	sheet := self sheetWithRows:
+		         '<row r="1"><c r="A1"><f t="array" ref="A1:A2">{1;2}</f><v>1</v></c><c r="B1"><f>A2+1</f><v>1</v></c><c r="C1"><f>B1+1</f><v>2</v></c><c r="D1"><f>2+2</f></c><c r="E1"><f>D1+1</f><v>1</v></c><c r="F1"><f>3+3</f><v>7</v></c></row>'.
+	self assert: sheet workbook compute computedCount equals: 5.
+	self assert: (#( 'A1' 'A2' 'B1' 'C1' 'D1' 'E1' 'F1' ) collect: [ :each | sheet at: each ]) equals: #( 1 2 3 4 4 5 7 ).
+	self assert: sheet workbook compute computedCount equals: 0
+]
+
+{ #category : 'tests' }
 XLSXComputedResultTest >> testResultsAreNoLongerOldInTheFile [
 	"The next program need not compute all again. The other settings stay."
 
@@ -298,6 +341,18 @@ XLSXComputedResultTest >> testSheetAddedAfterTheFormula [
 	(sheet workbook addSheetNamed: 'Later') at: 'A1' put: 4.
 	sheet workbook compute.
 	self assert: (sheet at: 'A1') equals: 5
+]
+
+{ #category : 'tests' }
+XLSXComputedResultTest >> testSheetAddedToAFile [
+	"Nobody looked at the formulas before the sheet was there."
+
+	| sheet |
+	sheet := self sheetWithRows:
+		         '<row r="1"><c r="A1"><f>IFERROR(Later!A1+1,-1)</f><v>-1</v></c><c r="B1"><f>A1+1</f><v>0</v></c><c r="C1"><f>1+1</f><v>9</v></c></row>'.
+	sheet workbook addSheetNamed: 'Later'.
+	self assert: sheet workbook compute computedCount equals: 2.
+	self assert: (#( 'A1' 'B1' 'C1' ) collect: [ :each | sheet at: each ]) equals: #( 1 2 9 )
 ]
 
 { #category : 'tests' }

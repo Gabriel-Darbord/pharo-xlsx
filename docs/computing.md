@@ -55,6 +55,9 @@ reads them too.
 - When the file says that its results are old, `compute` computes all the formulas. Programs that change a workbook
   without computing it, such as openpyxl, leave this note for Excel.
 - An array formula is computed when one of the cells that it fills has no result.
+- A file may have a formula without a result, and old results of the formulas that read it. `compute` computes them all.
+- In a wrong file, the area of an array formula may hold another formula. That formula keeps its own result, and is
+  computed with the array.
 - `computeAll` computes all the formulas, whatever results they have.
 - Neither runs by itself: an edit only removes results. Make all your edits, then compute once.
 

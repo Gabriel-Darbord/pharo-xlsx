@@ -146,13 +146,14 @@ XLSXFormulaTargets >> addName: aToken [
 
 { #category : 'private' }
 XLSXFormulaTargets >> addName: aString ifAbsent: aBlock [
-	"A name that uses itself has no cells. The name is out of the list while its own formula is read."
+	"A name that uses itself has no cells. The name is out of the list while its own formula is read. A name of the workbook may stand after the name of any sheet that it has."
 
 	| mark home |
 	mark := aString lastIndexOf: $!.
 	home := mark = 0
 		        ifTrue: [ sheet ]
 		        ifFalse: [ dependencies sheetOfPrefix: (aString first: mark) ].
+	(mark > 0 and: [ home isNil or: [ dependencies isAddedSheet: home ] ]) ifTrue: [ dependsOnPlaces := true ].
 	^ dependencies
 		  withoutName: (aString allButFirst: mark)
 		  in: home
@@ -162,12 +163,13 @@ XLSXFormulaTargets >> addName: aString ifAbsent: aBlock [
 
 { #category : 'adding' }
 XLSXFormulaTargets >> addReference: aReference [
-	"A reference to many sheets counts as many words. A sheet that the workbook does not have may be added later."
+	"A reference to many sheets counts as many words. A sheet that the workbook does not have may be added later, or was added a moment ago."
 
 	| sheets area |
 	aReference isExternal ifTrue: [ ^ true ].
 	sheets := dependencies sheetsOf: aReference in: sheet.
-	sheets ifEmpty: [ dependsOnPlaces := true ].
+	(sheets isEmpty or: [ aReference sheetNames isNotEmpty and: [ sheets anySatisfy: [ :each | dependencies isAddedSheet: each ] ] ])
+		ifTrue: [ dependsOnPlaces := true ].
 	numberOfWords := numberOfWords + (sheets size - 1 max: 0).
 	numberOfWords > self class maximumNumberOfWords ifTrue: [ ^ false ].
 	sheets size > 1 ifTrue: [ dependsOnOrder := true ].
