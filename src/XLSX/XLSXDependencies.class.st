@@ -16,7 +16,10 @@ Class {
 		'nameTokens',
 		'numberOfWords',
 		'maximumNumberOfWords',
-		'ordered'
+		'ordered',
+		'volatile',
+		'numberOfCells',
+		'numberOfRenewals'
 	],
 	#category : 'XLSX-Editing',
 	#package : 'XLSX',
@@ -48,11 +51,13 @@ XLSXDependencies >> addCell: aCell [
 	"After too many words, I no longer look at the formulas: a small file can hold a long formula that very many cells share."
 
 	| dependent targets isKnown |
+	numberOfCells := numberOfCells + 1.
 	dependent := XLSXDependent sheet: aCell sheet reference: aCell reference resultArea: aCell resultArea.
 	(aCell formulaObject isDataTable or: [ numberOfWords > maximumNumberOfWords ]) ifTrue: [ ^ always add: dependent ].
 	targets := XLSXFormulaTargets of: dependent in: self.
 	isKnown := targets addTokens: (aCell formulaObject tokensAt: aCell reference).
 	numberOfWords := numberOfWords + targets numberOfWords.
+	targets isVolatile ifTrue: [ volatile add: dependent ].
 	isKnown ifFalse: [ ^ always add: dependent ].
 	targets dependsOnPlaces ifTrue: [ bound add: dependent ].
 	targets dependsOnOrder ifTrue: [ ordered add: dependent ].
@@ -74,13 +79,27 @@ XLSXDependencies >> dependentsOf: changes placesMoved: aBoolean [
 	aBoolean ifTrue: [
 			bound do: [ :each | self take: each into: found then: pending ].
 			bound := OrderedCollection new ].
+	self follow: pending into: found.
+	^ found
+]
+
+{ #category : 'private' }
+XLSXDependencies >> follow: pending into: found [
+	"Add the formulas that read these places, those that read them, and so on."
+
 	[ pending isEmpty ] whileFalse: [
 			| change |
 			change := pending removeLast.
 			indexes
 				at: change key
-				ifPresent: [ :index | index takeIntersecting: change value do: [ :each | self take: each into: found then: pending ] ] ].
-	^ found
+				ifPresent: [ :index | index takeIntersecting: change value do: [ :each | self take: each into: found then: pending ] ] ]
+]
+
+{ #category : 'testing' }
+XLSXDependencies >> isWorn [
+	"Whether it is better to make another object like me. Each renewal leaves something of the old places behind."
+
+	^ numberOfRenewals > (numberOfCells max: 1000)
 ]
 
 { #category : 'private' }
@@ -99,6 +118,18 @@ XLSXDependencies >> noteNewOrder [
 	ordered := OrderedCollection new
 ]
 
+{ #category : 'accessing' }
+XLSXDependencies >> renewCell: aCell [
+	"The formula has a result again, which the next edit may make wrong. Its words count only the first time."
+
+	| words |
+	words := numberOfWords.
+	self addCell: aCell.
+	numberOfWords := words.
+	numberOfCells := numberOfCells - 1.
+	numberOfRenewals := numberOfRenewals + 1
+]
+
 { #category : 'initialization' }
 XLSXDependencies >> setWorkbook: aWorkbook maximumNumberOfWords: anInteger [
 
@@ -108,8 +139,9 @@ XLSXDependencies >> setWorkbook: aWorkbook maximumNumberOfWords: anInteger [
 	always := OrderedCollection new.
 	bound := OrderedCollection new.
 	ordered := OrderedCollection new.
+	volatile := OrderedCollection new.
 	nameTokens := IdentityDictionary new.
-	numberOfWords := 0.
+	numberOfWords := numberOfCells := numberOfRenewals := 0.
 	names := Dictionary new.
 	workbook names do: [ :each | names at: (self keyOf: each name in: each sheet) put: each ].
 	tables := Dictionary new.
@@ -160,6 +192,21 @@ XLSXDependencies >> tokensOfName: aName [
 	"The words of its formula. They are kept, because many cells may use the name."
 
 	^ nameTokens at: aName ifAbsentPut: [ XLSXFormulaScanner tokensOf: aName formula ]
+]
+
+{ #category : 'accessing' }
+XLSXDependencies >> volatileDependents [
+	"The formulas with NOW, RAND and the like, and those that depend on them. Their results may be wrong although no cell changed."
+
+	| found pending |
+	found := OrderedCollection new.
+	volatile ifEmpty: [ ^ found ].
+	pending := OrderedCollection new.
+	volatile , always do: [ :each | self take: each into: found then: pending ].
+	volatile := OrderedCollection new.
+	always := OrderedCollection new.
+	self follow: pending into: found.
+	^ found
 ]
 
 { #category : 'enumerating' }

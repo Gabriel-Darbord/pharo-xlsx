@@ -250,7 +250,7 @@ XLSXSheetReader >> signalBadRow: anObject [
 
 { #category : 'private' }
 XLSXSheetReader >> skipCellsOf: aRow [
-	"Go to the end of the row, and keep the formulas that other cells share and the areas of the array formulas."
+	"Go to the end of the row, and keep the formulas that other cells share, the areas of the array formulas and the last column."
 
 	| column |
 	column := 0.
@@ -262,5 +262,6 @@ XLSXSheetReader >> skipCellsOf: aRow [
 							(scanner attributeCount > 0 and: [ (scanner attributeAt: #t) isNotNil ]) ifTrue: [
 									| formula |
 									formula := self readFormulaAt: (XLSXReference row: aRow number column: column).
-									formula coversOtherCells ifTrue: [ sheet addArrayArea: formula area ] ] ] ] ]
+									formula coversOtherCells ifTrue: [ sheet addArrayArea: formula area ] ] ] ] ].
+	sheet noteColumn: column
 ]

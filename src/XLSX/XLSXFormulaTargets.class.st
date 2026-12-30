@@ -17,7 +17,8 @@ Class {
 		'followed',
 		'numberOfWords',
 		'isInArgument',
-		'dependsOnOrder'
+		'dependsOnOrder',
+		'isVolatile'
 	],
 	#category : 'XLSX-Editing',
 	#package : 'XLSX',
@@ -56,6 +57,13 @@ XLSXFormulaTargets class >> maximumNumberOfWords [
 XLSXFormulaTargets class >> of: aDependent in: someDependencies [
 
 	^ self new setDependent: aDependent dependencies: someDependencies
+]
+
+{ #category : 'accessing' }
+XLSXFormulaTargets class >> volatileFunctions [
+	"The result of these functions may be another one each time."
+
+	^ #( 'NOW' 'TODAY' 'RAND' 'RANDBETWEEN' 'RANDARRAY' )
 ]
 
 { #category : 'extending' }
@@ -112,6 +120,7 @@ XLSXFormulaTargets >> addFormulaOfName: aName in: aSheet [
 XLSXFormulaTargets >> addFunction: aToken [
 	"A name of the workbook may be a function too, made with LAMBDA. A SUMIF inside an argument of another one would make me follow the same words again and again, so I give up."
 
+	(aToken isFunctionIn: self class volatileFunctions) ifTrue: [ isVolatile := true ].
 	(aToken isFunctionIn: self class functionsThatReadAnyCell) ifTrue: [ ^ false ].
 	(isInArgument and: [ aToken isFunctionIn: self class functionsThatExtendTheirCells ]) ifTrue: [ ^ false ].
 	(aToken isFunctionIn: self class functionsThatReadPlaces) ifTrue: [ dependsOnPlaces := true ].
@@ -252,6 +261,13 @@ XLSXFormulaTargets >> extend: anArea givenBy: tokens rows: rows columns: columns
 		  ifFalse: [ anArea grownByRows: rows columns: columns ]
 ]
 
+{ #category : 'testing' }
+XLSXFormulaTargets >> isVolatile [
+	"Whether the result may change although no cell does."
+
+	^ isVolatile
+]
+
 { #category : 'accessing' }
 XLSXFormulaTargets >> numberOfWords [
 	"The words that I read until now."
@@ -269,5 +285,5 @@ XLSXFormulaTargets >> setDependent: aDependent dependencies: someDependencies [
 	followed := Set new.
 	numberOfWords := 0.
 	isInArgument := false.
-	dependsOnPlaces := dependsOnOrder := false
+	dependsOnPlaces := dependsOnOrder := isVolatile := false
 ]

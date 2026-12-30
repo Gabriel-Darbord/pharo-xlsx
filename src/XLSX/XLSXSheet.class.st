@@ -30,7 +30,8 @@ Class {
 		'extent',
 		'arrayAreas',
 		'columnStyles',
-		'rowSource'
+		'rowSource',
+		'lastColumn'
 	],
 	#category : 'XLSX-Model',
 	#package : 'XLSX',
@@ -187,6 +188,7 @@ XLSXSheet >> beChanged [
 XLSXSheet >> cellAdded: aReference [
 	"The sheet says which area its cells take."
 
+	self noteColumn: aReference column.
 	extent := extent ifNil: [ aReference asXLSXArea ] ifNotNil: [ extent including: aReference ]
 ]
 
@@ -381,6 +383,7 @@ XLSXSheet >> filterArea: anArea [
 XLSXSheet >> forgetRows [
 	"Free the memory that I took to look at my rows. I read them again when they are asked for."
 
+	workbook forgetCellsWithoutResult.
 	rows := frame := source := contentStart := contentStop := arrayAreas := arrayIndex := mergedIndex := sharedFormulas := nil
 ]
 
@@ -486,7 +489,8 @@ XLSXSheet >> indexOfRow: anInteger [
 XLSXSheet >> initialize [
 
 	super initialize.
-	isChanged := false
+	isChanged := false.
+	lastColumn := 0
 ]
 
 { #category : 'editing columns' }
@@ -551,6 +555,14 @@ XLSXSheet >> isWorksheet [
 
 	relationshipId isEmpty ifTrue: [ ^ false ].
 	^ relationship isNil or: [ relationship type = 'worksheet' ]
+]
+
+{ #category : 'accessing' }
+XLSXSheet >> lastColumn [
+	"No cell of mine is after this column. After edits it may be more than needed."
+
+	self rows.
+	^ lastColumn
 ]
 
 { #category : 'private' }
@@ -640,6 +652,13 @@ XLSXSheet >> name: aString [
 	"See XLSXWorkbook>>#renameSheet:to:, which changes the file too."
 
 	name := aString
+]
+
+{ #category : 'accessing' }
+XLSXSheet >> noteColumn: aColumn [
+	"One of my rows has a cell there."
+
+	lastColumn := lastColumn max: aColumn
 ]
 
 { #category : 'accessing' }
@@ -892,6 +911,7 @@ XLSXSheet >> shiftColumns: aShift [
 	self beChanged.
 	rows do: [ :each | each shiftColumns: aShift ].
 	columnStyles := nil.
+	(aShift placeOf: lastColumn) ifNotNil: [ :column | self noteColumn: column ].
 	self shiftAreas: aShift
 ]
 
