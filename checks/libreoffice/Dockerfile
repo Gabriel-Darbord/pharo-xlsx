@@ -14,7 +14,8 @@ RUN apt-get update \
         libxinerama1 libxml2 libxrandr2 libxrender1 libxslt1.1 \
     && rm -rf /var/lib/apt/lists/*
 
-# The hash of each archive was computed when the version was chosen.
+# The mirrors have the last versions, without the number of the build. The archive has all of them, and is
+# out of order at times. The hash of each file was computed when the version was chosen.
 RUN set -e; \
     case "$TARGETARCH" in \
         arm64) folder=aarch64; machine=aarch64; \
@@ -22,9 +23,14 @@ RUN set -e; \
         *) folder=x86_64; machine=x86-64; \
             hash=85f94dd96f82406b84270e3818666ef3a906a5963105fcf4c8e7724d3e6bff75 ;; \
     esac; \
-    site="https://downloadarchive.documentfoundation.org/libreoffice/old/${VERSION}/deb/${folder}"; \
+    site=documentfoundation.org/libreoffice; release=${VERSION%.*}; \
     mkdir /tmp/office; cd /tmp/office; \
-    curl -fsSL -o office.tar.gz "$site/LibreOffice_${VERSION}_Linux_${machine}_deb.tar.gz"; \
+    for url in \
+        "https://download.$site/stable/$release/deb/$folder/LibreOffice_${release}_Linux_${machine}_deb.tar.gz" \
+        "https://downloadarchive.$site/old/$VERSION/deb/$folder/LibreOffice_${VERSION}_Linux_${machine}_deb.tar.gz"; \
+    do \
+        if curl -fsSL --retry 3 -o office.tar.gz "$url"; then break; fi; \
+    done; \
     echo "$hash  office.tar.gz" | sha256sum -c -; \
     tar xzf office.tar.gz --strip-components=1; \
     dpkg -i DEBS/*.deb; \
