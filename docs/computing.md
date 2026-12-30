@@ -54,6 +54,7 @@ reads them too.
   stay, and so do their bytes in the file.
 - When the file says that its results are old, `compute` computes all the formulas. Programs that change a workbook
   without computing it, such as openpyxl, leave this note for Excel.
+- An array formula is computed when one of the cells that it fills has no result.
 - `computeAll` computes all the formulas, whatever results they have.
 - Neither runs by itself: an edit only removes results. Make all your edits, then compute once.
 
@@ -90,6 +91,7 @@ These formulas have no result, and neither has a formula that reads one of them:
 - a circle that the workbook does not allow;
 - a data table, which computes a formula for each of its values;
 - an array formula of Excel 365 whose result now fills another number of cells;
+- an array formula that fills more than a million cells, or whose cells do not begin at the formula;
 - a question about the computer or about the look of a cell, such as `CELL("width",A1)`;
 - all the formulas of a workbook that computes with the numbers as they are shown.
 
@@ -98,15 +100,16 @@ be computed: this is not an error of the workbook, and Excel would find another 
 
 `computeAll` removes the stored result of such a formula. `compute` leaves it when no edit concerns it.
 
-When a formula has no result, the file asks Excel to compute the workbook when it opens it. When all have one, the
-file does not ask.
+When a formula has no result after `compute`, the file asks Excel to compute the workbook when it opens it. When all
+have one, the file does not ask, even if it did before.
 
 ## What to expect of the results
 
 - Two programs may add numbers in another order, so the last digits of a number may differ.
 - Excel has one kind of number. A result such as 13 is an `Integer`, and 3.5 is a `Float`.
 - Errors are results too: `1/0` gives the `XLSXErrorValue` `#DIV/0!`. Newer errors that the format cannot hold in a
-  cell are written as `#VALUE!`, as Excel does.
+  cell are written as `#VALUE!`, as Excel does. The formulas that read the cell see `#VALUE!` too, so
+  `ERROR.TYPE` does not tell a newer error.
 - A text of more than 32,767 characters does not fit in a cell, and gives `#VALUE!`.
 - The functions follow the English version of Excel, in formats and in texts that are read as numbers.
 

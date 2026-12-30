@@ -48,50 +48,32 @@ XLSXComputation >> computedCount [
 
 { #category : 'private' }
 XLSXComputation >> contentFor: aValue [
+	"The engine gives only values that a file can hold."
 
 	| type |
 	type := aValue sfType.
 	type == #number ifTrue: [ ^ self contentForNumber: aValue asFloat ].
-	type == #text ifTrue: [ ^ self contentForText: aValue ].
+	type == #text ifTrue: [ ^ XLSXContent type: #str text: (XLSXEscapes encode: aValue) ].
 	type == #logical ifTrue: [ ^ XLSXContent type: #b text: aValue asBit asString ].
 	type == #empty ifTrue: [ ^ XLSXContent integer: 0 ].
-	^ self contentForError: aValue
-]
-
-{ #category : 'private' }
-XLSXComputation >> contentForError: anError [
-	"The first versions of the format have eight errors. Excel writes #VALUE! for a later one."
-
-	^ XLSXContent
-		  type: #e
-		  text: ((#( '#NULL!' '#DIV/0!' '#VALUE!' '#REF!' '#NAME?' '#NUM!' '#N/A' '#GETTING_DATA' ) includes: anError code)
-				   ifTrue: [ anError code ]
-				   ifFalse: [ '#VALUE!' ])
+	^ XLSXContent type: #e text: aValue code
 ]
 
 { #category : 'private' }
 XLSXComputation >> contentForNumber: aFloat [
 
-	aFloat isFinite ifFalse: [ ^ XLSXContent type: #e text: '#NUM!' ].
 	^ (aFloat isInteger or: [ aFloat fractionPart = 0.0 and: [ aFloat abs < 1.0e15 ] ])
 		  ifTrue: [ XLSXContent integer: aFloat asInteger ]
 		  ifFalse: [ XLSXContent float: aFloat ]
 ]
 
-{ #category : 'private' }
-XLSXComputation >> contentForText: aString [
-
-	aString size > XLSXContent maximumStringSize ifTrue: [ ^ XLSXContent type: #e text: '#VALUE!' ].
-	^ XLSXContent type: #str text: (XLSXEscapes encode: aString)
-]
-
 { #category : 'computing' }
 XLSXComputation >> finish [
-	"When every formula has a result, Excel need not compute them again. It still does when the file asked for it before."
+	"When every formula has a result, Excel need not compute them again. Otherwise the file asks for it, also when no edit took a result away."
 
 	isWhole ifTrue: [ workbook hasOldResults: false ].
-	(self isComplete and: [ workbook sheets allSatisfy: [ :each | each rowSource isNil ] ]) ifTrue: [
-		workbook needsCalculation: false ]
+	self isComplete ifFalse: [ ^ workbook needsCalculation: true ].
+	(workbook sheets allSatisfy: [ :each | each rowSource isNil ]) ifTrue: [ workbook resultsComplete ]
 ]
 
 { #category : 'private' }
@@ -175,7 +157,7 @@ XLSXComputation >> run [
 		ifFalse: [
 				workbook dropVolatileResults.
 				cells := workbook cellsWithoutResult.
-				cells ifEmpty: [ ^ self ] ].
+				cells ifEmpty: [ ^ self finish ] ].
 	self takeResultsFrom: ((XLSXComputationWorkbook on: workbook cells: cells)
 			 compute;
 			 yourself).

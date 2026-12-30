@@ -23,7 +23,8 @@ Class {
 		'formulasMoved',
 		'orderChanged',
 		'cellsWithoutResult',
-		'hasOldResults'
+		'hasOldResults',
+		'toggledRows'
 	],
 	#category : 'XLSX-Model',
 	#package : 'XLSX',
@@ -123,6 +124,13 @@ XLSXWorkbook >> askForCalculation [
 					add: ('<{1} fullCalcOnLoad="1"/>' format: { (document prefixed: 'calcPr') })
 					to: document root
 					before: self elementNamesAfterCalculation ]
+]
+
+{ #category : 'private' }
+XLSXWorkbook >> asksForCalculation: anElement [
+	"The program that wrote these settings did not compute all, and leaves it to Excel."
+
+	^ (anElement booleanAt: #fullCalcOnLoad) or: [ (anElement booleanAt: #calcCompleted default: true) not ]
 ]
 
 { #category : 'writing' }
@@ -446,8 +454,7 @@ XLSXWorkbook >> printOn: aStream [
 { #category : 'initialization' }
 XLSXWorkbook >> readCalculation [
 
-	(self document root elementNamed: #calcPr) ifNotNil: [ :element |
-		hasOldResults := (element booleanAt: #fullCalcOnLoad) or: [ (element attributeAt: #calcCompleted ifAbsent: [ '1' ]) = '0' ] ]
+	(self document root elementNamed: #calcPr) ifNotNil: [ :element | hasOldResults := self asksForCalculation: element ]
 ]
 
 { #category : 'initialization' }
@@ -517,6 +524,29 @@ XLSXWorkbook >> resultsAdded: cells [
 	dependencies ifNil: [ ^ self ].
 	cells do: [ :each | dependencies renewCell: each ].
 	dependencies isWorn ifTrue: [ self forgetDependencies ]
+]
+
+{ #category : 'editing' }
+XLSXWorkbook >> resultsComplete [
+	"Each formula has its result, so Excel need not compute the workbook when it opens it, even when the file asked for it before."
+
+	| element |
+	self needsCalculation: false.
+	element := self document root elementNamed: #calcPr.
+	(element isNotNil and: [ self asksForCalculation: element ]) ifFalse: [ ^ self ].
+	self document edit: [ #( fullCalcOnLoad calcCompleted ) do: [ :each | self document removeAttribute: each of: element ] ]
+]
+
+{ #category : 'editing' }
+XLSXWorkbook >> rowToggled: aRow [
+	"The row is hidden now, or shown again. SUBTOTAL and AGGREGATE may have another result."
+
+	toggledRows ifNil: [ toggledRows := OrderedCollection new ].
+	toggledRows add: aRow sheet -> (XLSXArea
+			 firstRow: aRow number
+			 column: 1
+			 lastRow: aRow number
+			 column: XLSXReference maximumColumn)
 ]
 
 { #category : 'private' }
@@ -627,12 +657,13 @@ XLSXWorkbook >> takeOrder: aCollection [
 XLSXWorkbook >> updateResults [
 	"Remove the results of the formulas that depend on the cells that changed since the last time. An old result is worse than none. The package XLSX-Computation can compute new ones."
 
-	| areas |
-	(changedAreas isNil and: [ formulasMoved not ]) ifTrue: [ ^ self ].
+	| areas rows |
+	(changedAreas isNil and: [ toggledRows isNil and: [ formulasMoved not ] ]) ifTrue: [ ^ self ].
 	areas := changedAreas ifNil: [ #(  ) ].
-	changedAreas := nil.
+	rows := toggledRows ifNil: [ #(  ) ].
+	changedAreas := toggledRows := nil.
 	orderChanged ifTrue: [ self dependencies noteNewOrder ].
-	self dropResultsOf: (self dependencies dependentsOf: areas placesMoved: formulasMoved).
+	self dropResultsOf: (self dependencies dependentsOf: areas placesMoved: formulasMoved toggledRows: rows).
 	formulasMoved := orderChanged := false
 ]
 

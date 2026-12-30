@@ -14,7 +14,8 @@ Class {
 		'filteredAreas',
 		'openRow',
 		'openCells',
-		'roundsAsShown'
+		'roundsAsShown',
+		'largeAreas'
 	],
 	#category : 'XLSX-Computation-Engine',
 	#package : 'XLSX-Computation',
@@ -48,13 +49,16 @@ XLSXComputationCells >> cellAtRow: row column: column [
 { #category : 'accessing' }
 XLSXComputationCells >> columnCount [
 
-	^ sheet lastColumn
+	^ largeAreas inject: sheet lastColumn into: [ :last :each | last max: each lastColumn ]
 ]
 
 { #category : 'accessing' }
 XLSXComputationCells >> contentAtRow: row column: column [
 
 	| rowValues |
+	largeAreas ifNotEmpty: [
+			(self largeAreaAtRow: row column: column) ifNotNil: [ :area |
+				^ (XLSXNotComputed because: self reasonAgainstLargeArea) setRow: area firstRow column: area firstColumn ] ].
 	row > values size ifTrue: [ ^ nil ].
 	rowValues := (values at: row) ifNil: [ values at: row put: (self readValuesOfRow: row) ].
 	^ column <= rowValues size ifTrue: [ rowValues at: column ]
@@ -104,8 +108,9 @@ XLSXComputationCells >> formulaOf: aCell [
 		           do: [ :error | self formulaOf: aCell because: 'the formula cannot be read: ' , error description ].
 	(aCell formulaObject isArray or: [ aCell formulaObject isDataTable ]) ifFalse: [ ^ formula asSingle ].
 	area := aCell resultArea.
-	area numberOfRows * area numberOfColumns > self maximumArraySize ifTrue: [
-		^ (self formulaOf: aCell because: 'the array fills too many cells') asSingle ].
+	(area isOneCell and: [ aCell formulaObject coversOtherCells ]) ifTrue: [
+		^ (self formulaOf: aCell because: 'the cells of the array do not begin at its formula') asSingle ].
+	(self isTooLarge: area) ifTrue: [ ^ (self formulaOf: aCell because: self reasonAgainstLargeArea) asSingle ].
 	^ formula asArrayOverRows: area numberOfRows columns: area numberOfColumns
 ]
 
@@ -122,7 +127,9 @@ XLSXComputationCells >> formulaOf: aCell because: aReason [
 
 { #category : 'private' }
 XLSXComputationCells >> give: aCell to: aBlock [
+	"The engine does not know the other cells of a very large array, so I note that they have no value."
 
+	(self isTooLarge: aCell resultArea) ifTrue: [ largeAreas add: aCell resultArea ].
 	aBlock value: aCell row number value: aCell column value: (self formulaOf: aCell)
 ]
 
@@ -137,7 +144,8 @@ XLSXComputationCells >> initialize [
 
 	super initialize.
 	roundsAsShown := false.
-	sharedFormulas := IdentityDictionary new
+	sharedFormulas := IdentityDictionary new.
+	largeAreas := OrderedCollection new
 ]
 
 { #category : 'testing' }
@@ -151,6 +159,26 @@ XLSXComputationCells >> isRowFiltered: aNumber [
 XLSXComputationCells >> isRowHidden: aNumber [
 
 	^ (sheet rowAt: aNumber) ifNil: [ false ] ifNotNil: [ :row | row isHidden ]
+]
+
+{ #category : 'testing' }
+XLSXComputationCells >> isTooLarge: anArea [
+
+	^ anArea numberOfRows * anArea numberOfColumns > self maximumArraySize
+]
+
+{ #category : 'private' }
+XLSXComputationCells >> largeAreaAtRow: row column: column [
+	"The area of a very large array that has to be computed, or nil."
+
+	^ largeAreas detect: [ :each | each includesRow: row column: column ] ifNone: [ nil ]
+]
+
+{ #category : 'private' }
+XLSXComputationCells >> lastRow [
+	"The last row of the file."
+
+	^ sheet rows ifEmpty: [ 0 ] ifNotEmpty: [ :rows | rows last number ]
 ]
 
 { #category : 'formulas' }
@@ -203,6 +231,12 @@ XLSXComputationCells >> readValuesOfRow: aNumber [
 	^ rowValues
 ]
 
+{ #category : 'formulas' }
+XLSXComputationCells >> reasonAgainstLargeArea [
+
+	^ 'the array fills too many cells'
+]
+
 { #category : 'initialization' }
 XLSXComputationCells >> roundsAsShown: aBoolean [
 	"Whether each result is rounded to the digits that its format shows, which the engine cannot do."
@@ -213,7 +247,7 @@ XLSXComputationCells >> roundsAsShown: aBoolean [
 { #category : 'accessing' }
 XLSXComputationCells >> rowCount [
 
-	^ sheet rows ifEmpty: [ 0 ] ifNotEmpty: [ :rows | rows last number ]
+	^ largeAreas inject: self lastRow into: [ :last :each | last max: each lastRow ]
 ]
 
 { #category : 'initialization' }
@@ -221,7 +255,7 @@ XLSXComputationCells >> setSheet: aSheet wantedCells: someCells [
 
 	sheet := aSheet.
 	wantedCells := someCells.
-	values := Array new: self rowCount
+	values := Array new: self lastRow
 ]
 
 { #category : 'accessing' }

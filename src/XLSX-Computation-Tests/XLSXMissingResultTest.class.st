@@ -23,6 +23,23 @@ XLSXMissingResultTest >> assert: aFormula in: aSheet isMissingBecause: aString [
 ]
 
 { #category : 'tests' }
+XLSXMissingResultTest >> testArrayThatDoesNotBeginAtItsFormula [
+	"The file is wrong. The values around the formula are not its results, so they stay."
+
+	| sheet missing |
+	sheet := self sheetWithRows:
+		         '<row r="1"><c r="A1"><v>7</v></c><c r="B1"><f t="array" ref="A1:A2">{1;2}</f><v>1</v></c></row><row r="2"><c r="B2"><v>789</v></c></row>'.
+	missing := sheet workbook computeAll notComputed.
+	self
+		assert: (missing collect: [ :each | each printString ])
+		equals: #( 'Sheet1!B1: the cells of the array do not begin at its formula' ).
+	self
+		assert: (self rowsOf: (self rereadSheet: sheet))
+		equals:
+		'<row r="1"><c r="A1"><v>7</v></c><c r="B1"><f t="array" ref="A1:A2">{1;2}</f></c></row><row r="2"><c r="B2"><v>789</v></c></row>'
+]
+
+{ #category : 'tests' }
 XLSXMissingResultTest >> testCellThatCannotBeRead [
 
 	self
@@ -140,12 +157,13 @@ XLSXMissingResultTest >> testOtherWorkbook [
 { #category : 'tests' }
 XLSXMissingResultTest >> testPrecisionAsShown [
 
-	| workbook |
-	workbook := XLSXBookFixture new
-		            rows: '<row r="1"><c r="A1"><f>1/3</f></c></row>';
-		            epilogue: '<calcPr fullPrecision="0"/>';
-		            workbook.
-	self assert: workbook compute notComputed first reason equals: 'the workbook computes with the numbers as they are shown'
+	#( '0' 'false' ) do: [ :each |
+			| workbook |
+			workbook := XLSXBookFixture new
+				            rows: '<row r="1"><c r="A1"><f>1/3</f></c></row>';
+				            epilogue: ('<calcPr fullPrecision="{1}"/>' format: { each });
+				            workbook.
+			self assert: workbook compute notComputed first reason equals: 'the workbook computes with the numbers as they are shown' ]
 ]
 
 { #category : 'tests' }
@@ -172,6 +190,21 @@ XLSXMissingResultTest >> testRowsMadeAtWriting [
 	sheet := self newSheet.
 	(sheet workbook addSheetNamed: 'Large') writeRowsWith: [ :rows | rows nextPut: #( 1 ) ].
 	self assert: 'SUM(Large!A:A)' in: sheet isMissingBecause: 'the rows of the sheet are made only when the workbook is written'
+]
+
+{ #category : 'tests' }
+XLSXMissingResultTest >> testVeryLargeArray [
+	"No cell of its area has a value, also when the file has an old one or no cell at all."
+
+	| sheet missing |
+	sheet := self sheetWithRows:
+		         '<row r="1"><c r="A1"><f t="array" ref="A1:A1000001">D1:D1000001</f></c><c r="B1"><f>A2+1</f></c><c r="C1"><f>SUM(A500:A600)</f></c><c r="D1"><v>1</v></c></row><row r="2"><c r="A2"><v>5</v></c></row>'.
+	missing := sheet workbook computeAll notComputed.
+	self
+		assert: (missing collect: [ :each | each printString ])
+		equals: #( 'Sheet1!A1: the array fills too many cells' 'Sheet1!B1: reads Sheet1!A1, where the array fills too many cells'
+			   'Sheet1!C1: reads Sheet1!A1, where the array fills too many cells' ).
+	self assert: (sheet at: 'A2') equals: nil
 ]
 
 { #category : 'tests' }

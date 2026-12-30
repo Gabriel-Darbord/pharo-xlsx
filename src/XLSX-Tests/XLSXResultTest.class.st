@@ -370,13 +370,16 @@ XLSXResultTest >> testGivesUpAfterTooManyWords [
 
 { #category : 'tests' }
 XLSXResultTest >> testGivesUpAfterTooManyWordsInOneWorkbook [
-	"The first formulas are followed. The others may read any cell."
+	"The first formulas are followed. The others may read any cell, and may use NOW."
 
 	| sheet dependents |
 	sheet := self sheetWithShared: 'A1+B1' inRows: 100.
 	dependents := (XLSXDependencies on: sheet workbook maximumNumberOfWords: 50)
 		              dependentsOf: { (sheet -> (XLSXArea from: 'Z1')) }
-		              placesMoved: false.
+		              placesMoved: false
+		              toggledRows: #(  ).
+	self assert: (dependents collect: [ :each | each reference row ] as: Array) equals: (12 to: 100) asArray.
+	dependents := (XLSXDependencies on: sheet workbook maximumNumberOfWords: 50) volatileDependents.
 	self assert: (dependents collect: [ :each | each reference row ] as: Array) equals: (12 to: 100) asArray
 ]
 

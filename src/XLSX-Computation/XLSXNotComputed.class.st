@@ -33,10 +33,10 @@ XLSXNotComputed >> column [
 
 { #category : 'copying' }
 XLSXNotComputed >> forSheet: aSheet row: rowNumber column: columnNumber [
-	"The value for this cell. It stays the same when another cell had it before."
+	"The value for this cell. It stays the same when another cell had it before. A value that already names its cell only gets the sheet."
 
 	sheet ifNotNil: [ ^ self ].
-	^ self copy setSheet: aSheet row: rowNumber column: columnNumber
+	^ self copy setSheet: aSheet row: (row ifNil: [ rowNumber ]) column: (column ifNil: [ columnNumber ])
 ]
 
 { #category : 'printing' }
@@ -63,6 +63,14 @@ XLSXNotComputed >> row [
 XLSXNotComputed >> setReason: aString [
 
 	reason := aString
+]
+
+{ #category : 'initialization' }
+XLSXNotComputed >> setRow: rowNumber column: columnNumber [
+	"The cell that could not be computed, when another cell shows it."
+
+	row := rowNumber.
+	column := columnNumber
 ]
 
 { #category : 'initialization' }

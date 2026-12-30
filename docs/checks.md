@@ -73,9 +73,10 @@ it writes is checked in three ways:
 
 - The library opens it and computes all of it. Each result must be the same, or an edit computed too little.
 - LibreOffice opens it, computes all of it, and must find the same results.
-  [known-computed.tsv](../checks/known-computed.tsv) has each cell that differs, with the reason. When LibreOffice
-  does what Excel does not, the list says so. One more workbook has a wrong result on purpose: LibreOffice must
-  correct it, which shows that it does not repeat the results of the file.
+  [known-computed.tsv](../checks/known-computed.tsv) has each cell that differs, with the reason. A cell that has
+  a result in one of the two only is there too. When LibreOffice does what Excel does not, the list says so.
+  One more workbook has a wrong result on purpose: LibreOffice must correct it, which shows that it does not
+  repeat the results of the file.
 - openpyxl and POI read it, and must read the same results as the library. openpyxl alone reads some values in another way,
   such as a negative number with a format of dates.
 
@@ -100,7 +101,8 @@ not grow by 500 MB when they are computed, and an edit must take less than a qua
 relationship, a date one day wrong, a wrong shared string, an edit refused without need, a local name with the old number
 of its sheet, a text in a formula that moved as if it were a reference, a drawing left behind, the old formula of the
 totals of a table, a table that says it has no data when it has a record, a result that
-is no longer true, a computed result that is one too large, and a LibreOffice that does not compute.
+is no longer true, a computed result that is one too large, one that is not there, and a LibreOffice that does
+not compute.
 
 **Examples.** The examples of this documentation run, and give the results that are written beside them.
 

@@ -135,7 +135,7 @@ XLSXComputationWorkbook >> setSource: aWorkbook cells: someCells [
 	self
 		addSheetsOf: aWorkbook
 		cells: someCells
-		rounded: (settings isNotNil and: [ (settings attributeAt: #fullPrecision ifAbsent: [ '1' ]) = '0' ]).
+		rounded: (settings isNotNil and: [ (settings booleanAt: #fullPrecision default: true) not ]).
 	aWorkbook names do: [ :each | self addName: each ].
 	aWorkbook allSheets do: [ :each | each tables do: [ :table | self addTable: table ] ]
 ]

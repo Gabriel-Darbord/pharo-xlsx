@@ -19,7 +19,8 @@ Class {
 		'ordered',
 		'volatile',
 		'numberOfCells',
-		'numberOfRenewals'
+		'numberOfRenewals',
+		'rowIndexes'
 	],
 	#category : 'XLSX-Editing',
 	#package : 'XLSX',
@@ -48,12 +49,15 @@ XLSXDependencies class >> on: aWorkbook maximumNumberOfWords: anInteger [
 
 { #category : 'adding' }
 XLSXDependencies >> addCell: aCell [
-	"After too many words, I no longer look at the formulas: a small file can hold a long formula that very many cells share."
+	"After too many words, I no longer look at the formulas: a small file can hold a long formula that very many cells share. Such a formula may use NOW too."
 
 	| dependent targets isKnown |
 	numberOfCells := numberOfCells + 1.
 	dependent := XLSXDependent sheet: aCell sheet reference: aCell reference resultArea: aCell resultArea.
-	(aCell formulaObject isDataTable or: [ numberOfWords > maximumNumberOfWords ]) ifTrue: [ ^ always add: dependent ].
+	aCell formulaObject isDataTable ifTrue: [ ^ always add: dependent ].
+	numberOfWords > maximumNumberOfWords ifTrue: [
+			volatile add: dependent.
+			^ always add: dependent ].
 	targets := XLSXFormulaTargets of: dependent in: self.
 	isKnown := targets addTokens: (aCell formulaObject tokensAt: aCell reference).
 	numberOfWords := numberOfWords + targets numberOfWords.
@@ -61,24 +65,29 @@ XLSXDependencies >> addCell: aCell [
 	isKnown ifFalse: [ ^ always add: dependent ].
 	targets dependsOnPlaces ifTrue: [ bound add: dependent ].
 	targets dependsOnOrder ifTrue: [ ordered add: dependent ].
-	targets areas do: [ :each |
-		numberOfWords := numberOfWords
-		                 + ((indexes at: each key ifAbsentPut: [ XLSXDependentIndex new ]) add: each value value: dependent) ]
+	self note: dependent at: targets areas in: indexes.
+	targets dependsOnHiddenRows ifTrue: [ self note: dependent at: targets areas in: rowIndexes ]
 ]
 
 { #category : 'accessing' }
-XLSXDependencies >> dependentsOf: changes placesMoved: aBoolean [
-	"The formulas whose result may be wrong after the changes, without those that had none already. A change is a sheet with an area."
+XLSXDependencies >> dependentsOf: changes placesMoved: aBoolean toggledRows: rows [
+	"The formulas whose result may be wrong after the changes, without those that had none already. A change is a sheet with an area. The rows that are hidden now, or no more, are such areas too."
 
 	| found pending |
 	found := OrderedCollection new.
-	(changes isEmpty and: [ aBoolean not ]) ifTrue: [ ^ found ].
+	(changes isEmpty and: [ rows isEmpty and: [ aBoolean not ] ]) ifTrue: [ ^ found ].
 	pending := changes asOrderedCollection.
 	always do: [ :each | self take: each into: found then: pending ].
 	always := OrderedCollection new.
 	aBoolean ifTrue: [
 			bound do: [ :each | self take: each into: found then: pending ].
 			bound := OrderedCollection new ].
+	rows do: [ :each |
+			self
+				takeFrom: rowIndexes
+				at: each
+				into: found
+				then: pending ].
 	self follow: pending into: found.
 	^ found
 ]
@@ -88,11 +97,11 @@ XLSXDependencies >> follow: pending into: found [
 	"Add the formulas that read these places, those that read them, and so on."
 
 	[ pending isEmpty ] whileFalse: [
-			| change |
-			change := pending removeLast.
-			indexes
-				at: change key
-				ifPresent: [ :index | index takeIntersecting: change value do: [ :each | self take: each into: found then: pending ] ] ]
+			self
+				takeFrom: indexes
+				at: pending removeLast
+				into: found
+				then: pending ]
 ]
 
 { #category : 'testing' }
@@ -108,6 +117,14 @@ XLSXDependencies >> keyOf: aString in: aSheet [
 	^ {
 		  aSheet.
 		  aString asLowercase }
+]
+
+{ #category : 'private' }
+XLSXDependencies >> note: aDependent at: areas in: someIndexes [
+
+	areas do: [ :each |
+			numberOfWords := numberOfWords
+			                 + ((someIndexes at: each key ifAbsentPut: [ XLSXDependentIndex new ]) add: each value value: aDependent) ]
 ]
 
 { #category : 'adding' }
@@ -136,6 +153,7 @@ XLSXDependencies >> setWorkbook: aWorkbook maximumNumberOfWords: anInteger [
 	workbook := aWorkbook.
 	maximumNumberOfWords := anInteger.
 	indexes := IdentityDictionary new.
+	rowIndexes := IdentityDictionary new.
 	always := OrderedCollection new.
 	bound := OrderedCollection new.
 	ordered := OrderedCollection new.
@@ -185,6 +203,15 @@ XLSXDependencies >> take: aDependent into: found then: pending [
 	aDependent beStale.
 	found add: aDependent.
 	pending add: aDependent sheet -> aDependent resultArea
+]
+
+{ #category : 'private' }
+XLSXDependencies >> takeFrom: someIndexes at: aChange into: found then: pending [
+	"Take the formulas that read this place."
+
+	someIndexes
+		at: aChange key
+		ifPresent: [ :index | index takeIntersecting: aChange value do: [ :each | self take: each into: found then: pending ] ]
 ]
 
 { #category : 'accessing' }

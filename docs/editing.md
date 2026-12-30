@@ -56,6 +56,8 @@ The group [Computation](computing.md) computes new results in Pharo.
   then removes the results of the formulas that are left.
 - When rows, columns or sheets move, the results of functions that ask for a place go too, such as `ROW`
   and `SHEET`.
+- When a row is hidden or shown again, with its `attributeAt:put:`, the results of `SUBTOTAL` and `AGGREGATE` that
+  read it go.
 - A function of a macro may read cells that its formula does not name. The library cannot see this,
   and keeps the result.
 

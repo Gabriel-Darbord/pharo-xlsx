@@ -9,7 +9,21 @@
 46535.xlsx	Others!M18	#NAME?	#VALUE!	LibreOffice does not understand a name that has a backslash.
 46535.xlsx	Others!M19	#NAME?	#VALUE!	LibreOffice does not understand a name that has a backslash.
 46535.xlsx	Others!M20	#NAME?	#VALUE!	LibreOffice does not understand a name that has a backslash.
+47804.xlsx	Sheet1!A2	nothing	10	The width of a column in characters, which CELL of the library of formulas does not know.
+47804.xlsx	Sheet1!B2	nothing	12	The width of a column in characters, which CELL of the library of formulas does not know.
+47804.xlsx	Sheet1!C2	nothing	12	The width of a column in characters, which CELL of the library of formulas does not know.
+47804.xlsx	Sheet1!D2	nothing	12	The width of a column in characters, which CELL of the library of formulas does not know.
+47804.xlsx	Sheet1!E2	nothing	10	The width of a column in characters, which CELL of the library of formulas does not know.
+47804.xlsx	Sheet1!F2	nothing	10	The width of a column in characters, which CELL of the library of formulas does not know.
+47804.xlsx	Sheet1!G2	nothing	10	The width of a column in characters, which CELL of the library of formulas does not know.
+47804.xlsx	Sheet1!H2	nothing	10	The width of a column in characters, which CELL of the library of formulas does not know.
+47804.xlsx	Sheet1!I2	nothing	10	The width of a column in characters, which CELL of the library of formulas does not know.
 50755_workday_formula_example.xlsx	Sheet1!B3	#NUM!	5	The day is negative. Excel refuses it.
+52575_main.xlsx	Tabelle1!A1	nothing	#N/A	Another workbook, which the library does not open.
+52575_main.xlsx	Tabelle1!A2	nothing	#N/A	Another workbook, which the library does not open.
+52575_main.xlsx	Tabelle1!A3	nothing	#N/A	Another workbook, which the library does not open.
+54436.xlsx	Sheet1!A14	nothing	"Total Result"	The library of formulas has no function GETPIVOTDATA.
+56502.xlsx	Tabelle1!A4	nothing	"Ist"	A macro.
 56688_3.xlsx	Sheet1!B2	8340	8339	LibreOffice has other numbers for the days before March 1900.
 57535.xlsx	Sheet1!E5	-0.44442	-0.4444442	A circle that is computed again and again until it changes little. LibreOffice makes more turns.
 57535.xlsx	Sheet1!E6	-2.44442	-2.444442	A circle that is computed again and again until it changes little. LibreOffice makes more turns.
@@ -197,6 +211,8 @@ GeneralFormatTests.xlsx	Tests!A24	#VALUE!	"#FMT"	After the edit, the two program
 GeneralFormatTests.xlsx	Tests!A66	"-49.353"	"49.353"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
 GeneralFormatTests.xlsx	Tests!A72	"TRUE"	"1"	Excel stored what this library computes.
 GeneralFormatTests.xlsx	Tests!A73	"FALSE"	"0"	Excel stored what this library computes.
+HsGetVal.xlsx	Sheet1!B5	nothing	#VALUE!	A macro.
+HsGetVal.xlsx	Sheet1!C5	nothing	#VALUE!	A macro.
 LIBRE_OFFICE-128382-0.xlsx	Basic features!E22	*	*	The time of the computation.
 NumberFormatApproxTests.xlsx	Tests!A2	"|123,45e-7|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
 NumberFormatApproxTests.xlsx	Tests!A3	"|12e-3|"	"|1e5|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
@@ -687,3 +703,21 @@ TextFormatTests.xlsx	Tests!A27	"FALSE"	""	After the edit, the two programs do no
 TextFormatTests.xlsx	Tests!A28	"FALSE"	""	After the edit, the two programs do not read this format of TEXT in the same way. The value is TRUE or FALSE, or the format has a letter with a meaning.
 TextFormatTests.xlsx	Tests!A29	"FALSE"	""	After the edit, the two programs do not read this format of TEXT in the same way. The value is TRUE or FALSE, or the format has a letter with a meaning.
 bug67784.xlsx	Sheet1!A7	#VALUE!	#NAME?	FLOOR has too many arguments, and LibreOffice gives another error.
+bug67784.xlsx	Sheet1!A6	nothing	0	Another workbook, which the library does not open.
+bug67784.xlsx	Sheet1!A9	nothing	#VALUE!	The cell needs its own value.
+link-external-workbook-b.xlsx	Sheet0!A1	nothing	#REF!	Another workbook, which the library does not open.
+ref-56737.xlsx	Refs!E3	nothing	"Hello!"	Another workbook, which the library does not open.
+ref-56737.xlsx	Refs!G3	nothing	#NAME?	Another workbook, which the library does not open.
+ref-56737.xlsx	Refs!I3	nothing	#NAME?	Another workbook, which the library does not open.
+ref2-56737.xlsx	Refs!E3	nothing	"Hello!"	Another workbook, which the library does not open.
+ref2-56737.xlsx	Refs!G3	nothing	#NAME?	Another workbook, which the library does not open.
+ref2-56737.xlsx	Refs!I3	nothing	#NAME?	Another workbook, which the library does not open.
+ref2-56737.xlsx	Refs!E5	nothing	"Hello!"	Another workbook, which the library does not open.
+ref2-56737.xlsx	Refs!G5	nothing	#NAME?	Another workbook, which the library does not open.
+ref2-56737.xlsx	Refs!I5	nothing	#NAME?	Another workbook, which the library does not open.
+testNames.xlsm	Sheet1!B1	nothing	#NAME?	A macro.
+testNames.xlsm	Sheet1!C1	nothing	#NAME?	A macro.
+testNames.xlsm	Sheet1!A5	nothing	#NAME?	A macro.
+testNames.xlsm	Sheet1!A6	nothing	#NAME?	A macro that does not exist. The library does not read macros, so it does not know this.
+xlookup.xlsx	Sheet1!C2	nothing	#N/A	XLOOKUP finds nothing after the edit, so its array has one cell in place of two. This library does not compute an array of another size.
+xlookup.xlsx	Sheet1!D2	nothing	#N/A	XLOOKUP finds nothing after the edit, so its array has one cell in place of two. This library does not compute an array of another size.

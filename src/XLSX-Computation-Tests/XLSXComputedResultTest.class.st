@@ -20,6 +20,21 @@ XLSXComputedResultTest >> assert: aFormula isWritten: aString [
 ]
 
 { #category : 'tests' }
+XLSXComputedResultTest >> testArrayWithoutAllItsResults [
+	"The other cell of the array has no value in the file, or is not there."
+
+	#( '' '<row r="2"><c r="A2"/></row>' '<row r="2"><c r="A2"><v/></c></row>' ) do: [ :each |
+			| sheet |
+			sheet := self sheetWithRows:
+				         ('<row r="1"><c r="A1"><f t="array" ref="A1:A2">\{1;2\}</f><v>1</v></c><c r="B1"><f>A2+1</f></c></row>{1}' format:
+					          { each }).
+			self assert: sheet workbook compute computedCount equals: 2.
+			self assert: (sheet at: 'A2') equals: 2.
+			self assert: (sheet at: 'B1') equals: 3.
+			self assert: sheet workbook compute computedCount equals: 0 ]
+]
+
+{ #category : 'tests' }
 XLSXComputedResultTest >> testComputeAll [
 	"A wrong result is replaced, and one that cannot be computed goes away."
 
@@ -93,6 +108,21 @@ XLSXComputedResultTest >> testErrors [
 ]
 
 { #category : 'tests' }
+XLSXComputedResultTest >> testExcelComputesWhatIsMissing [
+	"No edit took these results away. When the formula goes away, the results are complete."
+
+	| workbook |
+	#( '' 'fullCalcOnLoad="1"' ) do: [ :each |
+			workbook := self workbookWithRows: '<row r="1"><c r="A1"><f>FOO()</f></c><c r="B1"><f>1+1</f></c></row>' settings: each.
+			self deny: workbook compute isComplete.
+			self assert: workbook needsCalculation.
+			self assert: (self reread: workbook) hasOldResults.
+			workbook sheets first at: 'A1' put: 1.
+			self assert: workbook compute isComplete.
+			self deny: (self reread: workbook) hasOldResults ]
+]
+
+{ #category : 'tests' }
 XLSXComputedResultTest >> testExcelNeedNotComputeAgain [
 
 	| sheet |
@@ -106,6 +136,39 @@ XLSXComputedResultTest >> testExcelNeedNotComputeAgain [
 	sheet workbook compute.
 	self assert: sheet workbook needsCalculation.
 	self assert: ((self textOf: 'xl/workbook.xml' in: sheet workbook) includesSubstring: 'fullCalcOnLoad')
+]
+
+{ #category : 'tests' }
+XLSXComputedResultTest >> testHiddenRow [
+	"Only the formulas that leave out the row, and those that read them, are computed again."
+
+	| sheet row |
+	sheet := self newSheet.
+	sheet addRows: #( #( 2 ) #( 3 ) ).
+	sheet
+		at: 'B1' putFormula: 'SUBTOTAL(109,A1:A2)';
+		at: 'C1' putFormula: 'B1+1';
+		at: 'D1' putFormula: 'AGGREGATE(9,5,A1:A2)';
+		at: 'E1' putFormula: 'SUBTOTAL(109,A1:A1)';
+		at: 'F1' putFormula: 'SUM(A1:A2)'.
+	sheet workbook compute.
+	row := sheet rowAt: 2.
+	row attributeAt: #hidden put: 0.
+	row attributeAt: #ht put: 20.
+	self assert: sheet workbook compute computedCount equals: 0.
+	{
+		(1 -> 2).
+		(nil -> 5).
+		(true -> 2) } do: [ :each |
+			row attributeAt: #hidden put: each key.
+			self assert: (sheet at: 'B1') equals: nil.
+			self assert: (sheet at: 'E1') equals: 2.
+			self assert: sheet workbook compute computedCount equals: 3.
+			self assert: (#( 'B1' 'C1' 'D1' 'F1' ) collect: [ :address | sheet at: address ]) equals: {
+					each value.
+					(each value + 1).
+					each value.
+					5 } ]
 ]
 
 { #category : 'tests' }
@@ -149,15 +212,13 @@ XLSXComputedResultTest >> testNumbers [
 XLSXComputedResultTest >> testOldResults [
 	"The program that wrote the file left the computation to Excel."
 
-	| workbook |
-	workbook := XLSXBookFixture new
-		            rows: '<row r="1"><c r="A1"><f>1+1</f><v>0</v></c></row>';
-		            epilogue: '<calcPr fullCalcOnLoad="1"/>';
-		            workbook.
-	self assert: workbook hasOldResults.
-	self assert: workbook compute isWhole.
-	self assert: (workbook sheets first at: 'A1') equals: 2.
-	self deny: workbook compute isWhole
+	#( 'fullCalcOnLoad="1"' 'fullCalcOnLoad="true"' 'calcCompleted="0"' 'calcCompleted="false"' ) do: [ :each |
+			| workbook |
+			workbook := self workbookWithRows: '<row r="1"><c r="A1"><f>1+1</f><v>0</v></c></row>' settings: each.
+			self assert: workbook hasOldResults.
+			self assert: workbook compute isWhole.
+			self assert: (workbook sheets first at: 'A1') equals: 2.
+			self deny: workbook compute isWhole ]
 ]
 
 { #category : 'tests' }
@@ -191,6 +252,55 @@ XLSXComputedResultTest >> testOtherTextInTheFile [
 ]
 
 { #category : 'tests' }
+XLSXComputedResultTest >> testReaderSeesTheValueOfTheFile [
+	"A cell cannot hold the text, so the first computation finds the same as the next one."
+
+	| sheet |
+	sheet := self newSheet.
+	sheet
+		at: 'A1' putFormula: 'REPT("abcd",8191)&"abcd"';
+		at: 'B1' putFormula: 'IFERROR(LEN(A1),-99)+C1';
+		at: 'C1' put: 0;
+		at: 'A2' putFormula: '_xlfn._xlws.FILTER(C1:C2,C1:C2=1)';
+		at: 'B2' putFormula: 'ERROR.TYPE(A2)+C1'.
+	sheet workbook compute.
+	self assert: (sheet at: 'B1') equals: -99.
+	self assert: (sheet at: 'B2') equals: 3.
+	sheet at: 'C1' put: 2.
+	sheet workbook compute.
+	self assert: (sheet at: 'B1') equals: -97.
+	self assert: sheet workbook computeAll isComplete.
+	self assert: (sheet at: 'B1') equals: -97.
+	self assert: (sheet at: 'B2') equals: 5
+]
+
+{ #category : 'tests' }
+XLSXComputedResultTest >> testResultsAreNoLongerOldInTheFile [
+	"The next program need not compute all again. The other settings stay."
+
+	| workbook |
+	workbook := self
+		            workbookWithRows: '<row r="1"><c r="A1"><f>1+1</f><v>0</v></c></row>'
+		            settings: 'calcId="9" calcCompleted="0" iterateCount="5" fullCalcOnLoad="1"'.
+	workbook compute.
+	self assert: ((self textOf: 'xl/workbook.xml' in: workbook) includesSubstring: '<calcPr calcId="9" iterateCount="5"/>').
+	self deny: (self reread: workbook) hasOldResults
+]
+
+{ #category : 'tests' }
+XLSXComputedResultTest >> testSheetAddedAfterTheFormula [
+
+	| sheet |
+	sheet := self newSheet.
+	sheet at: 'A1' putFormula: 'IFERROR(Later!A1+1,-1)'.
+	sheet workbook compute.
+	self assert: (sheet at: 'A1') equals: -1.
+	(sheet workbook addSheetNamed: 'Later') at: 'A1' put: 4.
+	sheet workbook compute.
+	self assert: (sheet at: 'A1') equals: 5
+]
+
+{ #category : 'tests' }
 XLSXComputedResultTest >> testText [
 
 	self assert: '"a &amp; b"' isWritten: ' t="str"><f>{1}</f><v>a &amp; b</v>'.
@@ -221,4 +331,31 @@ XLSXComputedResultTest >> testVolatileFunction [
 	self assert: sheet workbook compute computedCount equals: 2.
 	self assert: (sheet at: 'B1') equals: (XLSXCalendar new numberForDate: Date today) + 1.
 	self assert: sheet workbook compute computedCount equals: 2
+]
+
+{ #category : 'tests' }
+XLSXComputedResultTest >> testVolatileFunctionAfterUnknownCells [
+	"Nobody can know the cells of the first function. The second one is found nevertheless."
+
+	#( 'OFFSET(A1,0,0)+TODAY()' 'INDIRECT("A1")+TODAY()' 'Unknown+TODAY()' 'A1+INDIRECT("A2")+Today' ) do: [ :each |
+			| sheet |
+			sheet := (XLSXBookFixture new
+				          rows:
+					          ('<row r="1"><c r="A1"><v>4</v></c><c r="B1"><f>{1}</f><v>9</v></c><c r="C1"><f>B1+1</f><v>10</v></c></row>'
+						           format: { each });
+				          epilogue:
+					          '<definedNames><definedName name="Today">INDIRECT("A2")+TODAY()</definedName><definedName name="Unknown">OFFSET(Sheet1!$A$1,0,0)</definedName></definedNames>';
+				          workbook) sheets first.
+			self assert: sheet workbook compute computedCount equals: 2.
+			self assert: (sheet at: 'B1') equals: (XLSXCalendar new numberForDate: Date today) + 4 ]
+]
+
+{ #category : 'support' }
+XLSXComputedResultTest >> workbookWithRows: aString settings: anotherString [
+	"With these attributes for the computation."
+
+	^ XLSXBookFixture new
+		  rows: aString;
+		  epilogue: ('<calcPr {1}/>' format: { anotherString });
+		  workbook
 ]

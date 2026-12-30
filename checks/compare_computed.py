@@ -7,7 +7,8 @@ LibreOffice opened them, computed all formulas again and wrote them. The cells a
 so that no other library decides what a number means.
 
 KNOWN is known-computed.tsv, the list of the differences between this library and LibreOffice. A difference
-that is not in the list makes the check fail, and so does a line of the list that is no longer true.
+that is not in the list makes the check fail, and so does a line of the list that is no longer true. A formula
+without a result in one of the two files has `nothing` there, which is a difference too.
 """
 
 import json
@@ -173,11 +174,8 @@ def main():
             continue
         ours, theirs = Workbook(written / name), Workbook(other)
         for (sheet, place), formula in ours.formulas.items():
-            value = ours.values.get((sheet, place))
-            if value is None:
-                continue  # Not computed: known-results.tsv has the reasons.
+            value, result = ours.values.get((sheet, place)), theirs.values.get((sheet, place))
             count += 1
-            result = theirs.values.get((sheet, place))
             if same(value, result):
                 equal += 1
                 continue
@@ -191,7 +189,7 @@ def main():
         bad += 1
         print("No longer true:", line)
     print(
-        f"{len(names)} workbooks, {count} results, {equal} the same in LibreOffice, "
+        f"{len(names)} workbooks, {count} formulas, {equal} the same in LibreOffice, "
         f"{explained} known differences, {bad} others"
     )
     # Its result in the file is wrong. LibreOffice finds the right one only when it computes again.

@@ -167,13 +167,17 @@ def with_a_number(parts):
     return next((each for each in names if re.search(rb"</f><v>\d+</v>", parts[each])), None)
 
 
-def in_computed(folder):
-    """A result that is one too large."""
-    path = next(each for each in (folder / "inputs").glob("*.xls[xm]") if each.name != CONTROL)
-    parts = read(path)
-    name = with_a_number(parts)
-    parts[name] = change_once(parts[name].decode(), r"(</f><v>)(\d+)", day_after).encode()
-    write(path, parts)
+def in_computed(pattern, change):
+    """A fault in a result that the library computed."""
+
+    def plant(folder):
+        path = next(each for each in (folder / "inputs").glob("*.xls[xm]") if each.name != CONTROL)
+        parts = read(path)
+        name = with_a_number(parts)
+        parts[name] = change_once(parts[name].decode(), pattern, change).encode()
+        write(path, parts)
+
+    return plant
 
 
 def not_computed_again(folder):
@@ -216,7 +220,8 @@ FAULTS = [
 ]
 FAULTS_WITH_LIBREOFFICE = [
     ("computed", "nothing", None),
-    ("computed", "a result one too large", in_computed),
+    ("computed", "a result one too large", in_computed(r"(</f><v>)(\d+)", day_after)),
+    ("computed", "a result that is not there", in_computed(r"</f><v>\d+</v>", "</f>")),
     ("computed", "a LibreOffice that does not compute", not_computed_again),
 ]
 NUMBER_OF_SEQUENCES = 10

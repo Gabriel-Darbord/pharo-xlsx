@@ -85,6 +85,18 @@ XLSXCell >> dropResult [
 	self workbook resultDropped: self
 ]
 
+{ #category : 'testing' }
+XLSXCell >> fillsCellWithoutResult [
+	"The program that wrote the file may have left out the other cells of an array formula."
+
+	| area rows |
+	area := self resultArea.
+	area isOneCell ifTrue: [ ^ false ].
+	rows := self sheet rowsIn: area.
+	^ rows size < area numberOfRows or: [
+		  rows anySatisfy: [ :each | (each hasResultsFrom: area firstColumn to: area lastColumn) not ] ]
+]
+
 { #category : 'private' }
 XLSXCell >> forgetFormula [
 	"The cells that share my formula get it from another cell."
@@ -143,6 +155,13 @@ XLSXCell >> hasFormula [
 ]
 
 { #category : 'testing' }
+XLSXCell >> hasResult [
+	"Whether I have a value. An empty text is one, but a file may have an empty element in the place of a number."
+
+	^ text isNotNil and: [ text isNotEmpty or: [ type == #str ] ]
+]
+
+{ #category : 'testing' }
 XLSXCell >> isEmpty [
 	"Whether I have no value and no formula, but maybe a style."
 
@@ -171,9 +190,9 @@ XLSXCell >> isResult [
 
 { #category : 'testing' }
 XLSXCell >> needsResult [
-	"Whether I have a formula and no value. An empty text is one, but a file may have an empty element in the place of a number."
+	"Whether I have a formula, and I or another cell that it fills has no value."
 
-	^ formula isNotNil and: [ text isNil or: [ text isEmpty and: [ type ~~ #str ] ] ]
+	^ formula isNotNil and: [ self hasResult not or: [ self fillsCellWithoutResult ] ]
 ]
 
 { #category : 'private' }
@@ -220,11 +239,13 @@ XLSXCell >> reference [
 
 { #category : 'accessing' }
 XLSXCell >> resultArea [
-	"The cells that my formula fills: mine alone, unless it is an array formula or a data table."
+	"The cells that my formula fills: mine alone, unless it is an array formula or a data table. The area of a wrong file may begin at another cell. Its values are not mine then."
 
-	^ formula coversOtherCells
+	| own |
+	own := self reference asXLSXArea.
+	^ (formula coversOtherCells and: [ formula area first = own first ])
 		  ifTrue: [ formula area ]
-		  ifFalse: [ self reference asXLSXArea ]
+		  ifFalse: [ own ]
 ]
 
 { #category : 'accessing' }
