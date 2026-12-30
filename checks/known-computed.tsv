@@ -1,0 +1,689 @@
+# workbook	cell	this library	LibreOffice	reason
+*	*	#NUM!	#VALUE!	LibreOffice has other errors, such as Err:502, and writes them as #VALUE!.
+*	*	#REF!	#NAME?	LibreOffice reads the #REF! of a formula as #NAME?.
+46535.xlsx	Test!C1	"Wanigela"	#N/A	The cell that VLOOKUP searches for is empty. This library then searches for 0, and LibreOffice finds nothing.
+46535.xlsx	Test!E1	"Abadan"	""	The cell that VLOOKUP searches for is empty. This library then searches for 0, and LibreOffice finds nothing.
+46535.xlsx	Others!L12	#NAME?	#VALUE!	LibreOffice does not understand a name that has a backslash.
+46535.xlsx	Others!M12	#NAME?	#VALUE!	LibreOffice does not understand a name that has a backslash.
+46535.xlsx	Others!M17	#NAME?	#VALUE!	LibreOffice does not understand a name that has a backslash.
+46535.xlsx	Others!M18	#NAME?	#VALUE!	LibreOffice does not understand a name that has a backslash.
+46535.xlsx	Others!M19	#NAME?	#VALUE!	LibreOffice does not understand a name that has a backslash.
+46535.xlsx	Others!M20	#NAME?	#VALUE!	LibreOffice does not understand a name that has a backslash.
+50755_workday_formula_example.xlsx	Sheet1!B3	#NUM!	5	The day is negative. Excel refuses it.
+56688_3.xlsx	Sheet1!B2	8340	8339	LibreOffice has other numbers for the days before March 1900.
+57535.xlsx	Sheet1!E5	-0.44442	-0.4444442	A circle that is computed again and again until it changes little. LibreOffice makes more turns.
+57535.xlsx	Sheet1!E6	-2.44442	-2.444442	A circle that is computed again and again until it changes little. LibreOffice makes more turns.
+59736.xlsx	Sheet1!A3	274	548	SUBTOTAL leaves out a cell with another SUBTOTAL. LibreOffice does this in an area only.
+61652.xlsx	Model!A4	0	-30	LibreOffice has other numbers for the days before March 1900.
+61652.xlsx	Model!B4	31	0	LibreOffice has other numbers for the days before March 1900.
+ConditionalFormattingSamples.xlsx	Regional sales2!B13	1469066	9071953	The rows are hidden by a filter, so SUBTOTAL leaves them out. LibreOffice does not take them as filtered.
+DateFormatNumberTests.xlsx	Tests!A2	"451.204"	"1"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+DateFormatNumberTests.xlsx	Tests!A3	"AllColor0"	"AllColo56600"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+DateFormatNumberTests.xlsx	Tests!A4	"Run t0e te0t wit0 all 0tan0ar0 color0 0pecifie0"	"5660un t0660 t6600t wit0 all 0tan28a566028 colo56600 0p660cifi66028"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+DateFormatNumberTests.xlsx	Tests!A5	"1900-01-01 00:04:37.64"	"1899-12-31 00:04:37.64"	Excel stored what this library computes.
+DateFormatNumberTests.xlsx	Tests!A6	"1900-01-01 00:04:37.6"	"1899-12-31 00:04:37.6"	Excel stored what this library computes.
+DateFormatNumberTests.xlsx	Tests!A7	"1900-01-07 00:04:37.64"	"1900-01-06 00:04:37.64"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+DateFormatNumberTests.xlsx	Tests!A9	"1e0cription"	"296600c5660iption"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+DateFormatNumberTests.xlsx	Tests!A10	"For1at"	"Fo566011at"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+DateFormatTests.xlsx	Tests!A2	"11-10-52"	"11-10-Y"	Excel stored what this library computes.
+DateFormatTests.xlsx	Tests!A4	"Sat-Oct-1952"	"Sat-Oct-52y"	Excel stored what this library computes.
+DateFormatTests.xlsx	Tests!A6	"11-10-52"	"11-10-Y"	Excel stored what this library computes.
+DateFormatTests.xlsx	Tests!A8	"11-10-52 14:35:27"	"11-10-y 14:35:27"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+DateFormatTests.xlsx	Tests!A9	"Ti10e"	"Ti7713"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+DateFormatTests.xlsx	Tests!A10	"Ti10e"	"Ti7713"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+DateFormatTests.xlsx	Tests!A11	"02:35:27 P"	"02:35:27 p"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+DateFormatTests.xlsx	Tests!A12	"12:0:0.000 A"	"12:0:0.000 a"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+DateFormatTests.xlsx	Tests!A14	"11-10-52 14:35:27"	"11-10-y 14:35:27"	Excel stored what this library computes.
+DateFormatTests.xlsx	Tests!A16	"02:35:27 P"	"02:35:27 p"	Excel stored what this library computes.
+DateFormatTests.xlsx	Tests!A17	"2:35:27.00 P"	"2:35:27.00 p"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+DateFormatTests.xlsx	Tests!A19	"11-10-52 14:35:27"	"11-10-y 14:35:27"	Excel stored what this library computes.
+DateFormatTests.xlsx	Tests!A21	"1-2-03"	"1-2-y"	Excel stored what this library computes.
+DateFormatTests.xlsx	Tests!A23	"Sat-Feb-2003"	"Sat-Feb-03y"	Excel stored what this library computes.
+DateFormatTests.xlsx	Tests!A25	"1-1-04"	"1-1-Y"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+DateFormatTests.xlsx	Tests!A27	"Sat-Feb-2003"	"Sat-Feb-03Y"	Excel stored what this library computes.
+DateFormatTests.xlsx	Tests!A28	#VALUE!	"Tuesday-December-1903"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+DateFormatTests.xlsx	Tests!A31	"4:5:6.01 A"	"4:5:6.01 a"	Excel stored what this library computes.
+DateFormatTests.xlsx	Tests!A33	"1-2-03 4:5:6"	"1-2-y 4:5:6"	Excel stored what this library computes.
+DateFormatTests.xlsx	Tests!A34	#VALUE!	"0:0:0"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+DateFormatTests.xlsx	Tests!A35	"04:05:06 A"	"04:05:06 a"	Excel stored what this library computes.
+DateFormatTests.xlsx	Tests!A36	"1ate"	"29at763"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+DateFormatTests.xlsx	Tests!A38	"1-2-03 4:5:6"	"1-2-y 4:5:6"	Excel stored what this library computes.
+DateFormatTests.xlsx	Tests!A45	"1 days 12 A"	"1 days 12 a"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+ElapsedFormatTests.xlsx	Tests!A10	"It was 75 [yes, 3] hours and 23:53"	"It was 75 [yes, 75] hours and 23:53"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+ElapsedFormatTests.xlsx	Tests!A14	"Elap4e1"	"664lap466413"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+ElapsedFormatTests.xlsx	Tests!A18	"4:1 @ hour 02"	"4:3 @ hour 02"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+ElapsedFormatTests.xlsx	Tests!A21	"7384 [yes, 04] seconds"	"7384 [yes, 7384] seconds"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+ElapsedFormatTests.xlsx	Tests!A22	"Elap0e1"	"664lap066413"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+ElapsedFormatTests.xlsx	Tests!A28	"0:1 @ hour 00"	"0:0 @ hour 00"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+ElapsedFormatTests.xlsx	Tests!A38	"-4:1 @ hour 02"	"-4:3 @ hour 02"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+ElapsedFormatTests.xlsx	Tests!A41	"-7384 [yes, 04] seconds"	"-7384 [yes, 7384] seconds"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+ElapsedFormatTests.xlsx	Tests!A45	#VALUE!	"664lap66649"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+ElapsedFormatTests.xlsx	Tests!A48	"0:1 @ hour 17544"	"0:0 @ hour 17544"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+ElapsedFormatTests.xlsx	Tests!A50	"-49.353"	"49.353"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+FormatChoiceTests.xlsx	Tests!A3	"10 Wow"	"10"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+FormatChoiceTests.xlsx	Tests!A4	"11 Wow"	"11"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+FormatChoiceTests.xlsx	Tests!A6	"20 Wow"	"20"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+FormatChoiceTests.xlsx	Tests!A9	"Value"	"Valu664"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+FormatChoiceTests.xlsx	Tests!A10	"11 Wow"	"11"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+FormatChoiceTests.xlsx	Tests!A11	"Flag Na1e"	"FlaCE Na10664"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+FormatChoiceTests.xlsx	Tests!A14	"1 Wow"	"1"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+FormatChoiceTests.xlsx	Tests!A16	"11 Wow"	"11"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+FormatChoiceTests.xlsx	Tests!A22	"10 Wow"	"10"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+FormatChoiceTests.xlsx	Tests!A24	"10 Wow"	"10"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+FormatChoiceTests.xlsx	Tests!A26	"10 Wow"	"10"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+FormatConditionTests.xlsx	Tests!A4	"11 Wow"	"11"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+FormatConditionTests.xlsx	Tests!A5	"10 Big"	"10"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+FormatConditionTests.xlsx	Tests!A9	"10 Wow"	"10"	Excel stored what this library computes.
+FormatConditionTests.xlsx	Tests!A10	"11 Wow"	"11"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+FormatConditionTests.xlsx	Tests!A14	"8 Big"	"8"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+FormatConditionTests.xlsx	Tests!A15	" Wow"	"0"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+FormatConditionTests.xlsx	Tests!A16	"11 Wow"	"11"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+FormatConditionTests.xlsx	Tests!A30	#VALUE!	"Ba0ic"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+FormatConditionTests.xlsx	Tests!A32	"-11 Wow"	"11"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+FormatConditionTests.xlsx	Tests!A34	"--19"	"--9"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+FormatConditionTests.xlsx	Tests!A40	"10 Wow"	"10"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+FormatConditionTests.xlsx	Tests!A42	"10 Wow"	"10"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!F27	"its TRUE blue"	"its 1 blue"	LibreOffice takes TRUE and FALSE as the numbers 1 and 0, also in a cell or as a text.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!P35	FALSE	TRUE	LibreOffice takes TRUE and FALSE as the numbers 1 and 0, also in a cell or as a text.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!N43	TRUE	FALSE	LibreOffice takes TRUE and FALSE as the numbers 1 and 0, also in a cell or as a text.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!O43	TRUE	FALSE	LibreOffice takes TRUE and FALSE as the numbers 1 and 0, also in a cell or as a text.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!Q59	#VALUE!	1	LibreOffice takes the text "TRUE" as the number 1.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!K79	#VALUE!	-1	LibreOffice takes the text "TRUE" as the number 1.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!O83	#VALUE!	-1	LibreOffice takes the text "TRUE" as the number 1.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!P96	#VALUE!	1	LibreOffice takes the text "TRUE" as the number 1.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!H108	#VALUE!	0	LibreOffice takes the text "TRUE" as the number 1.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!J136	TRUE	#VALUE!	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!D168	#DIV/0!	0	LibreOffice gives an angle for the point 0, 0.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!H168	#VALUE!	0.785398163397	LibreOffice takes the text "TRUE" as the number 1.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!D176	1.33332888889	0.9599976	LibreOffice takes TRUE and FALSE as the numbers 1 and 0, also in a cell or as a text.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!D180	-4.08935547319e-09	0.0454545454545	LibreOffice takes TRUE and FALSE as the numbers 1 and 0, also in a cell or as a text.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!G180	1.33333333333	#VALUE!	LibreOffice refuses a number in a text that is an argument.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!E264	"TRUETRUE"	"1TRUE"	LibreOffice takes TRUE and FALSE as the numbers 1 and 0, also in a cell or as a text.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!F264	"1.1-2FALSE"	"1.1-20"	LibreOffice takes TRUE and FALSE as the numbers 1 and 0, also in a cell or as a text.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!I264	"ric1.1-2FALSE"	"ric1.1-20"	LibreOffice takes TRUE and FALSE as the numbers 1 and 0, also in a cell or as a text.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!J276	#VALUE!	0.540302305868	LibreOffice takes the text "TRUE" as the number 1.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!H280	#VALUE!	1.54308063482	LibreOffice takes the text "TRUE" as the number 1.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!E296	1	#DIV/0!	LibreOffice cannot search for an error, or in cells with errors.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!D320	1	2	LibreOffice has other numbers for the days before March 1900, and years with two digits.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!E320	32	33	LibreOffice has other numbers for the days before March 1900, and years with two digits.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!H320	60	61	LibreOffice has other numbers for the days before March 1900, and years with two digits.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!I320	22222	22223	LibreOffice has other numbers for the days before March 1900, and years with two digits.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!J320	398	36923	LibreOffice has other numbers for the days before March 1900, and years with two digits.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!K320	1	36526	LibreOffice has other numbers for the days before March 1900, and years with two digits.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!E340	1	31	LibreOffice has other numbers for the days before March 1900, and years with two digits.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!F340	0	30	LibreOffice has other numbers for the days before March 1900, and years with two digits.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!G340	#NUM!	28	LibreOffice has other numbers for the days before March 1900, and years with two digits.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!E392	5.83713400009	6.3422131112	LibreOffice takes TRUE and FALSE as the numbers 1 and 0, also in a cell or as a text.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!H392	#NUM!	#DIV/0!	Without a number, LibreOffice gives another error.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!I392	0.666666666667	#VALUE!	LibreOffice refuses a number in a text that is an argument.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!H420	"($1.00)"	"-$1.00"	LibreOffice writes a negative amount with a minus.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!G460	4	5	LibreOffice reads #REF! in a cell as #NAME?.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!E476	TRUE	FALSE	LibreOffice takes TRUE and FALSE as the numbers 1 and 0, also in a cell or as a text.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!L476	TRUE	FALSE	LibreOffice takes TRUE and FALSE as the numbers 1 and 0, also in a cell or as a text.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!J500	#VALUE!	1	LibreOffice takes the text "TRUE" as the number 1.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!J544	#DIV/0!	#VALUE!	LibreOffice refuses 0 as the second argument with another error.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!G756	#VALUE!	1	LibreOffice takes the text "TRUE" as the number 1.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!F796	FALSE	TRUE	LibreOffice takes TRUE and FALSE as the numbers 1 and 0, also in a cell or as a text.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!I796	FALSE	TRUE	LibreOffice takes TRUE and FALSE as the numbers 1 and 0, also in a cell or as a text.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!F816	-1	1	LibreOffice takes TRUE and FALSE as the numbers 1 and 0, also in a cell or as a text.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!H816	2.3	#VALUE!	LibreOffice refuses a number in a text that is an argument.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!I824	"TR"	"1"	LibreOffice takes TRUE and FALSE as the numbers 1 and 0, also in a cell or as a text.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!I848	#VALUE!	0	LibreOffice takes the text "TRUE" as the number 1.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!J856	#VALUE!	0	LibreOffice takes the text "TRUE" as the number 1.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!G876	"true"	"1"	LibreOffice takes TRUE and FALSE as the numbers 1 and 0, also in a cell or as a text.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!G884	0	TRUE	LibreOffice takes TRUE and FALSE as the numbers 1 and 0, also in a cell or as a text.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!H884	-1	1	LibreOffice takes TRUE and FALSE as the numbers 1 and 0, also in a cell or as a text.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!E896	-1	0	LibreOffice takes TRUE and FALSE as the numbers 1 and 0, also in a cell or as a text.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!F896	-1.1	-0.05	LibreOffice takes TRUE and FALSE as the numbers 1 and 0, also in a cell or as a text.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!J896	2	#VALUE!	LibreOffice refuses a number in a text that is an argument.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!I908	-2.99999	#VALUE!	LibreOffice refuses a number in a text that is an argument.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!J908	-100	#VALUE!	LibreOffice refuses a number in a text that is an argument.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!L908	-20	#VALUE!	LibreOffice refuses a number in a text that is an argument.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!F912	1	TRUE	LibreOffice takes TRUE and FALSE as the numbers 1 and 0, also in a cell or as a text.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!H912	-23	0	LibreOffice counts the text of an argument as 0.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!D936	#N/A	#VALUE!	LibreOffice has no #N/A when no number comes twice, but an error of its own, which it writes as #VALUE!.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!E936	#N/A	1	LibreOffice takes TRUE and FALSE in a cell as numbers.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!G936	#N/A	#VALUE!	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!H936	#N/A	#VALUE!	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!E940	1	12	LibreOffice has other numbers for the days before March 1900, and years with two digits.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!F940	1	12	LibreOffice has other numbers for the days before March 1900, and years with two digits.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!G940	#NUM!	12	LibreOffice has other numbers for the days before March 1900, and years with two digits.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!F1056	#VALUE!	5.82661274043	LibreOffice takes the text "TRUE" as the number 1.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!D1084	2136	#VALUE!	LibreOffice refuses a number in a text that is an argument.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!E1084	0	#VALUE!	LibreOffice refuses a number in a text that is an argument.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!I1168	"UE"	"1"	LibreOffice takes TRUE and FALSE as the numbers 1 and 0, also in a cell or as a text.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!I1252	#VALUE!	0.841470984808	LibreOffice takes the text "TRUE" as the number 1.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!H1256	#VALUE!	1.17520119364	LibreOffice takes the text "TRUE" as the number 1.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!E1288	0.707106781187	1.52752523165	LibreOffice takes TRUE and FALSE as the numbers 1 and 0, also in a cell or as a text.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!G1288	0.707106781187	#VALUE!	LibreOffice refuses a number in a text that is an argument.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!H1320	-1000023.89999	#VALUE!	LibreOffice refuses a number in a text that is an argument.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!J1320	5.09999	#VALUE!	LibreOffice refuses a number in a text that is an argument.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!E1324	1.1	#VALUE!	LibreOffice cannot search for an error, or in cells with errors.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!N1332	29	#VALUE!	LibreOffice refuses a number in a text that is an argument.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!E1336	#DIV/0!	0	No pair has two numbers. Excel gives #DIV/0!, and LibreOffice takes a text as 0 or gives 0.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!G1336	#DIV/0!	0	No pair has two numbers. Excel gives #DIV/0!, and LibreOffice takes a text as 0 or gives 0.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!H1336	285138.753998	#VALUE!	The two areas do not have the same shape. LibreOffice answers with #VALUE!.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!J1336	#N/A	#VALUE!	The two areas do not have the same shape. LibreOffice answers with #VALUE!.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!E1340	3.2100200002	#VALUE!	The two areas do not have the same shape. LibreOffice answers with #VALUE!.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!F1340	#DIV/0!	#VALUE!	The two areas do not have the same shape. LibreOffice answers with #VALUE!.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!G1340	#DIV/0!	0	No pair has two numbers. Excel gives #DIV/0!, and LibreOffice takes a text as 0 or gives 0.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!H1340	2.21	#VALUE!	The two areas do not have the same shape. LibreOffice answers with #VALUE!.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!J1340	105.79313625	#VALUE!	The two areas do not have the same shape. LibreOffice answers with #VALUE!.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!K1340	#DIV/0!	0	No pair has two numbers. Excel gives #DIV/0!, and LibreOffice takes a text as 0 or gives 0.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!G1344	#DIV/0!	999999999991	No pair has two numbers. Excel gives #DIV/0!, and LibreOffice takes a text as 0 or gives 0.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!H1344	#N/A	#VALUE!	The two areas do not have the same shape. LibreOffice answers with #VALUE!.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!I1344	#DIV/0!	999994000014	No pair has two numbers. Excel gives #DIV/0!, and LibreOffice takes a text as 0 or gives 0.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!J1344	#DIV/0!	8.8400400001	No pair has two numbers. Excel gives #DIV/0!, and LibreOffice takes a text as 0 or gives 0.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!M1352	""	#VALUE!	For an area, LibreOffice takes a cell of it.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!N1352	""	"blanksIncl"	For an area, LibreOffice takes a cell of it.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!O1352	""	"non-numeric"	For an area, LibreOffice takes a cell of it.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!L1360	#VALUE!	0.761594155956	LibreOffice takes the text "TRUE" as the number 1.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!I1436	"TRUE"	"1"	LibreOffice takes TRUE and FALSE as the numbers 1 and 0, also in a cell or as a text.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!E1448	0.5	2.33333333333	LibreOffice takes TRUE and FALSE as the numbers 1 and 0, also in a cell or as a text.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!G1448	0.5	#VALUE!	LibreOffice refuses a number in a text that is an argument.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!E1456	0.25	1.55555555556	LibreOffice takes TRUE and FALSE as the numbers 1 and 0, also in a cell or as a text.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!G1456	0.25	#VALUE!	LibreOffice refuses a number in a text that is an argument.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!E1496	1900	1899	LibreOffice has other numbers for the days before March 1900, and years with two digits.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!F1496	1900	1899	LibreOffice has other numbers for the days before March 1900, and years with two digits.
+FormulaEvalTestData_Copy.xlsx	EverythingTests!G1496	#NUM!	1899	LibreOffice has other numbers for the days before March 1900, and years with two digits.
+FormulaEvalTestData_Copy.xlsx	StatsLibTests!B18	#N/A	#VALUE!	LibreOffice has no #N/A when no number comes twice, but an error of its own, which it writes as #VALUE!.
+FormulaEvalTestData_Copy.xlsx	StatsLibTests!F18	#N/A	#VALUE!	LibreOffice has no #N/A when no number comes twice, but an error of its own, which it writes as #VALUE!.
+FormulaEvalTestData_Copy.xlsx	StatsLibTests!G18	#N/A	#VALUE!	LibreOffice has no #N/A when no number comes twice, but an error of its own, which it writes as #VALUE!.
+FormulaEvalTestData_Copy.xlsx	StatsLibTests!H18	1	0	Several numbers come equally often, and LibreOffice takes the smallest one.
+FormulaEvalTestData_Copy.xlsx	misc!A13	#VALUE!	0.5	LibreOffice takes the text "TRUE" as the number 1.
+FormulaEvalTestData_Copy.xlsx	misc!A18	0.5	0.25	LibreOffice counts the text of an argument as 0.
+GeneralFormatTests.xlsx	Tests!A15	"Nu1ber"	"Nu10b6645664"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+GeneralFormatTests.xlsx	Tests!A24	#VALUE!	"#FMT"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+GeneralFormatTests.xlsx	Tests!A66	"-49.353"	"49.353"	After the edit, the two programs do not read this format of TEXT in the same way. It has letters without quotes, a condition or parts of a time.
+GeneralFormatTests.xlsx	Tests!A72	"TRUE"	"1"	Excel stored what this library computes.
+GeneralFormatTests.xlsx	Tests!A73	"FALSE"	"0"	Excel stored what this library computes.
+LIBRE_OFFICE-128382-0.xlsx	Basic features!E22	*	*	The time of the computation.
+NumberFormatApproxTests.xlsx	Tests!A2	"|123,45e-7|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A3	"|12e-3|"	"|1e5|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A4	"|1234567%e-9|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A5	"|1234567e-9%|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A6	"|12345|e-|7|"	"|1|e|5|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A7	"|123457.7|e-|9|"	"|1.2|e|5|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A8	"|123456.789|e-||"	"|12.3457|e|4|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A9	"|123456.789|e-||"	"|123456.789|e|0|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A10	"|123,456.789|e-||"	"|123,456.789|e|0|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A11	"|12345|e-|7|"	"|1|e|5|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A12	"|123456.7|e-|9|"	"|1.2|e|5|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A13	"|123456.7890|e-|0|"	"|0012.3457|e|4|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A14	"|0123456.7890|e-|0|"	"|0123456.7890|e|0|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A15	"|0,123,456.7890|e-|0|"	"|0,123,456.7890|e|0|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A16	"|12345|e-|7|"	"|1|e|5|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A17	"|123456.7|e-|9|"	"|1.2|e|5|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A18	"|123456.789 |e-| |"	"|  12.3457|e|4|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A19	"| 123456.789 |e-| |"	"| 123456.789 |e|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A20	"| 123,456.789 |e-| |"	"|  123,456.789 |e|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A21	"|123,45e+7|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A22	"|12e+3|"	"|1e+5|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A23	"|1234567%e+9|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A24	"|1234567e+9%|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A25	"|12345|e+|7|"	"|1|e+|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A26	"|123456.7|e+|9|"	"|1.2|e+|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A27	"|123456.789|e+||"	"|12.3457|e+|4|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A28	"|123456.789|e+||"	"|123456.789|e+|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A29	"|123,456.789|e+||"	"|123,456.789|e+|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A30	"|12345|e+|7|"	"|1|e+|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A31	"|123456.7|e+|9|"	"|1.2|e+|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A32	"|123456.7890|e+|0|"	"|0012.3457|e+|4|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A35	"|12345|e+|7|"	"|1|e+|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A36	"|123456.7|e+|9|"	"|1.2|e+|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A37	"|123456.789 |e+| |"	"|  12.3457|e+|4|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A38	"| 123456.789 |e+| |"	"| 123456.789 |e+|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A39	"| 123,456.789 |e+| |"	"|  123,456.789 |e+|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A42	"|e-|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A43	"|e-|"	"|1e-5|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A44	"|%e-|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A45	"|e-%|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A46	"||e-||"	"|1|e-|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A47	"|.|e-||"	"|1.2|e-|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A48	"|.0000|e-|1|"	"|1234.5679|e-|8|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A49	"|.0000|e-|1|"	"|123.4568|e-|7|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A50	"|.0000|e-|1|"	"|123.4568|e-|7|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A51	"|0|e-|0|"	"|1|e-|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A52	"|0.0|e-|0|"	"|1.2|e-|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A53	"|0000.0000|e-|1|"	"|1234.5679|e-|8|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A54	"|0000000.0000|e-|1|"	"|0000123.4568|e-|7|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A55	"|0,000,000.0000|e-|1|"	"|0,000,123.4568|e-|7|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A56	"| |e-| |"	"|1|e-|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A57	"| . |e-| |"	"|1.2|e-|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A58	"|    .0000|e-|1|"	"|1234.5679|e-|8|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A59	"|       .0000|e-|1|"	"|    123.4568|e-|7|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A60	"|       .0000|e-|1|"	"|      123.4568|e-|7|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A61	"|e+|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A62	"|e+|"	"|1e-5|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A63	"|%e+|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A64	"|e+%|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A65	"||e+||"	"|1|e-|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A66	"|.|e+||"	"|1.2|e-|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A67	"|.0001|e+|2|"	"|1.2346|e-|4|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A68	"|.0001|e+|2|"	"|1.2346|e-|4|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A69	"|.0001|e+|2|"	"|123.4568|e-|6|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A70	"|.0001|e+|2|"	"|1.2346|e-|4|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A71	"|.0001|e+|2|"	"|12.3457|e-|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A72	"|.0001|e+|2|"	"|1234.5679|e-|7|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A73	"|.0000|e+|1|"	"|1.2346|e-|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A74	"|.0000|e+|1|"	"|12.3457|e-|6|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A75	"|.0000|e+|1|"	"|12.3457|e-|6|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A76	"|.0000|e+|1|"	"|1234.5679|e-|8|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A77	"|.0000|e+|1|"	"|1.2346|e-|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A78	"|.0000|e+|1|"	"|123.4568|e-|7|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A79	"|.|e+||"	"|1.2346|e-|6|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A80	"|.|e+||"	"|1.2346|e-|6|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A81	"|.|e+||"	"|1.2346|e-|6|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A82	"|.|e+||"	"|123.4568|e-|8|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A83	"|.|e+||"	"|12345.6789|e-1|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A84	"|.|e+||"	"|12.3457|e-|7|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A85	"|.|e+||"	"|12.3457|e-|7|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A86	"|0|e+|0|"	"|1|e-|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A87	"|0.0|e+|0|"	"|1.2|e-|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A88	"|0000.0000|e+|1|"	"|1234.5679|e-|8|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A89	"|e+|"	"|1e-5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A90	"|0,000,000.0000|e+|1|"	"|0,000,123.4568|e-|7|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A91	"| |e+| |"	"|1|e-|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A92	"|.0|e+|0001|"	"|1.2|e-|   5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A93	"|    .0000|e+|1|"	"|1234.5679|e-|8|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A94	"|       .0000|e+|1|"	"|    123.4568|e-|7|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A95	"|       .0000|e+|1|"	"|      123.4568|e-|7|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A98	"|e-|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A99	"|e-|"	"|0e0|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A100	"|%e-|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A101	"|e-%|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A102	"||e-||"	"|0|e|0|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A103	"|.|e-||"	"|0|e|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A104	"|.|e-||"	"|0|e|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A105	"|.|e-||"	"|0|e|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A106	"|.|e-||"	"|0|e|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A107	"|0|e-|0|"	"|0|e|0|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A108	"|0.0|e-|0|"	"|0.0|e|0|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A109	"|0000.0000|e-|0|"	"|0000.0000|e|0|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A110	"|0000000.0000|e-|0|"	"|0000000.0000|e|0|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A111	"|0,000,000.0000|e-|0|"	"|0,000,000.0000|e|0|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A112	"| |e-| |"	"|0|e|0|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A113	"| . |e-| |"	"|0. |e|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A114	"|    .    |e-| |"	"|   0.    |e|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A115	"|       .    |e-| |"	"|      0.    |e|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A116	"|       .    |e-| |"	"|        0.    |e|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A117	"|e+|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A118	"|e+|"	"|0e+0|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A119	"|%e+|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A120	"|4.|e+||"	"|4|e+|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A121	"||e+||"	"|0|e+|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A122	"|.|e+||"	"|0|e+|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A123	"|.|e+||"	"|0|e+|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A124	"|.|e+||"	"|0|e+|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A125	"|.|e+||"	"|0|e+|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A131	"| |e+| |"	"|0|e+|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A132	"| . |e+| |"	"|0. |e+|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A133	"|    .    |e+| |"	"|   0.    |e+|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A134	"|       .    |e+| |"	"|      0.    |e+|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A135	"|%e-|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A136	"|.|E||"	"|0|E|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A137	"|.|E+||"	"|0|E+|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A138	"-|123,45e-7|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A139	"-|12e-3|"	"-|1e5|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A140	"-|1234567%e-9|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A141	"-|1234567e-9%|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A142	"-|12345|e-|7|"	"-|1|e|5|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A143	"-|123456.7|e-|9|"	"-|1.2|e|5|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A144	"-|123456.789|e-||"	"-|12.3457|e|4|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A145	"-|123456.789|e-||"	"-|123456.789|e|0|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A146	"-|123,456.789|e-||"	"-|123,456.789|e|0|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A147	"-|12345|e-|7|"	"-|1|e|5|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A148	"-|123456.7|e-|9|"	"-|1.2|e|5|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A149	"-|123456.7890|e-|0|"	"-|0012.3457|e|4|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A150	"-|0123456.7890|e-|0|"	"-|0123456.7890|e|0|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A151	"-|0,123,456.7890|e-|0|"	"-|0,123,456.7890|e|0|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A152	"-|12345|e-|7|"	"-|1|e|5|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A153	"-|123456.7|e-|9|"	"-|1.2|e|5|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A154	"-|123456.789 |e-| |"	"-|  12.3457|e|4|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A155	"-| 123456.789 |e-| |"	"-| 123456.789 |e|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A156	"-| 123,456.789 |e-| |"	"-|  123,456.789 |e|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A157	"-|123,45e+7|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A158	"-|12e+3|"	"-|1e+5|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A159	"|7600%e+0|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A160	"-|1234567e+9%|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A161	"-|12345|e+|7|"	"-|1|e+|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A162	"-99123456.985"	"-123457"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A163	"-|123456.789|e+||"	"-|12.3457|e+|4|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A164	"-|123456.789|e+||"	"-|123456.789|e+|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A165	"-|123,456.789|e+||"	"-|123,456.789|e+|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A166	"-|12345|e+|7|"	"-|1|e+|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A167	"-|123456.7|e+|9|"	"-|1.2|e+|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A168	"-|123456.7890|e+|0|"	"-|0012.3457|e+|4|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A171	"-|12345|e+|7|"	"-|1|e+|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A172	"-|123456.7|e+|9|"	"-|1.2|e+|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A173	"-|123456.789 |e+| |"	"-|  12.3457|e+|4|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A174	"-| 123456.789 |e+| |"	"-| 123456.789 |e+|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A175	"-| 123,456.789 |e+| |"	"-|  123,456.789 |e+|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A178	#VALUE!	"664xpon664nt58"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A179	"|e-|"	"-|1e-5|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A180	"|%e-|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A181	"|e-%|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A182	"||e-||"	"-|1|e-|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A183	"|.|e-||"	"-|1.2|e-|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A184	"-|.0000|e-|1|"	"-|1234.5679|e-|8|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A185	"-|.0000|e-|1|"	"-|123.4568|e-|7|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A186	"-|.0000|e-|1|"	"-|123.4568|e-|7|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A187	"|0|e-|0|"	"-|1|e-|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A188	"|0.0|e-|0|"	"-|1.2|e-|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A189	"-|0000.0000|e-|1|"	"-|1234.5679|e-|8|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A190	"-|0000000.0000|e-|1|"	"-|0000123.4568|e-|7|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A191	"-|0,000,000.0000|e-|1|"	"-|0,000,123.4568|e-|7|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A192	"| |e-| |"	"-|1|e-|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A193	"| . |e-| |"	"-|1.2|e-|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A194	"-|    .0000|e-|1|"	"-|1234.5679|e-|8|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A195	"-|       .0000|e-|1|"	"-|    123.4568|e-|7|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A196	"-|       .0000|e-|1|"	"-|      123.4568|e-|7|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A197	"|e+|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A198	"|e+|"	"-|1e-5|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatApproxTests.xlsx	Tests!A199	"|%e+|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A200	"|e+%|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A201	"||e+||"	"-|1|e-|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A202	"|.|e+||"	"-|1.2|e-|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A203	"-|.0000|e+|1|"	"-|1234.5679|e-|8|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A204	"-|.0000|e+|1|"	"-|123.4568|e-|7|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A205	"-|.0000|e+|1|"	"-|123.4568|e-|7|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A206	"|0|e+|0|"	"-|1|e-|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A207	"|0.0|e+|0|"	"-|1.2|e-|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A208	"-|0000.0000|e+|1|"	"-|1234.5679|e-|8|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A209	"-|0000000.0000|e+|1|"	"-|0000123.4568|e-|7|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A210	"-|0,000,000.0000|e+|1|"	"-|0,000,123.4568|e-|7|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A211	"| |e+| |"	"-|1|e-|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A212	"| . |e+| |"	"-|1.2|e-|5|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A213	"-|    .0000|e+|1|"	"-|1234.5679|e-|8|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A214	"-|       .0000|e+|1|"	"-|    123.4568|e-|7|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A215	"-|       .0000|e+|1|"	"-|      123.4568|e-|7|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A218	"|12345678000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.|e+||"	"|1.2|e+14|2|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A219	"|12345678000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.|e+||"	"|1.2|e+|142|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A220	"|12345678000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.|e+|0|"	"|1.2|e+14|2|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A221	"|12345678000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.|e+|000|"	"|1.2|e+|142|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A222	"|12345678000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.|e+|0000|"	"|1.2|e+|0142|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A223	"|12345678000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.|e+|00000|"	"|1.2|e+|00142|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A224	"|12345678000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.|e+| |"	"|1.2|e+14|2|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A225	"|12345678000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.|e+|   |"	"|1.2|e+|142|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A226	"|12345678000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.|e+|    |"	"|1.2|e+| 142|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A227	"|12345678000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.|e+|     |"	"|1.2|e+|  142|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A228	"|       .    |e-| |"	"|        0.    |e|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A229	"|.|e+||"	"|0|e+|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A230	"|.|e+|0|"	"|0|e+|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A231	"|.|e+|000|"	"|0|e+|000|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A232	"|.|e+|0000|"	"|0|e+|0000|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A233	"|.|e+|00000|"	"|0|e+|00000|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A234	"|7.|e+| |"	"|7|e+|0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A235	"|7.|e+|   |"	"|7|e+|  0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A237	"|.|e+|     |"	"|0|e+|    0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A238	"|.|e+||"	"|1.2|e-14|2|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A239	"|.|e+||"	"|1.2|e-|142|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A240	"|.|e+|0|"	"|1.2|e-14|2|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A241	"|.|e+|000|"	"|1.2|e-|142|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A242	"|.|e+|0000|"	"|1.2|e-|0142|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A243	"|.|e+|00000|"	"|1.2|e-|00142|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A244	"|.|e+|00000|"	"|1.2|e-|00142|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A245	"|.|e+| |"	"|1.2|e-14|2|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A246	"|.|e+|   |"	"|1.2|e-|142|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A247	"|.|e+|    |"	"|1.2|e-| 142|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A248	"|1.|e+|     |"	"|1|e+|    0|"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatApproxTests.xlsx	Tests!A250	"12.14e+16"	"12.14e+00"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
+NumberFormatTests.xlsx	Tests!A21	"-| :1=/=2|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A27	"1,234,567"	",1234567"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatTests.xlsx	Tests!A28	"1,234,567."	"1,234,567"	Excel stored what this library computes.
+NumberFormatTests.xlsx	Tests!A32	"1,234,567"	",1234567"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatTests.xlsx	Tests!A44	" 1,234,567"	" 1,234,567"	Excel stored what this library computes.
+NumberFormatTests.xlsx	Tests!A45	"  1,234,567"	"  1,234,567"	Excel stored what this library computes.
+NumberFormatTests.xlsx	Tests!A46	"   1,234,567"	"    1,234,567"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A56	"-1,234,567"	"-,1234567"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatTests.xlsx	Tests!A57	"-1,234,567."	"-1,234,567"	Excel stored what this library computes.
+NumberFormatTests.xlsx	Tests!A61	"-1,234,567"	"-,1234567"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatTests.xlsx	Tests!A62	#VALUE!	"F2284action0"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A80	"- 1,234,567"	"- 1,234,567"	Excel stored what this library computes.
+NumberFormatTests.xlsx	Tests!A81	"-  1,234,567"	"-  1,234,567"	Excel stored what this library computes.
+NumberFormatTests.xlsx	Tests!A82	"-   1,234,567"	"-    1,234,567"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A83	"-|1 =/=2|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A93	"1,234.6"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A97	"-1,234.6"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A101	"1,234,500.00%%"	"12,345.00%%"	Excel stored what this library computes.
+NumberFormatTests.xlsx	Tests!A104	"-1,234,500.00%%"	"-12,345.00%%"	Excel stored what this library computes.
+NumberFormatTests.xlsx	Tests!A108	"| 1.1|"	"| 1.1|"	Excel stored what this library computes.
+NumberFormatTests.xlsx	Tests!A109	"|1.1 |"	"|1.1 |"	Excel stored what this library computes.
+NumberFormatTests.xlsx	Tests!A110	"| 1.1 |"	"| 1.1 |"	Excel stored what this library computes.
+NumberFormatTests.xlsx	Tests!A112	"   1,234,567"	"    1,234,567"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A114	"-| 1.1|"	"-| 1.1|"	Excel stored what this library computes.
+NumberFormatTests.xlsx	Tests!A115	"-|1.1 |"	"-|1.1 |"	Excel stored what this library computes.
+NumberFormatTests.xlsx	Tests!A116	"-| 1.1 |"	"-| 1.1 |"	Excel stored what this library computes.
+NumberFormatTests.xlsx	Tests!A118	"-   1,234,567"	"-    1,234,567"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A122	"|:3/4|"	"|3/4|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatTests.xlsx	Tests!A123	"-|:3/4|"	"-|3/4|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatTests.xlsx	Tests!A124	"|:   |"	"|0|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatTests.xlsx	Tests!A125	"|1:   |"	"|1|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatTests.xlsx	Tests!A126	"-|1:   |"	"-|1|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatTests.xlsx	Tests!A129	"|--:3/4|"	"|--3/4|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatTests.xlsx	Tests!A130	"-|--:3/4|"	"-|--3/4|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatTests.xlsx	Tests!A131	"|--:   |"	"|--0|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatTests.xlsx	Tests!A132	"|--1:   |"	"|--1|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatTests.xlsx	Tests!A133	"-|--1:   |"	"-|--1|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
+NumberFormatTests.xlsx	Tests!A135	"-|:2=/=4|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A136	"|:=/=|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A137	"|:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A138	"-|:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A139	"|:2=/=4|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A140	"-|:2=/=4|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A141	"|:=/= |"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A142	"|:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A143	"-|:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A144	"|:2=/=4|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A145	"-|:2=/=4|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A146	"|:=/=0|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A147	"|:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A148	"-|:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A149	"|:  2=/=4|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A150	"-|:  2=/=4|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A151	"|:   =/=|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A152	"|:   =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A153	"-|:   =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A154	"|:  2=/=4|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A155	"-|:  2=/=4|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A156	"|:   =/= |"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A157	"|:   =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A158	"-       1"	"-         1"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A159	"|2:3  3/4|"	"|23  3/4|"	Excel stored what this library computes.
+NumberFormatTests.xlsx	Tests!A160	"|2:3  03/4  "	"|23  03/004"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A161	"| : 0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A162	"|:         "	"|0  00/001"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A163	"|:1        "	"|1  00/001"	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A165	"| /4|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A166	"-| /4|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A167	"| /1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A168	"-| /1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A169	"| /|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A170	"| /1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A171	"-| /1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A172	"| =/=4|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A173	"-| =/=4|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A174	"| =/=|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A175	"| =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A176	"-| =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A177	"| =/=4|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A178	"-| =/=4|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A179	"| =/= |"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A181	"-| =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A182	"| =/=4|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A183	"-| =/=4|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A184	"| =/=0|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A185	"| =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A186	"-| =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A187	"| =/=4|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A188	"-| =/=4|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A189	"| =/=|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A190	"| =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A191	"-| =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A192	"| =/=4|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A193	"-| =/=4|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A194	"| =/= |"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A195	"| =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A196	"| =/=5|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A198	"|:=/=|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A199	"|:=/= |"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A200	"|:=/=0|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A201	"|: =/=|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A202	"|: =/= |"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A203	"|: =/=0|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A204	"|:0=/=|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A205	"|:0=/= |"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A206	"|:0=/=0|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A207	"| :=/=|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A208	"| :=/= |"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A209	"| :=/=0|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A210	"| : =/=|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A211	"| : =/= |"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A212	"| : =/=0|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A213	"| :0=/=|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A214	"| :0=/= |"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A215	"| :0=/=0|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A216	"|0:=/=|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A217	"|0:=/= |"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A218	"|0:=/=0|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A220	"|0: =/= |"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A221	"|0: =/=0|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A222	"|0:0=/=|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A223	"|0:0=/= |"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A224	"|0:0=/=0|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A225	"|:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A226	"|:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A227	"|:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A229	"|: =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A230	"|: =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A231	"|:0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A232	"|:0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A233	"|:0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A234	"| :=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A235	"| :=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A236	"| :=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A237	"| : =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A238	"| : =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A239	"| : =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A240	"| :0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A241	"| :0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A242	"| :0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A243	"|0:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A244	"|0:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A245	"|0:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A246	"|0: =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A247	"|0: =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A248	"|0: =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A249	"|0:0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A250	"|0:0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A251	"|0:0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A252	"|:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A253	"|:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A254	"|:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A255	"|: =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A256	"|: =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A257	"|: =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A258	"|:0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A259	"|:0=/=5|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A260	"|:0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A261	"| :=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A262	"| :=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A263	"| :=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A264	"| : =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A265	"| : =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A266	"| : =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A267	"| :0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A268	"| :0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A269	"| :0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A270	"|0:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A271	"|0:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A272	"|0:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A273	"|0: =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A274	"|0: =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A275	"|0: =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A276	"|0:0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A277	"|0:0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A278	"|0:0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A279	"-|:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A280	"-|:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A281	"-|:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A282	"-|: =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A283	"-|: =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A284	"-|: =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A285	"|:0=/=3|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A286	"-|:0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A287	"-|:0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A288	"-| :=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A289	"-| :=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A290	"-| :=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A291	"-| : =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A292	"-| : =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A293	"-| : =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A294	"-| :0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A295	"-|:0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A296	"-| :0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A297	"-|0:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A298	"-|0:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A299	"-|0:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A300	"-|0: =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A301	"-|0: =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A302	"-|0: =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A303	"-|0:0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A304	"-|0:0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A305	"-|0:0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A306	"-|:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A307	"-|:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A308	"-|:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A309	"-|: =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A310	"-|: =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A311	"-|: =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A312	"-|:0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A313	"-|:0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A314	"-|:0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A315	"-| :=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A316	"-| :=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A317	"-| :=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A318	"-| : =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A319	"-| : =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A320	"-| : =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A321	"-| :0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A323	"-| :0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A324	"-|0:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A325	"-|0:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A326	"-|0:=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A327	"-|0: =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A328	"-|0: =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A329	"-|0: =/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A330	"-|0:0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A331	"-|0:0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+NumberFormatTests.xlsx	Tests!A332	"-|0:0=/=1|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside a fraction.
+StructuredReferences.xlsx	Formulas!A1	#REF!	#VALUE!	LibreOffice does not understand the name of a table that has a backslash.
+StructuredReferences.xlsx	Formulas!A2	86.127	#VALUE!	LibreOffice does not understand the name of a table that has a backslash.
+StructuredReferences.xlsx	Formulas!A3	0	#VALUE!	LibreOffice does not understand the name of a table that has a backslash.
+StructuredReferences.xlsx	Table!A2	9	#N/A	LibreOffice does not understand the name of a table that has a backslash.
+StructuredReferences.xlsx	Table!A3	1	#N/A	LibreOffice does not understand the name of a table that has a backslash.
+StructuredReferences.xlsx	Table!A4	841	#N/A	LibreOffice does not understand the name of a table that has a backslash.
+StructuredReferences.xlsx	Table!A5	0	#N/A	LibreOffice does not understand the name of a table that has a backslash.
+StructuredReferences.xlsx	Table!A6	7087.787721	#N/A	LibreOffice does not understand the name of a table that has a backslash.
+StructuredReferences.xlsx	Table!A7	196	#N/A	LibreOffice does not understand the name of a table that has a backslash.
+TextFormatTests.xlsx	Tests!A3	"Forat"	"FoRMat"	After the edit, the two programs do not read this format of TEXT in the same way. The value is TRUE or FALSE, or the format has a letter with a meaning.
+TextFormatTests.xlsx	Tests!A9	"Forat"	"FoRMat"	After the edit, the two programs do not read this format of TEXT in the same way. The value is TRUE or FALSE, or the format has a letter with a meaning.
+TextFormatTests.xlsx	Tests!A12	"FALSE"	""	After the edit, the two programs do not read this format of TEXT in the same way. The value is TRUE or FALSE, or the format has a letter with a meaning.
+TextFormatTests.xlsx	Tests!A13	"TRUE"	""	After the edit, the two programs do not read this format of TEXT in the same way. The value is TRUE or FALSE, or the format has a letter with a meaning.
+TextFormatTests.xlsx	Tests!A14	"TRUE"	""	After the edit, the two programs do not read this format of TEXT in the same way. The value is TRUE or FALSE, or the format has a letter with a meaning.
+TextFormatTests.xlsx	Tests!A15	"TRUE"	""	After the edit, the two programs do not read this format of TEXT in the same way. The value is TRUE or FALSE, or the format has a letter with a meaning.
+TextFormatTests.xlsx	Tests!A16	"TRUE"	""	After the edit, the two programs do not read this format of TEXT in the same way. The value is TRUE or FALSE, or the format has a letter with a meaning.
+TextFormatTests.xlsx	Tests!A17	"TRUE"	""	After the edit, the two programs do not read this format of TEXT in the same way. The value is TRUE or FALSE, or the format has a letter with a meaning.
+TextFormatTests.xlsx	Tests!A18	"TRUE"	""	After the edit, the two programs do not read this format of TEXT in the same way. The value is TRUE or FALSE, or the format has a letter with a meaning.
+TextFormatTests.xlsx	Tests!A19	"FALSE"	""	After the edit, the two programs do not read this format of TEXT in the same way. The value is TRUE or FALSE, or the format has a letter with a meaning.
+TextFormatTests.xlsx	Tests!A20	"FALSE"	""	After the edit, the two programs do not read this format of TEXT in the same way. The value is TRUE or FALSE, or the format has a letter with a meaning.
+TextFormatTests.xlsx	Tests!A21	"FALSE"	""	Excel stored what this library computes.
+TextFormatTests.xlsx	Tests!A22	"FALSE"	""	After the edit, the two programs do not read this format of TEXT in the same way. The value is TRUE or FALSE, or the format has a letter with a meaning.
+TextFormatTests.xlsx	Tests!A23	"TRUE"	""	After the edit, the two programs do not read this format of TEXT in the same way. The value is TRUE or FALSE, or the format has a letter with a meaning.
+TextFormatTests.xlsx	Tests!A24	"FALSE"	""	After the edit, the two programs do not read this format of TEXT in the same way. The value is TRUE or FALSE, or the format has a letter with a meaning.
+TextFormatTests.xlsx	Tests!A25	"FALSE"	""	After the edit, the two programs do not read this format of TEXT in the same way. The value is TRUE or FALSE, or the format has a letter with a meaning.
+TextFormatTests.xlsx	Tests!A26	"FALSE"	""	After the edit, the two programs do not read this format of TEXT in the same way. The value is TRUE or FALSE, or the format has a letter with a meaning.
+TextFormatTests.xlsx	Tests!A27	"FALSE"	""	After the edit, the two programs do not read this format of TEXT in the same way. The value is TRUE or FALSE, or the format has a letter with a meaning.
+TextFormatTests.xlsx	Tests!A28	"FALSE"	""	After the edit, the two programs do not read this format of TEXT in the same way. The value is TRUE or FALSE, or the format has a letter with a meaning.
+TextFormatTests.xlsx	Tests!A29	"FALSE"	""	After the edit, the two programs do not read this format of TEXT in the same way. The value is TRUE or FALSE, or the format has a letter with a meaning.
+bug67784.xlsx	Sheet1!A7	#VALUE!	#NAME?	FLOOR has too many arguments, and LibreOffice gives another error.

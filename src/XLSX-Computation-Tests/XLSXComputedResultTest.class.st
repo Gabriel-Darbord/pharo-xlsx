@@ -176,6 +176,21 @@ XLSXComputedResultTest >> testOtherBytesStay [
 ]
 
 { #category : 'tests' }
+XLSXComputedResultTest >> testOtherTextInTheFile [
+	"The type of the result stays, and only its text changes."
+
+	| sheet |
+	sheet := self sheetWithRows:
+		         '<row r="1"><c r="A1"><v>1</v></c><c r="B1" t="str"><f>"n"&amp;A1</f><v>n1</v></c><c r="C1" t="e"><f>IF(A1=1,NA(),1/0)</f><v>#N/A</v></c></row>'.
+	sheet at: 'A1' put: 2.
+	sheet workbook compute.
+	self
+		assert: (self rowsOf: (self rereadSheet: sheet))
+		equals:
+		'<row r="1"><c r="A1"><v>2</v></c><c r="B1" t="str"><f>"n"&amp;A1</f><v>n2</v></c><c r="C1" t="e"><f>IF(A1=1,NA(),1/0)</f><v>#DIV/0!</v></c></row>'
+]
+
+{ #category : 'tests' }
 XLSXComputedResultTest >> testText [
 
 	self assert: '"a &amp; b"' isWritten: ' t="str"><f>{1}</f><v>a &amp; b</v>'.

@@ -112,6 +112,16 @@ XLSXResultCheck >> is: anObject like: anotherObject [
 	^ (anObject - anotherObject) abs <= (1.0e-12 * (anObject abs max: anotherObject abs))
 ]
 
+{ #category : 'writing' }
+XLSXResultCheck >> onOneLine: aString [
+
+	^ String streamContents: [ :out |
+			  aString do: [ :each |
+					  each asInteger < 32
+						  ifTrue: [ out << '\' << each asInteger asString ]
+						  ifFalse: [ out nextPut: each ] ] ]
+]
+
 { #category : 'private' }
 XLSXResultCheck >> resultsOf: aWorkbook [
 	"The type and the text of each cell that a formula fills, before the computation."
@@ -165,7 +175,7 @@ XLSXResultCheck >> write: strings [
 	strings do: [ :each |
 			stream
 				tab;
-				nextPutAll: (each withBlanksCondensed first: (each withBlanksCondensed size min: 200)) ].
+				nextPutAll: (self onOneLine: (each first: (each size min: 200))) ].
 	stream lf
 ]
 

@@ -8,6 +8,7 @@ it. The faults of the edits of rows, columns and sheets are those that a program
 part: the number of the sheet of a local name, a text that looks like a reference, a drawing, a result.
 """
 
+import functools
 import re
 import shutil
 import subprocess
@@ -21,6 +22,8 @@ WORKBOOK = "45544.xlsx"
 SHEET = "xl/worksheets/sheet1.xml"
 # Its first sheet has a drawing below and right of the edits, and three names of its own.
 WORKBOOK_WITH_DRAWING = "ExcelWithAttachments.xlsm"
+# The workbook whose result is wrong in the file, so that LibreOffice must compute it.
+CONTROL = "recalculated.xlsx"
 
 
 def change_once(text, pattern, change):
@@ -151,6 +154,33 @@ def in_dump(pattern, change):
     return plant
 
 
+def in_results(folder):
+    """A result that is not the one of Excel, and that no list explains."""
+    path = folder / "results.tsv"
+    line = f"{WORKBOOK}\tSheet1!A1\tother\t1\t2\t1+1\n"
+    path.write_text(line + path.read_text(encoding="utf-8"), encoding="utf-8")
+
+
+def with_a_number(parts):
+    """The first sheet with a formula whose result is a number."""
+    names = (each for each in sorted(parts) if each.startswith("xl/worksheets/sheet"))
+    return next((each for each in names if re.search(rb"</f><v>\d+</v>", parts[each])), None)
+
+
+def in_computed(folder):
+    """A result that is one too large."""
+    path = next(each for each in (folder / "inputs").glob("*.xls[xm]") if each.name != CONTROL)
+    parts = read(path)
+    name = with_a_number(parts)
+    parts[name] = change_once(parts[name].decode(), r"(</f><v>)(\d+)", day_after).encode()
+    write(path, parts)
+
+
+def not_computed_again(folder):
+    """LibreOffice gave back the results of the file."""
+    shutil.copy(folder / "inputs" / CONTROL, folder / "inputs" / "computed" / CONTROL)
+
+
 def day_after(match):
     return match[1] + str(int(match[2]) + 1)
 
@@ -181,6 +211,13 @@ FAULTS = [
     ("sequences", "the old formula of the totals of a table", in_sequence(an_old_formula_of_totals)),
     ("sequences", "a table with a record that still says it has none", in_sequence(a_blank_row_with_a_record)),
     ("sequences", "a result that is no longer true", in_a_sheet(r"</f></c>", "</f><v>1</v></c>")),
+    ("results", "nothing", None),
+    ("results", "a result that is not the one of Excel", in_results),
+]
+FAULTS_WITH_LIBREOFFICE = [
+    ("computed", "nothing", None),
+    ("computed", "a result one too large", in_computed),
+    ("computed", "a LibreOffice that does not compute", not_computed_again),
 ]
 NUMBER_OF_SEQUENCES = 10
 
@@ -211,6 +248,18 @@ def copy_work(originals, work, folder):
             for path in (work / name).glob(f"{number}.*"):
                 shutil.copy(path, folder / name)
     shutil.copy(work / "sequences" / "seed.txt", folder / "sequences")
+    shutil.copy(work / "results.tsv", folder / "results.tsv")
+    if (work / "inputs" / "computed").exists():
+        (folder / "inputs" / "computed").mkdir(parents=True)
+        for name in (CONTROL, first_with_a_number(work / "inputs")):
+            shutil.copy(work / "inputs" / name, folder / "inputs")
+            shutil.copy(work / "inputs" / "computed" / (Path(name).stem + ".xlsx"), folder / "inputs" / "computed")
+
+
+@functools.cache
+def first_with_a_number(folder):
+    paths = sorted(folder.glob("*.xls[xm]"), key=lambda each: (each.stat().st_size, each.name))
+    return next(each.name for each in paths if each.name != CONTROL and with_a_number(read(each)))
 
 
 def run(check, originals, folder):
@@ -220,6 +269,8 @@ def run(check, originals, folder):
         "outcomes": ["compare_outcomes.py", folder / "operations", HERE / "outcomes.tsv"],
         "moves": ["compare_moves.py", originals, folder / "operations"],
         "sequences": ["compare_sequences.py", folder / "sequences", folder / "sequences-edited"],
+        "results": ["compare_results.py", folder / "results.tsv", originals, HERE / "known-results.tsv"],
+        "computed": ["compare_computed.py", folder / "inputs", folder / "inputs" / "computed", HERE / "known-computed.tsv"],
     }[check]
     return subprocess.run([sys.executable, "-I", HERE / arguments[0], *arguments[1:]], capture_output=True, text=True)
 
@@ -227,7 +278,8 @@ def run(check, originals, folder):
 def main():
     originals, work = map(Path, sys.argv[1:3])
     wrong = 0
-    for check, name, plant in FAULTS:
+    faults = FAULTS + (FAULTS_WITH_LIBREOFFICE if (work / "inputs" / "computed").exists() else [])
+    for check, name, plant in faults:
         with tempfile.TemporaryDirectory() as folder:
             folder = Path(folder)
             copy_work(originals, work, folder)
@@ -239,7 +291,7 @@ def main():
         right = found if plant else result.returncode == 0
         wrong += not right
         print(f"{check}: {name}: {'found' if found else 'accepted'}{'' if right else ', which is WRONG ' + result.stdout + result.stderr}")
-    print(f"{len(FAULTS)} runs, {wrong} wrong")
+    print(f"{len(faults)} runs, {wrong} wrong")
     return 1 if wrong else 0
 
 

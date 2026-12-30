@@ -112,7 +112,7 @@ XLSXSheetWriter >> removeAttributes: names in: aDocument [
 XLSXSheetWriter >> removeResultIn: aDocument [
 
 	self remove: #( v is ) in: aDocument.
-	self removeAttributes: #( t vm ) in: aDocument
+	self removeAttributes: #( vm ) in: aDocument
 ]
 
 { #category : 'private' }
@@ -153,15 +153,15 @@ XLSXSheetWriter >> replaceFormulaIn: aDocument of: aCell [
 XLSXSheetWriter >> replaceResultIn: aDocument of: aCell [
 	"The formula and what this library does not know stay as they are. So does a result that is the same as in the file."
 
-	| root |
-	aCell text ifNil: [ ^ self removeResultIn: aDocument ].
-	(self has: aDocument resultOf: aCell) ifTrue: [ ^ self ].
-	root := aDocument root.
+	(aCell text isNotNil and: [ self has: aDocument resultOf: aCell ]) ifTrue: [ ^ self ].
 	self removeResultIn: aDocument.
-	aCell type == #n ifFalse: [ aDocument setAttribute: #t of: root to: aCell type ].
+	aCell type == #n
+		ifTrue: [ self removeAttributes: #( t ) in: aDocument ]
+		ifFalse: [ aDocument setAttribute: #t of: aDocument root to: aCell type ].
+	aCell text ifNil: [ ^ self ].
 	aDocument
 		add: (XLSXXMLWriter bytesFrom: [ :stream | self writeTextOf: aCell on: stream ]) utf8Decoded
-		to: root
+		to: aDocument root
 		before: #( extLst )
 ]
 
