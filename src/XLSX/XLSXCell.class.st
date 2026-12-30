@@ -1,5 +1,5 @@
 "
-I am a cell. My value is a number, a string, a boolean, a date, a time, a duration, an XLSXErrorValue or nil. When I have a formula, my value is its last result, which the file holds. This library does not compute formulas.
+I am a cell. My value is a number, a string, a boolean, a date, a time, a duration, an XLSXErrorValue or nil. When I have a formula, my value is its last result, which the file holds, or which the package XLSX-Computation computed. It is nil when an edit made it wrong.
 
 	cell := sheet cellAt: 'B2'.
 	cell value.

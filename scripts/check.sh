@@ -50,6 +50,7 @@ pharo "XLSXCheckRun on: '$originals' asFileReference in: '$work' asFileReference
 pharo "XLSXCheckRun editsIn: '$work' asFileReference"
 pharo "XLSXComputationCheckRun on: '$originals' asFileReference in: '$work' asFileReference"
 [ "$every" -gt 1 ] || pharo "XLSXCheckRun largeIn: '$work' asFileReference"
+[ "$every" -gt 1 ] || pharo "XLSXLargeComputationCheck rows: 100000 to: '$work/large-computed.xlsx' asFileReference"
 
 # LibreOffice computes all the formulas again, whatever the file says.
 if [ "${LIBREOFFICE:-yes}" != no ]; then

@@ -68,8 +68,8 @@ sheet at: 'B4'. "=> nil"
 ```
 
 The value of a cell with a formula is the last result that the file holds. Here there is
-none, because the library does not compute formulas: Excel does it when it opens the
-file.
+none, because nobody has computed the workbook yet. Excel does it when it opens the file,
+and the group [Computation](computing.md) does it in Pharo.
 
 ## Cells, styles, names and tables
 

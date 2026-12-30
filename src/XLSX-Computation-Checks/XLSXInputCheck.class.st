@@ -125,7 +125,7 @@ XLSXInputCheck >> inputs [
 	| found |
 	found := OrderedCollection new.
 	workbook sheets do: [ :sheet |
-		sheet rows do: [ :row | row cellsToWrite do: [ :cell | (cell isEmpty or: [ cell isResult ]) ifFalse: [ found add: cell ] ] ] ].
+		sheet rows do: [ :row | found addAll: (row cellsToWrite reject: [ :cell | cell isEmpty or: [ cell isResult ] ]) ] ].
 	texts := (found collect: [ :each | each value ]) select: [ :each | each isString and: [ each isNotEmpty ] ].
 	^ random shuffle: found asArray
 ]
