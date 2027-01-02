@@ -19,6 +19,16 @@ XLSXComputedResultTest >> assert: aFormula isWritten: aString [
 				 (aString format: { aFormula }) })
 ]
 
+{ #category : 'support' }
+XLSXComputedResultTest >> compute: aWorkbook at: aString [
+	"The clock stands still, so no midnight comes during a test."
+
+	^ (XLSXComputation of: aWorkbook)
+		  host: (SFFixedHost now: (DateAndTime fromString: aString) seed: 1);
+		  run;
+		  yourself
+]
+
 { #category : 'tests' }
 XLSXComputedResultTest >> testArrayAroundAnotherFormula [
 	"The file is wrong, but each formula has its own result, whatever is computed first."
@@ -331,6 +341,21 @@ XLSXComputedResultTest >> testResultsAreNoLongerOldInTheFile [
 ]
 
 { #category : 'tests' }
+XLSXComputedResultTest >> testSameHost [
+	"Two computations with the same time and the same random numbers can be compared."
+
+	| sheet results |
+	sheet := self sheetWithRows: '<row r="1"><c r="A1"><f>NOW()-TODAY()</f><v>1</v></c><c r="B1"><f>RAND()</f><v>2</v></c></row>'.
+	results := (1 to: 2) collect: [ :each |
+			           self compute: sheet workbook at: '2024-02-28T06:00:00+00:00'.
+			           {
+				           (sheet at: 'A1').
+				           (sheet at: 'B1') } ].
+	self assert: results first first equals: 0.25.
+	self assert: results first equals: results last
+]
+
+{ #category : 'tests' }
 XLSXComputedResultTest >> testSheetAddedAfterTheFormula [
 
 	| sheet |
@@ -365,6 +390,18 @@ XLSXComputedResultTest >> testText [
 ]
 
 { #category : 'tests' }
+XLSXComputedResultTest >> testTimeOfTheClock [
+	"Midnight may come while the test runs."
+
+	| sheet first last |
+	sheet := self sheetWithRows: '<row r="1"><c r="A1"><f>TODAY()</f><v>1</v></c></row>'.
+	first := XLSXCalendar new numberForDate: Date today.
+	sheet workbook compute.
+	last := XLSXCalendar new numberForDate: Date today.
+	self assert: ((sheet at: 'A1') between: first and: last)
+]
+
+{ #category : 'tests' }
 XLSXComputedResultTest >> testTypeOfResultChanges [
 
 	| sheet |
@@ -383,9 +420,10 @@ XLSXComputedResultTest >> testVolatileFunction [
 	| sheet |
 	sheet := self sheetWithRows:
 		         '<row r="1"><c r="A1"><f>TODAY()</f><v>1</v></c><c r="B1"><f>A1+1</f><v>2</v></c><c r="C1"><f>1+1</f><v>2</v></c></row>'.
-	self assert: sheet workbook compute computedCount equals: 2.
-	self assert: (sheet at: 'B1') equals: (XLSXCalendar new numberForDate: Date today) + 1.
-	self assert: sheet workbook compute computedCount equals: 2
+	self assert: (self compute: sheet workbook at: '2024-02-28T23:59:59+00:00') computedCount equals: 2.
+	self assert: (sheet at: 'B1') equals: 45351.
+	self assert: (self compute: sheet workbook at: '2024-02-29T00:00:00+00:00') computedCount equals: 2.
+	self assert: (sheet at: 'B1') equals: 45352
 ]
 
 { #category : 'tests' }
@@ -401,8 +439,8 @@ XLSXComputedResultTest >> testVolatileFunctionAfterUnknownCells [
 				          epilogue:
 					          '<definedNames><definedName name="Today">INDIRECT("A2")+TODAY()</definedName><definedName name="Unknown">OFFSET(Sheet1!$A$1,0,0)</definedName></definedNames>';
 				          workbook) sheets first.
-			self assert: sheet workbook compute computedCount equals: 2.
-			self assert: (sheet at: 'B1') equals: (XLSXCalendar new numberForDate: Date today) + 4 ]
+			self assert: (self compute: sheet workbook at: '2024-02-28T12:00:00+00:00') computedCount equals: 2.
+			self assert: (sheet at: 'B1') equals: 45354 ]
 ]
 
 { #category : 'support' }

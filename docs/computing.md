@@ -119,6 +119,22 @@ have one, the file does not ask, even if it did before.
 The [checks](checks.md#computed-results) compare the results with those of Excel and LibreOffice, and list each
 difference with its reason.
 
+## Time and random numbers
+
+`NOW`, `TODAY`, `RAND` and the like ask a host. Give a computation a host whose clock stands still to get the same
+results each time, in a test for example:
+
+```smalltalk
+sheet at: 'G2' putFormula: 'TODAY()-DATE(2024,1,1)'.
+noon := DateAndTime fromString: '2024-02-29T12:00:00+00:00'.
+(XLSXComputation ofAll: book)
+	host: (SFFixedHost now: noon seed: 1);
+	run.
+sheet at: 'G2'. "=> 59"
+```
+
+`XLSXComputation of:` computes what `compute` does, and `ofAll:` what `computeAll` does.
+
 ## Large workbooks
 
 The formulas are read once, so the first computation of a workbook takes most of the time. An edit then computes

@@ -17,6 +17,7 @@
 - Remove the results of formulas that may be wrong after an edit, and ask Excel to compute them.
 - Compute the formulas of a workbook, with the group `Computation`: all of them, or only those that an edit
   concerns. Ask which ones have no result, and why.
+- Give a computation its time and its random numbers.
 - Write new workbooks with styles, formats, widths, frozen rows, filters, tables, links, merged cells
   and formulas.
 - Write a large sheet row by row.

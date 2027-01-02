@@ -24,6 +24,8 @@ SHEET = "xl/worksheets/sheet1.xml"
 WORKBOOK_WITH_DRAWING = "ExcelWithAttachments.xlsm"
 # The workbook whose result is wrong in the file, so that LibreOffice must compute it.
 CONTROL = "recalculated.xlsx"
+# It computes NOW()-TODAY().
+WORKBOOK_WITH_TIME = "LIBRE_OFFICE-128382-0.xlsx"
 
 
 def change_once(text, pattern, change):
@@ -171,13 +173,22 @@ def in_computed(pattern, change):
     """A fault in a result that the library computed."""
 
     def plant(folder):
-        path = next(each for each in (folder / "inputs").glob("*.xls[xm]") if each.name != CONTROL)
+        path = next(each for each in (folder / "inputs").glob("*.xls[xm]") if each.name not in (CONTROL, WORKBOOK_WITH_TIME))
         parts = read(path)
         name = with_a_number(parts)
         parts[name] = change_once(parts[name].decode(), pattern, change).encode()
         write(path, parts)
 
     return plant
+
+
+def a_second_late(folder):
+    """The library computed NOW a second later than LibreOffice."""
+    path = folder / "inputs" / WORKBOOK_WITH_TIME
+    parts = read(path)
+    later = lambda match: match[1] + repr(float(match[2]) + 1 / 86400)  # noqa: E731
+    parts[SHEET] = change_once(parts[SHEET].decode(), r"(>NOW\(\)-TODAY\(\)</f><v>)([^<]+)", later).encode()
+    write(path, parts)
 
 
 def not_computed_again(folder):
@@ -222,6 +233,7 @@ FAULTS_WITH_LIBREOFFICE = [
     ("computed", "nothing", None),
     ("computed", "a result one too large", in_computed(r"(</f><v>)(\d+)", day_after)),
     ("computed", "a result that is not there", in_computed(r"</f><v>\d+</v>", "</f>")),
+    ("computed", "a time one second late", a_second_late),
     ("computed", "a LibreOffice that does not compute", not_computed_again),
 ]
 NUMBER_OF_SEQUENCES = 10
@@ -256,7 +268,7 @@ def copy_work(originals, work, folder):
     shutil.copy(work / "results.tsv", folder / "results.tsv")
     if (work / "inputs" / "computed").exists():
         (folder / "inputs" / "computed").mkdir(parents=True)
-        for name in (CONTROL, first_with_a_number(work / "inputs")):
+        for name in (CONTROL, WORKBOOK_WITH_TIME, first_with_a_number(work / "inputs")):
             shutil.copy(work / "inputs" / name, folder / "inputs")
             shutil.copy(work / "inputs" / "computed" / (Path(name).stem + ".xlsx"), folder / "inputs" / "computed")
 

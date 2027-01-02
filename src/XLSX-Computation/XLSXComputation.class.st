@@ -19,7 +19,8 @@ Class {
 		'isWhole',
 		'computedCount',
 		'notComputed',
-		'renewedCells'
+		'renewedCells',
+		'host'
 	],
 	#category : 'XLSX-Computation-Computing',
 	#package : 'XLSX-Computation',
@@ -84,10 +85,18 @@ XLSXComputation >> has: aCell content: aContent [
 	^ aCell text = aContent text or: [ aCell type == #n and: [ aCell number = (XLSXNumberParser numberFrom: aContent text) ] ]
 ]
 
+{ #category : 'accessing' }
+XLSXComputation >> host: aHost [
+	"Where the time and the random numbers come from, an SFHost. With an SFFixedHost, NOW and RAND give the same each time."
+
+	host := aHost
+]
+
 { #category : 'initialization' }
 XLSXComputation >> initialize [
 
 	super initialize.
+	host := SFHost new.
 	computedCount := 0.
 	notComputed := OrderedCollection new.
 	renewedCells := OrderedCollection new
@@ -167,6 +176,7 @@ XLSXComputation >> run [
 				cells := workbook cellsWithoutResult.
 				cells ifEmpty: [ ^ self finish ] ].
 	self takeResultsFrom: ((XLSXComputationWorkbook on: workbook cells: cells)
+			 host: host;
 			 compute;
 			 yourself).
 	workbook resultsAdded: renewedCells.

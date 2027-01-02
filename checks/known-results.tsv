@@ -20,28 +20,28 @@
 52575_main.xlsx	Tabelle1!A3	true	-	Another workbook, which the library does not open.
 54436.xlsx	Sheet1!A14	3	-	The library of formulas has no function GETPIVOTDATA.
 56502.xlsx	Tabelle1!A4	'pls. update'	-	A macro.
-56574.xlsx	Func!J15	41788	*	The day of the computation.
-56574.xlsx	Func!K15	41788	*	The day of the computation.
-56574.xlsx	Func!J16	41788	*	The day of the computation.
-56574.xlsx	Func!K16	41788	*	The day of the computation.
-56574.xlsx	Func!J17	41788	*	The day of the computation.
-56574.xlsx	Func!K17	41788	*	The day of the computation.
-56574.xlsx	Func!J18	41788	*	The day of the computation.
-56574.xlsx	Func!K18	41788	*	The day of the computation.
-56574.xlsx	Func!J19	41788	*	The day of the computation.
-56574.xlsx	Func!K19	41788	*	The day of the computation.
-56574.xlsx	Func!A20	41788	*	The day of the computation.
-56574.xlsx	Func!A21	41788	*	The day of the computation.
-56574.xlsx	Func!A22	41788	*	The day of the computation.
-56574.xlsx	Func!A23	41788	*	The day of the computation.
-56574.xlsx	Func!A24	41788	*	The day of the computation.
-56574.xlsx	Func!A25	41788	*	The day of the computation.
-56574.xlsx	Func!A26	41788	*	The day of the computation.
-56574.xlsx	Func!A27	41788	*	The day of the computation.
-56574.xlsx	Func!A28	41788	*	The day of the computation.
-56574.xlsx	Func!A29	41788	*	The day of the computation.
-56688_4.xlsx	Sheet1!A2	41823	*	The day of the computation.
-56688_4.xlsx	Sheet1!B2	41885	*	The day of the computation.
+56574.xlsx	Func!J15	41788	43763	The day of the computation: the checks compute at one time, 25 October 2019.
+56574.xlsx	Func!K15	41788	43763	The day of the computation: the checks compute at one time, 25 October 2019.
+56574.xlsx	Func!J16	41788	43763	The day of the computation: the checks compute at one time, 25 October 2019.
+56574.xlsx	Func!K16	41788	43763	The day of the computation: the checks compute at one time, 25 October 2019.
+56574.xlsx	Func!J17	41788	43763	The day of the computation: the checks compute at one time, 25 October 2019.
+56574.xlsx	Func!K17	41788	43763	The day of the computation: the checks compute at one time, 25 October 2019.
+56574.xlsx	Func!J18	41788	43763	The day of the computation: the checks compute at one time, 25 October 2019.
+56574.xlsx	Func!K18	41788	43763	The day of the computation: the checks compute at one time, 25 October 2019.
+56574.xlsx	Func!J19	41788	43763	The day of the computation: the checks compute at one time, 25 October 2019.
+56574.xlsx	Func!K19	41788	43763	The day of the computation: the checks compute at one time, 25 October 2019.
+56574.xlsx	Func!A20	41788	43763	The day of the computation: the checks compute at one time, 25 October 2019.
+56574.xlsx	Func!A21	41788	43763	The day of the computation: the checks compute at one time, 25 October 2019.
+56574.xlsx	Func!A22	41788	43763	The day of the computation: the checks compute at one time, 25 October 2019.
+56574.xlsx	Func!A23	41788	43763	The day of the computation: the checks compute at one time, 25 October 2019.
+56574.xlsx	Func!A24	41788	43763	The day of the computation: the checks compute at one time, 25 October 2019.
+56574.xlsx	Func!A25	41788	43763	The day of the computation: the checks compute at one time, 25 October 2019.
+56574.xlsx	Func!A26	41788	43763	The day of the computation: the checks compute at one time, 25 October 2019.
+56574.xlsx	Func!A27	41788	43763	The day of the computation: the checks compute at one time, 25 October 2019.
+56574.xlsx	Func!A28	41788	43763	The day of the computation: the checks compute at one time, 25 October 2019.
+56574.xlsx	Func!A29	41788	43763	The day of the computation: the checks compute at one time, 25 October 2019.
+56688_4.xlsx	Sheet1!A2	41823	43763	The day of the computation: the checks compute at one time, 25 October 2019.
+56688_4.xlsx	Sheet1!B2	41885	43824	The day of the computation: the checks compute at one time, 25 October 2019.
 57535.xlsx	Sheet1!E5	1.33333326	1.3332600000000001	A circle that is computed again and again until it changes little. The stored result had more turns.
 57535.xlsx	Sheet1!E6	7.33333326	7.33326	A circle that is computed again and again until it changes little. The stored result had more turns.
 61495-test.xlsm	TEST!B1	'D 0.067'	'D 67.10'	The computer that stored the result had a comma for decimals.
@@ -126,8 +126,6 @@ GeneralFormatTests.xlsx	Tests!A67	'-1.12345E-10'	'-0.0000000001123451'	TEXT with
 GeneralFormatTests.xlsx	Tests!A68	'-1.12346E-10'	'-0.0000000001123459'	TEXT with General writes ten digits in Excel, and all of them in the library of formulas.
 HsGetVal.xlsx	Sheet1!B5	'#Missing'	-	A macro.
 HsGetVal.xlsx	Sheet1!C5	'#Missing'	-	A macro.
-LIBRE_OFFICE-128382-0.xlsx	Basic features!D22	43763	*	The time of the computation.
-LIBRE_OFFICE-128382-0.xlsx	Basic features!E22	0.4471643518554629	*	The time of the computation.
 NumberFormatApproxTests.xlsx	Tests!A2	'|1e5|'	'|123,45e-7|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
 NumberFormatApproxTests.xlsx	Tests!A3	'|1e5|'	'|12e-3|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.
 NumberFormatApproxTests.xlsx	Tests!A4	'|1%e5|'	'|1234567%e-9|'	The format has a text inside the exponent. The library of formulas does not write such a number as Excel does.

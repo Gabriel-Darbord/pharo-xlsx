@@ -57,7 +57,7 @@ XLSXResultCheck >> checkFile: aFileReference [
 		on: XLSXError
 		do: [ ^ self ].
 	stored ifEmpty: [ ^ self ].
-	[ self compareWith: workbook computeAll ]
+	[ self compareWith: (XLSXComputationCheckRun computeAll: workbook) ]
 		on: Error
 		do: [ :error |
 				self write: {
