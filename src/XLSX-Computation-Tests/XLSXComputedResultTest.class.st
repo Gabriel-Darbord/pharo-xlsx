@@ -125,6 +125,29 @@ XLSXComputedResultTest >> testComputesOnlyWhatChanged [
 ]
 
 { #category : 'tests' }
+XLSXComputedResultTest >> testDateWithoutYear [
+	"The year is the one of the host, also where a formula computes with the text."
+
+	| sheet |
+	sheet := self sheetWithRows:
+		         '<row r="1"><c r="A1"><f>DATEVALUE("3-Apr")</f></c><c r="B1"><f>VALUE("4/3")</f></c><c r="C1"><f>"4/3"+0</f></c></row>'.
+	self compute: sheet workbook at: '2019-10-25T12:00:00+00:00'.
+	#( 'A1' 'B1' 'C1' ) do: [ :each | self assert: (sheet at: each) equals: 43558 ]
+]
+
+{ #category : 'tests' }
+XLSXComputedResultTest >> testDateWithoutYearSince1904 [
+
+	| workbook |
+	workbook := XLSXBookFixture new
+		            prologue: '<workbookPr date1904="1"/>';
+		            rows: '<row r="1"><c r="A1"><f>DATEVALUE("3-Apr")</f></c></row>';
+		            workbook.
+	self compute: workbook at: '2019-10-25T12:00:00+00:00'.
+	self assert: (workbook sheets first at: 'A1') equals: 43558 - 1462
+]
+
+{ #category : 'tests' }
 XLSXComputedResultTest >> testDependentsOfNewFormula [
 
 	| sheet |

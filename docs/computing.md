@@ -135,6 +135,8 @@ sheet at: 'G2'. "=> 59"
 
 `XLSXComputation of:` computes what `compute` does, and `ofAll:` what `computeAll` does.
 
+A date in a text without a year, such as `DATEVALUE("3-Apr")`, is in the year of the host too.
+
 ## Large workbooks
 
 The formulas are read once, so the first computation of a workbook takes most of the time. An edit then computes
