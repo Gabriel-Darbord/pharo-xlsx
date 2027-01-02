@@ -9,7 +9,7 @@ ARG TARGETARCH
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        ca-certificates curl libcairo2 libcups2t64 libdbus-1-3 libfontconfig1 \
+        ca-certificates curl faketime libcairo2 libcups2t64 libdbus-1-3 libfontconfig1 \
         libglib2.0-0t64 libnspr4 libnss3 libx11-6 libx11-xcb1 libxext6 \
         libxinerama1 libxml2 libxrandr2 libxrender1 libxslt1.1 \
     && rm -rf /var/lib/apt/lists/*
@@ -39,6 +39,9 @@ RUN set -e; \
 
 COPY registrymodifications.xcu /settings/
 
+# The clock stands still at the time that XLSXComputationCheckRun gives to the library, in UTC.
+ENV NOW="2019-10-25 10:43:55"
+
 # Any user can run it: the profile is new each time, and has the settings.
 ENV HOME=/tmp
-ENTRYPOINT ["sh", "-c", "mkdir -p /tmp/profile/user && cp /settings/* /tmp/profile/user/ && exec soffice -env:UserInstallation=file:///tmp/profile --headless --norestore \"$@\"", "soffice"]
+ENTRYPOINT ["sh", "-c", "mkdir -p /tmp/profile/user && cp /settings/* /tmp/profile/user/ && exec faketime -f \"$NOW\" soffice -env:UserInstallation=file:///tmp/profile --headless --norestore \"$@\"", "soffice"]

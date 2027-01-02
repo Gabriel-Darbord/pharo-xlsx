@@ -110,6 +110,7 @@ XLSXComputationWorkbook >> formulaOfName: aName [
 XLSXComputationWorkbook >> initialize [
 
 	super initialize.
+	conventions := XLSXComputationConventions workbook: self.
 	engine := XLSXComputationEngine on: self.
 	library := XLSXComputationSyntax library
 ]
@@ -127,9 +128,7 @@ XLSXComputationWorkbook >> linkedWorkbookNamed: aString [
 XLSXComputationWorkbook >> setSource: aWorkbook cells: someCells [
 
 	| settings |
-	aWorkbook calendar startsIn1904 ifTrue: [
-			conventions := SFConventions excel copy.
-			conventions calendar: SFCalendar from1904 ].
+	aWorkbook calendar startsIn1904 ifTrue: [ conventions calendar: SFCalendar from1904 ].
 	settings := aWorkbook document root elementNamed: #calcPr.
 	settings ifNotNil: [ self takeSettings: settings ].
 	self

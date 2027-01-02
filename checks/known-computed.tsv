@@ -213,7 +213,6 @@ GeneralFormatTests.xlsx	Tests!A72	"TRUE"	"1"	Excel stored what this library comp
 GeneralFormatTests.xlsx	Tests!A73	"FALSE"	"0"	Excel stored what this library computes.
 HsGetVal.xlsx	Sheet1!B5	nothing	#VALUE!	A macro.
 HsGetVal.xlsx	Sheet1!C5	nothing	#VALUE!	A macro.
-LIBRE_OFFICE-128382-0.xlsx	Basic features!E22	*	*	The time of the computation.
 NumberFormatApproxTests.xlsx	Tests!A2	"|123,45e-7|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.
 NumberFormatApproxTests.xlsx	Tests!A3	"|12e-3|"	"|1e5|"	Excel stored what LibreOffice computes: known-results.tsv has the reason.
 NumberFormatApproxTests.xlsx	Tests!A4	"|1234567%e-9|"	#VALUE!	After the edit, the two programs do not read this format of TEXT in the same way. It has a text inside the exponent.

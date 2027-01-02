@@ -68,6 +68,10 @@ workbooks. The library makes the same edits, and POI reads both. POI leaves some
 Excel stored. [known-results.tsv](../checks/known-results.tsv) has each cell that differs, with both results and
 the reason. The numbers may differ in the last digits.
 
+All these computations, and those of LibreOffice, happen at one time, 10:43:55 on 25 October 2019, and in the library the
+random numbers are the same each time. So the results of `NOW` and `TODAY` are compared too. One file has results that
+were stored at this time.
+
 Then three times five inputs of each file change at random, and the library computes what the edits concern. The file that
 it writes is checked in three ways:
 
@@ -101,8 +105,8 @@ not grow by 500 MB when they are computed, and an edit must take less than a qua
 relationship, a date one day wrong, a wrong shared string, an edit refused without need, a local name with the old number
 of its sheet, a text in a formula that moved as if it were a reference, a drawing left behind, the old formula of the
 totals of a table, a table that says it has no data when it has a record, a result that
-is no longer true, a computed result that is one too large, one that is not there, and a LibreOffice that does
-not compute.
+is no longer true, a computed result that is one too large, one that is not there, a result of `NOW` that is one
+second late, and a LibreOffice that does not compute.
 
 **Examples.** The examples of this documentation run, and give the results that are written beside them.
 

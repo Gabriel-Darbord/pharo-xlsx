@@ -29,9 +29,9 @@ done
 mkdir -p "$work/originals" "$work/dumps"
 work=$(cd "$work" && pwd)
 originals=$work/originals
-# The two workbooks of plant_faults.py are in each sample.
+# The three workbooks of plant_faults.py are in each sample.
 find "$all" -maxdepth 1 -name '*.xls[xm]' | LC_ALL=C sort |
-  awk -v every="$every" 'NR % every == 0 || /\/(45544\.xlsx|ExcelWithAttachments\.xlsm)$/' |
+  awk -v every="$every" 'NR % every == 0 || /\/(45544\.xlsx|ExcelWithAttachments\.xlsm|LIBRE_OFFICE-128382-0\.xlsx)$/' |
   while IFS= read -r file; do ln -s "$file" "$originals/"; done
 echo "$(find "$originals" -type l | wc -l | tr -d ' ') workbooks"
 
@@ -52,7 +52,7 @@ pharo "XLSXComputationCheckRun on: '$originals' asFileReference in: '$work' asFi
 [ "$every" -gt 1 ] || pharo "XLSXCheckRun largeIn: '$work' asFileReference"
 [ "$every" -gt 1 ] || pharo "XLSXLargeComputationCheck rows: 100000 to: '$work/large-computed.xlsx' asFileReference"
 
-# LibreOffice computes all the formulas again, whatever the file says.
+# LibreOffice computes all the formulas again, whatever the file says, at the same time as the library.
 if [ "${LIBREOFFICE:-yes}" != no ]; then
   docker build --quiet --tag xlsx-libreoffice "$checks/libreoffice"
   (

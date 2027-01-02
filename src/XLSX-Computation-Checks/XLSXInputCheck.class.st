@@ -45,10 +45,10 @@ XLSXInputCheck >> checkFile: aFileReference to: aTarget [
 		on: XLSXError
 		do: [ ^ self ].
 	self hasFormula ifFalse: [ ^ self ].
-	workbook computeAll.
+	XLSXComputationCheckRun computeAll: workbook.
 	3 timesRepeat: [
 			self editInputs: 5.
-			workbook compute ].
+			XLSXComputationCheckRun compute: workbook ].
 	workbook writeTo: aTarget.
 	self checkResultsOf: aTarget
 ]
@@ -60,7 +60,7 @@ XLSXInputCheck >> checkResultsOf: aFileReference [
 	| written computed |
 	written := XLSXWorkbook fromFile: aFileReference.
 	computed := XLSXWorkbook fromFile: aFileReference.
-	computed computeAll.
+	XLSXComputationCheckRun computeAll: computed.
 	written sheets with: computed sheets do: [ :old :new |
 			old rows do: [ :row |
 					row cells select: [ :each | each isResult ] thenDo: [ :each |
